@@ -7,12 +7,12 @@ local function measure(tbl)
   local ncol = #tbl.colspecs
   local maxlen, longest = {}, {}
   for i = 1, ncol do maxlen[i] = 1; longest[i] = 1 end
-  local function scan(rows)
+  local function scan(rows, head)
     for _, row in ipairs(rows) do
       for i, cell in ipairs(row.cells) do
         if i <= ncol then
           local s = plain(cell.contents)
-          if #s > maxlen[i] then maxlen[i] = #s end
+          if not head and #s > maxlen[i] then maxlen[i] = #s end -- headers may wrap
           for w in s:gmatch("%S+") do
             if #w > longest[i] then longest[i] = #w end
           end
@@ -20,7 +20,7 @@ local function measure(tbl)
       end
     end
   end
-  scan(tbl.head.rows)
+  scan(tbl.head.rows, true)
   for _, body in ipairs(tbl.bodies) do scan(body.body) end
   return ncol, maxlen, longest
 end
@@ -44,5 +44,12 @@ function CodeBlock(cb)
     return pandoc.RawBlock("latex",
       "\\begin{Verbatim}[breaklines,breakanywhere,fontsize=\\footnotesize,frame=single,framesep=3pt,rulecolor=\\color{gray}]\n"
       .. cb.text .. "\n\\end{Verbatim}")
+  end
+end
+
+-- 3. Keep a heading together with what follows it.
+function Header(h)
+  if h.level >= 1 then
+    return { pandoc.RawBlock("latex", "\\needspace{7\\baselineskip}"), h }
   end
 end

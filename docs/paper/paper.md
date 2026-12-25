@@ -10,11 +10,11 @@ abstract: |
   Blood is a new memory-safe systems language, and many claims about its speed were published in December 2026. We
   re-ran a selection of them on one desktop computer (AMD Ryzen 9 5950X, Zen 3), mostly with 30 interleaved rounds. Most of
   the vendor's results hold in direction, often with a smaller lead. Blood's search tool was 2.33x as fast as ripgrep on the published
-  test (published: 2.37x). Over the vendor's 54 command-line comparisons the geometric mean is 2.49x (2.65x from the published timings). In
+  test (published: 2.37x). Over the vendor's 54 command-line comparisons the geometric mean, the usual average for ratios, is 2.49x (2.65x from the published timings). In
   compression Blood led by 1.17x and in JSON streaming by 1.11x, where 1.38x and 1.42x were published. Of 54 tool and 42 library
   comparisons, 51 and 37 kept the same faster program. One preprint on language-model inference came without code, so
   we wrote C, Rust and Blood engines from its description. On a 42M-parameter model and one thread it reports Blood 8.1% ahead of C built with OpenMP;
-  our Blood was 1.5% behind such a build, and not ahead of safe Rust either. With 8-bit weights it reports Blood 34 to 39% behind; on models that
+  our Blood's median was 1.5% behind such a build, with an interval that includes zero, and it was not ahead of safe Rust either. With 8-bit weights it reports Blood 34 to 39% behind; on models that
   fit our cache, at one and four threads, ours was 10 to 13% behind a C build with a similar thread pool. Adding up the products one block at a time widened that gap to between 25 and 50%, depending on how
   the sums were written. We also found that moving a program's buffers by 16 bytes cost C, Rust and Blood 14 to 16% of their speed on
   one thread, on a 32-bit model that fits the cache. That is more than the three differ from each other when their buffers are placed alike. Our C program was slower or
@@ -44,7 +44,7 @@ Our main findings:
 - **The vendor's claims mostly hold, often with smaller leads.** We could test six of the seven headline claims on the
   language's home page. Four came within 10% of the published ratio, two showed a clearly smaller lead, and none changed its
   winner (Section 5.3).
-- **The preprint's f32 leads did not reproduce.** On the large model and one thread, our Blood was 1.5% behind C with OpenMP where the preprint has it 8.1% ahead,
+- **The preprint's f32 leads did not reproduce with our engines.** On the large model and one thread, our Blood was 1.5% behind C with OpenMP where the preprint has it 8.1% ahead,
   and it was not ahead of safe Rust (Section 5.2). Our code, processor and model are not the preprint's, so this does not show that its numbers
   were wrong where they were measured.
 - **The 8-bit gap depends on how the kernel is written.** Four ways of adding up the same products put safe Blood anywhere
@@ -135,7 +135,8 @@ Partway through the study, other work on the same computer disturbed some runs. 
 the release, and added a guard: the harness reads the system's total processor time and repeats a round, up to a limit, in which more than 1.5
 threads were busy with something else. The guard never looks at the timings.
 
-From repeated runs we do not read meaning into gaps under about 3%, whatever their interval says.
+We do not read meaning into gaps under about 3%, whatever their interval says, because repeats moved by that much: our Rust and C engines, both placed at
+the start of a page, gave a ratio of 0.98 in one run (12 rounds) and 1.01 in another (60 rounds).
 
 ## Rebuilding the preprint's engines
 
@@ -158,14 +159,14 @@ To control where buffers start, we wrote a small allocator that is loaded in fro
 ordinary heap block of 256 bytes or more its own pages and starts it a chosen number of bytes past a page boundary, in any language, without changing the
 program. We checked with its log that this covers the model, the key/value cache and every working vector (the log is not in the release). Requests that
 already ask for an alignment pass through, so in these runs our C engine uses ordinary `malloc`. We compare 0 bytes with 16 bytes. The processor moves data in
-64-byte cache lines. Starting 16 bytes late makes every second 32-byte load in a loop that walks through an array span two of them. The placement runs use an earlier set of engines, with C and Rust built for
+64-byte cache lines. Starting 16 bytes late makes every second 32-byte load in a loop that walks through an array span two of them; starting 32 bytes late does not, which gives us a control (Section 6.1). The placement runs use an earlier set of engines, with C and Rust built for
 this processor.
 
 ## Verdicts
 
 We use four labels, applied to the unrounded ratios. **Confirmed**: the same program is faster, and our ratio is within 10% of the published one. **Same direction**: the
 same program is faster, but our ratio is more than 10% away. **Differs**: the faster program changes. **Could not test**: we have no comparable
-measurement. We add *near level* where both ratios are within 5% of 1, because a change of winner means little there. We settled on these rules when writing up, after the runs, so readers
+measurement. We add *near level* where both ratios are within 5% of 1, because a change of winner means little there. The labels are only a reading aid. With a limit of 5% in place of 10%, about a third of the "Confirmed" rows in Tables 3 and 4 that give a single ratio would become "Same direction". We settled on these rules when writing up, after the runs, so readers
 should look at the numbers and not only at the labels.
 
 # Results
@@ -401,7 +402,8 @@ controlled and the result survives a second session and a second machine. This o
 computer, and is accountable for the content. AI systems did most of the hands-on work at his direction. They are not authors, because they cannot
 answer for the work. Claude (Anthropic; Claude Opus 5.6 in Claude Code, with smaller Claude models as helpers) collected the claims, wrote the engines and test harnesses, ran the
 experiments and drafted and revised the text. Astra (OpenAI; GPT-6.3 Astra in Codex) recomputed the numbers from the raw files with its own scripts, though it could also see a summary of Claude's, drew the
-figures, searched the literature and reviewed the draft critically.
+figures, searched the literature and reviewed the draft critically. Gemma 4 26B (Google, run on the author's computer) and Grok (xAI, Expert mode) each read a late draft
+once, without access to the data; Claude checked their points against the data before changing the text.
 
 **Conflicts of interest.** The author uses Blood in his own projects. He has no financial tie to Anomaly, to the author of the preprints or
 to any project tested here. Two of the B-tree ports in Section 5.4 were written by versions of the same AI models that helped with this study.

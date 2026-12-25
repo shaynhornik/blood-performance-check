@@ -63,7 +63,7 @@ original home folder.
 ## How AI was used
 
 AI systems did most of the hands-on work: Claude (Anthropic) wrote the code, ran the tests and drafted the paper, and Astra (OpenAI)
-recomputed the numbers with its own scripts, drew the figures and reviewed the draft. The paper's disclosure section has the details. Shayn Hornik is the
+recomputed the numbers with its own scripts, drew the figures and reviewed the draft. Gemma 4 and Grok each read a late draft. The reviews are in `docs/reviews/`. The paper's disclosure section has the details. Shayn Hornik is the
 sole author and is accountable for the content.
 
 ## Licence

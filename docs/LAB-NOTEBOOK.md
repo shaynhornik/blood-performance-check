@@ -354,3 +354,17 @@ nine changes before release. We checked its numbers and took nearly all of them.
 
 A second, short pass by Astra on the revised draft found no wrong number in the paper's main results, and eight places where the text did not say which C build,
 thread count, Blood version or Rust build a number belongs to. All eight were changed. It was not asked for a third pass.
+
+## 25 Dec 2026, 8:05 to 8:35 AM: outside AI reviews (Shayn asked for Grok and an open model)
+
+- Installed on the desktop, on D: because C: is nearly full: Ollama 0.40.26 (checksum matched) and `gemma4:26b` (18 GB, Apache 2.0) in `/mnt/d/ollama-models`.
+  The installed Ollama 0.15.5 was too old for the model and was left alone. Start with `~/astra/blood-paper/ai-reviews/serve.sh` (port 11500); it is stopped now.
+  No timed runs were going, so no effect on results.
+- Prompt: `reviews-ai/PROMPT.md`, then the paper. Gemma's answer: `reviews-ai/gemma4-26b.md` (165 s, one run).
+- Gemma: "publish after the must-fix items". Two of them. (1) Table 4 against the text on Astra's B-tree: false alarm, two different Rust programs, wording made clearer.
+  (2) the headline 1.5% was not in Table 2: right, column added for OpenMP C (it also shows -2.9% on the cache-sized model). Also taken: "can matter more", WSL2 noise in the limits.
+  Not taken: presenting the verdict rule as set before the runs. It was not, and the paper says so.
+- Grok (Shayn said "Go"; his normal Windows Chrome, private chat, Expert mode; his clipboard was put back and the window closed). Answer: `reviews-ai/grok-expert.md`.
+  No must-fix items, six smaller ones, all worth a sentence: interval in the abstract, the reason for the 3% limit (the same Rust and C engines gave 0.98 in 12 rounds and
+  1.01 in 60), a word on the geometric mean, the 32-byte control, "with our engines", and what a 5% limit would do to the labels (5 of 15 single-number "Confirmed" rows move).
+- Neither model saw the data. Each ran once. The PDF is now 16 pages, with better page breaks.
