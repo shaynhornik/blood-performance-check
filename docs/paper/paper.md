@@ -49,7 +49,7 @@ Our main findings:
   were wrong where they were measured.
 - **The 8-bit gap depends on how the kernel is written.** Four ways of adding up the same products put safe Blood anywhere
   from 10% to 50% behind C on the models that fit our cache (Section 5.2).
-- **Sixteen bytes matter more than the language.** On one thread and a 32-bit model that fits the cache, moving the buffers by 16 bytes costs
+- **Sixteen bytes can matter more than the language.** On one thread and a 32-bit model that fits the cache, moving the buffers by 16 bytes costs
   14 to 16% in every language we tried. Placed alike, the languages are within 5% of each other (Section 6).
 
 This is a check of published numbers on one computer. It is not a ranking of languages, and it cannot say that a
@@ -174,7 +174,7 @@ should look at the numbers and not only at the labels.
 
 Figure 1 puts the published ratios beside ours.
 
-![Selected speed comparisons, published and ours. Values above 1 mean Blood is faster. Published ratios are computed from the published timings, so they can differ from the home page in the last digits. The JSON stream row uses the builds with link-time optimization. The inference rows use C with OpenMP, like the preprint; Table 2 uses pool C. The 15M f32 and 42M 8-bit models fit the preprint's cache but not ours.](figs/fig-claims.pdf)
+![Selected speed comparisons, published and ours. Values above 1 mean Blood is faster. Published ratios are computed from the published timings, so they can differ from the home page in the last digits. The JSON stream row uses the builds with link-time optimization. The inference rows use C with OpenMP, like the preprint; Table 2 shows both C builds. The 15M f32 and 42M 8-bit models fit the preprint's cache but not ours.](figs/fig-claims.pdf)
 
 Of the 54 command-line comparisons, 51 have the same faster program as published, and of the 42 library comparisons, 37. The changes go both ways. Two
 threaded searches, one small kernel and one JSON test turn against Blood; three LZ4 tests and one disk-usage test turn in its favour. All eight were within 14% of level when published.
@@ -184,16 +184,16 @@ threaded searches, one small kernel and one JSON test turn against Blood; three 
 **The same words.** Our engines produce identical tokens in all three languages, as the preprint reports for its own. In a separate run of 97 tokens our f32 text has 353 characters
 and opens with the sentences the preprint quotes; it reports 353 for 96 tokens. The 8-bit text has 338 characters against 339. We do not know whether the two count tokens in the same way.
 
-**f32 speed.** Table 2 compares the cells that can be compared, against pool C.
+**f32 speed.** Table 2 compares the cells that can be compared, against both of our C builds.
 
-| Model, threads | Blood vs C, published | Blood vs C, here | Rust vs C, published | Rust vs C, here |
-|---|---|---|---|---|
-| 42M, 1 | +8.1% | -2.1% (-3.2 to -0.3) | -0.5% | +0.2% (-1.0 to +1.3) |
-| 42M, 4 | -4.9% | -0.3% (-1.6 to +0.8) | -9.5% | +0.7% (-0.6 to +1.5) |
-| 42M, 8 | -2.1% | -0.8% (-1.5 to 0.0) | -6.8% | -0.4% (-1.0 to +0.1) |
-| In cache, 1 | -0.1% | -2.0% (-3.5 to +0.1) | -6.5% | +1.3% (-0.8 to +3.4) |
+| Model, threads | Blood, published | Blood vs OpenMP C | Blood vs pool C | Rust, published | Rust vs pool C |
+|---|---|---|---|---|---|
+| 42M, 1 | +8.1% | -1.5% (-2.9 to +0.9) | -2.1% (-3.2 to -0.3) | -0.5% | +0.2% (-1.0 to +1.3) |
+| 42M, 4 | -4.9% | -0.6% (-1.3 to +0.5) | -0.3% (-1.6 to +0.8) | -9.5% | +0.7% (-0.6 to +1.5) |
+| 42M, 8 | -2.1% | +0.3% (-0.6 to +1.5) | -0.8% (-1.5 to 0.0) | -6.8% | -0.4% (-1.0 to +0.1) |
+| In cache, 1 | -0.1% | -2.9% (-3.9 to -1.2) | -2.0% (-3.5 to +0.1) | -6.5% | +1.3% (-0.8 to +3.4) |
 
-Table: f32 speed. The published columns are against C with OpenMP, ours against pool C. Blood 0.0.19, 30 rounds, every buffer at the start of a page. The
+Table: f32 speed against C. The published columns are against C with OpenMP; the other columns are ours. Blood 0.0.19, 30 rounds, every buffer at the start of a page. The
 last row compares the preprint's 15M model with our 15.9 MB model. The 42M model
 fits neither processor's cache; the models in the last row fit theirs.
 
@@ -317,7 +317,7 @@ Table: Claims by others. Speed ratios above 1 mean Blood is faster. The B-tree s
 The C++ rows use the source's own summary for each workload. The published pixel figure is against Rust built with musl; against that build ours are 0.82x at first and 1.05x later. In the game rows our intervals (0.93 to 1.07 and 0.89 to 1.01) include level.
 
 **The B-tree wins seem to come from the tree, not from the language.** The article says so, and our runs agree. The two
-fastest ports redesigned the data structure. Against Rust versions of the same designs, Blood runs at 0.98 and 0.57 of the speed for Astra's design (numbers, text), and at 0.95 and 0.92 for Opus's. The article's own test driver for
+fastest ports redesigned the data structure. Table 4 compares each port with the original Rust tree. Against a Rust version of the same new design, Blood runs at 0.98 and 0.57 of the speed for Astra's design (numbers, text), and at 0.95 and 0.92 for Opus's. The article's own test driver for
 the Rust original was missing, so we rebuilt one around the same library. A sixth port, by Gemini, returned checksums that differ from the Rust original's in four of six tests with number keys, so we give no speed for those; its text results
 match. The article has Astra's port about 15% ahead of its Rust twin on numbers, at the edge of what it counts as a tie; here the two are level. It also notes that the Kimi and DeepSeek ports skip the full text comparison, so their text figures may flatter them. Each port is one attempt by one model.
 
@@ -371,7 +371,7 @@ Changing the build, the way the input arrives and buffer placement did not bring
 
 # Limitations
 
-- **One computer.** Everything was timed on one Zen 3 desktop under WSL2. We do not know what a load across two cache lines costs on
+- **One computer.** Everything was timed on one Zen 3 desktop under WSL2, which adds noise of its own. Alternating the programs spreads that noise over all of them but does not remove it. We do not know what a load across two cache lines costs on
   Zen 4 or on Intel, and the size of the 16-byte effect may be quite different there.
 - **Not the preprint's code.** Our engines are new. A difference from the preprint may come from our code, its code, the processor, the memory or the
   placement of its buffers. "Not reproduced" here means on different hardware with different code.
