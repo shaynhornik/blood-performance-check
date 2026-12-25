@@ -69,3 +69,8 @@ sole author and is accountable for the content.
 ## Licence
 
 Code: MIT. Paper, documents and data: CC BY 4.0 (see `LICENSE-DATA`). Corrections are welcome as GitHub issues.
+
+## Cite
+
+Hornik, S. (2026). *Do Blood's Speed Claims Hold Up? An Independent Re-Run on One Desktop, and What Sixteen Bytes Can Do to a Benchmark*. Zenodo.
+https://doi.org/10.5281/zenodo.25633477

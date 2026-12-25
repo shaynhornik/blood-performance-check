@@ -413,7 +413,7 @@ to any project tested here. Two of the B-tree ports in Section 5.4 were written 
 # Data and code {.unnumbered}
 
 Our engines, the harnesses, the retained timings, the runs we set aside, the lab notebook and the scripts that rebuild the ratios, intervals and figures are at
-<https://github.com/ShaynHornik/blood-performance-check> (code under the MIT licence; data and text under CC BY 4.0). A few results survive only as summaries: memory peaks, one compiler test, and module and file sizes.
+<https://github.com/ShaynHornik/blood-performance-check> and archived at <https://doi.org/10.5281/zenodo.25633477> (code under the MIT licence; data and text under CC BY 4.0). A few results survive only as summaries: memory peaks, one compiler test, and module and file sizes.
 
 # References {.unnumbered}
 
