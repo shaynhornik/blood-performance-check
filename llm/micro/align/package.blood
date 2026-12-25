@@ -1,0 +1,6 @@
+Package {
+    name: "align"
+    src: "."
+    entry: "align.main"
+    caps: [.Stdio]
+}

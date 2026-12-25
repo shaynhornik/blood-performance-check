@@ -1,0 +1,16 @@
+/// Makes large vectors of 8-lane elements and of plain floats, to see where their memory lands.
+namespace align
+
+@align(64)
+priv struct Block { v: [f32; 16] }
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let wide: Vec<simd<f32, 8>> = [std.simd.f32x8.splat(1.0) for _ in 0..500000u64]
+    let plain: Vec<f32> = [1.0f32 for _ in 0..5000000u64]
+    let reserved: Vec<f32> = Vec.with_capacity(6000000)
+    for _ in 0..6000000u64 { reserved.push(1.0) }
+    let acc = std.simd.f32x8.splat(0.0)
+    for i in 0..wide.len() { acc = std.simd.f32x8.add(acc, wide[i]) }
+    let total = std.simd.f32x8.reduce_add(acc) + plain[4999999] + reserved[5999999]
+    std.sys.Stdio.write_out("total ${total.to_f64()} wide ${wide.len()}\n")?
+}

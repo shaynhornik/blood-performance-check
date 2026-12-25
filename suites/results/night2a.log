@@ -1,0 +1,88 @@
+=== bloodlab  2026-12-24 23:44:12  load average: 1.61, 1.26, 1.22
+
+bloodlab | replay-verify 98 s game x1000   load 1.10   outputs identical
+  blood-0.0.19                            2.92 ms  CV  3.7%   0.99x (0.92-1.03) rust-1.100.1-default   1.03x (0.98-1.08) rust-1.100.1-overflow-checks
+  blood-0.0.21                            2.94 ms  CV  3.9%   0.99x (0.92-1.02) rust-1.100.1-default   1.02x (0.97-1.07) rust-1.100.1-overflow-checks
+  blood-0.0.22                            3.10 ms  CV  4.7%   0.93x (0.89-1.01) rust-1.100.1-default   0.97x (0.93-1.07) rust-1.100.1-overflow-checks
+  rust-1.100.1-default                    2.90 ms  CV  5.2%
+  rust-1.100.1-overflow-checks            3.00 ms  CV  4.8%
+ALL-DONE
+=== pixels  2026-12-24 23:52:40  load average: 1.10, 1.09, 1.14
+
+pixels | pixel-restore/seed-42   load 1.12   outputs identical
+  rust-1.100.1-gnu                        3.65 ms  CV  8.7%
+  rust-1.100.1-musl                       3.68 ms  CV  9.6%
+  blood-0.0.19                            4.48 ms  CV 13.7%   0.81x (0.79-0.87) rust-1.100.1-gnu   0.82x (0.79-0.88) rust-1.100.1-musl
+  blood-0.0.22                            4.50 ms  CV 11.7%   0.81x (0.79-0.88) rust-1.100.1-gnu   0.82x (0.79-0.90) rust-1.100.1-musl
+
+pixels | pixel-restore/seed-314   load 1.15   outputs identical
+  rust-1.100.1-gnu                        3.34 ms  CV  7.7%
+  rust-1.100.1-musl                       3.31 ms  CV  8.7%
+  blood-0.0.19                            4.14 ms  CV 10.1%   0.80x (0.79-0.83) rust-1.100.1-gnu   0.80x (0.78-0.83) rust-1.100.1-musl
+  blood-0.0.22                            4.19 ms  CV 12.6%   0.80x (0.78-0.83) rust-1.100.1-gnu   0.79x (0.77-0.83) rust-1.100.1-musl
+
+pixels | pixel-restore/seed-2026   load 1.18   outputs identical
+  rust-1.100.1-gnu                        3.58 ms  CV  8.6%
+  rust-1.100.1-musl                       3.55 ms  CV 11.4%
+  blood-0.0.19                            4.47 ms  CV 12.1%   0.80x (0.78-0.83) rust-1.100.1-gnu   0.79x (0.78-0.83) rust-1.100.1-musl
+  blood-0.0.22                            4.43 ms  CV 14.0%   0.81x (0.79-0.89) rust-1.100.1-gnu   0.80x (0.78-0.88) rust-1.100.1-musl
+ALL-DONE
+=== langbench  2026-12-24 23:53:48  load average: 1.18, 1.12, 1.14
+
+langbench | raster2d/tiger   load 1.17   outputs identical
+  blood-0.0.19                           27.74 ms  CV  1.4%   0.80x (0.80-0.81) cpp-clang18   0.86x (0.86-0.87) rust-1.100.1
+  blood-0.0.21                           26.61 ms  CV  1.5%   0.84x (0.83-0.84) cpp-clang18   0.90x (0.90-0.90) rust-1.100.1
+  blood-0.0.22                           26.68 ms  CV  2.2%   0.83x (0.83-0.84) cpp-clang18   0.90x (0.89-0.90) rust-1.100.1
+  cpp-clang18                            22.25 ms  CV  3.6%
+  rust-1.100.1                           23.97 ms  CV  2.2%
+
+langbench | mini-wasm/coremark   load 1.14   outputs identical
+  blood-0.0.19                           57.29 ms  CV  3.7%   0.71x (0.71-0.71) cpp-clang18   0.77x (0.77-0.78) rust-1.100.1
+  blood-0.0.21                           56.25 ms  CV 33.3%   0.72x (0.72-0.73) cpp-clang18   0.79x (0.78-0.79) rust-1.100.1
+  blood-0.0.22                           56.37 ms  CV  2.0%   0.72x (0.72-0.73) cpp-clang18   0.78x (0.78-0.79) rust-1.100.1
+  cpp-clang18                            40.73 ms  CV  2.0%
+  rust-1.100.1                           44.22 ms  CV  1.0%
+
+langbench | mini-sql/tpch   load 1.11   outputs identical
+  blood-0.0.19                           91.16 ms  CV  3.8%   0.97x (0.95-0.99) cpp-clang18   1.01x (0.99-1.04) rust-1.100.1
+  blood-0.0.21                           90.71 ms  CV  4.2%   0.98x (0.95-0.99) cpp-clang18   1.02x (0.99-1.04) rust-1.100.1
+  blood-0.0.22                           92.27 ms  CV  3.4%   0.96x (0.94-0.98) cpp-clang18   1.00x (0.98-1.02) rust-1.100.1
+  cpp-clang18                            88.83 ms  CV  2.5%
+  rust-1.100.1                           92.48 ms  CV  3.4%
+
+langbench | mini-uv/crates-10k   load 1.09   outputs identical
+  blood-0.0.19                           47.24 ms  CV  2.0%   1.24x (1.23-1.25) cpp-clang18   1.19x (1.18-1.21) rust-1.100.1
+  blood-0.0.21                           45.83 ms  CV  1.5%   1.27x (1.27-1.28) cpp-clang18   1.23x (1.22-1.24) rust-1.100.1
+  blood-0.0.22                           45.54 ms  CV  1.4%   1.28x (1.28-1.29) cpp-clang18   1.24x (1.23-1.25) rust-1.100.1
+  cpp-clang18                            58.41 ms  CV  1.4%
+  rust-1.100.1                           56.31 ms  CV  2.0%
+
+langbench | cdcl-sat/3col120_5_2   load 1.06   outputs identical
+  blood-0.0.19                          178.31 ms  CV  2.7%   0.86x (0.86-0.86) cpp-clang18   0.88x (0.87-0.88) rust-1.100.1
+  blood-0.0.21                          165.52 ms  CV  1.7%   0.93x (0.92-0.93) cpp-clang18   0.95x (0.94-0.95) rust-1.100.1
+  blood-0.0.22                          165.87 ms  CV  1.8%   0.92x (0.92-0.93) cpp-clang18   0.94x (0.94-0.95) rust-1.100.1
+  cpp-clang18                           153.33 ms  CV  2.5%
+  rust-1.100.1                          156.66 ms  CV  2.9%
+
+langbench | cdcl-sat/3col160_5_6   load 1.05   outputs identical
+  blood-0.0.19                           94.48 ms  CV  1.6%   0.84x (0.84-0.85) cpp-clang18   0.86x (0.85-0.86) rust-1.100.1
+  blood-0.0.21                           86.66 ms  CV  1.4%   0.92x (0.92-0.93) cpp-clang18   0.94x (0.93-0.94) rust-1.100.1
+  blood-0.0.22                           87.10 ms  CV  0.9%   0.92x (0.91-0.92) cpp-clang18   0.93x (0.93-0.94) rust-1.100.1
+  cpp-clang18                            79.78 ms  CV  1.0%
+  rust-1.100.1                           81.09 ms  CV  0.7%
+
+langbench | zlib/silesia   load 1.32   outputs identical
+  blood-0.0.19                         1286.99 ms  CV  4.6%   0.95x (0.94-1.00) cpp-clang18   0.99x (0.97-1.03) rust-1.100.1
+  blood-0.0.21                         1289.12 ms  CV  4.3%   0.95x (0.93-1.00) cpp-clang18   0.98x (0.96-1.03) rust-1.100.1
+  blood-0.0.22                         1288.71 ms  CV  4.7%   0.95x (0.94-0.99) cpp-clang18   0.99x (0.95-1.03) rust-1.100.1
+  cpp-clang18                          1226.83 ms  CV  4.3%
+  rust-1.100.1                         1269.55 ms  CV  9.3%
+
+langbench | zlib/synthetic   load 1.38   outputs identical
+  blood-0.0.19                           24.60 ms  CV  2.1%   1.01x (0.99-1.01) cpp-clang18   1.03x (1.01-1.04) rust-1.100.1
+  blood-0.0.21                           24.59 ms  CV  2.2%   1.01x (1.00-1.02) cpp-clang18   1.03x (1.02-1.04) rust-1.100.1
+  blood-0.0.22                           24.57 ms  CV  1.2%   1.01x (1.00-1.01) cpp-clang18   1.03x (1.02-1.04) rust-1.100.1
+  cpp-clang18                            24.74 ms  CV  1.5%
+  rust-1.100.1                           25.24 ms  CV  1.6%
+ALL-DONE
+NIGHT2-DONE 2026-12-24 23:59:13

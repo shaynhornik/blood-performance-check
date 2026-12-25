@@ -1,0 +1,6 @@
+Package {
+    name: "micro"
+    src: "."
+    entry: "micro.main"
+    caps: [.Stdio]
+}

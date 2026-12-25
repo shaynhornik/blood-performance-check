@@ -1,0 +1,841 @@
+/// Llama2-architecture inference, f32 or Q8_0 weights, 1 to 64 threads. Greedy decoding from BOS.
+/// Same algorithm, same order of floating-point operations and same split of the work as the C and
+/// Rust versions beside it. Reads a llama2.c v0 checkpoint or the Q8_0 one quantize.py writes.
+///
+/// usage: llm CHECKPOINT STEPS THREADS [START [shared]]
+/// prints: one line of token ids, then "tok/s <rate> elapsed_ns <ns> steps <n>", then "state <hash>"
+namespace llm
+
+// ---- kernels ----
+
+/// The eight lanes are summed as ((a0+a4)+(a2+a6)) + ((a1+a5)+(a3+a7)).
+@inline
+priv fn reduce(s: simd<f32, 8>) -> f32 {
+    let v = std.simd.f32x8.to_array(s)
+    ((v[0] + v[4]) + (v[2] + v[6])) + ((v[1] + v[5]) + (v[3] + v[7]))
+}
+
+/// Dot product with four 8-lane FMA accumulators. The length is a multiple of 8.
+@inline
+priv fn dot(a: [f32], b: [f32]) -> f32 requires a.len() == b.len() {
+    let n = a.len()
+    let s0 = std.simd.f32x8.splat(0.0)
+    let s1 = std.simd.f32x8.splat(0.0)
+    let s2 = std.simd.f32x8.splat(0.0)
+    let s3 = std.simd.f32x8.splat(0.0)
+    let i: u64 = 0
+    while i + 32 <= n {
+        s0 = std.simd.f32x8.fma(std.simd.f32x8.load_slice(a, i), std.simd.f32x8.load_slice(b, i), s0)
+        s1 = std.simd.f32x8.fma(std.simd.f32x8.load_slice(a, i + 8), std.simd.f32x8.load_slice(b, i + 8), s1)
+        s2 = std.simd.f32x8.fma(std.simd.f32x8.load_slice(a, i + 16), std.simd.f32x8.load_slice(b, i + 16), s2)
+        s3 = std.simd.f32x8.fma(std.simd.f32x8.load_slice(a, i + 24), std.simd.f32x8.load_slice(b, i + 24), s3)
+        i = i + 32
+    }
+    while i + 8 <= n {
+        s0 = std.simd.f32x8.fma(std.simd.f32x8.load_slice(a, i), std.simd.f32x8.load_slice(b, i), s0)
+        i = i + 8
+    }
+    reduce(std.simd.f32x8.add(std.simd.f32x8.add(s0, s1), std.simd.f32x8.add(s2, s3)))
+}
+
+/// Sixteen products, summed in pairs.
+@inline(always)
+priv fn pairs(w: [i8], x: [i8], at: u64) -> simd<i32, 8> requires w.len() == x.len() && at + 16 <= w.len() {
+    std.simd.i16x16.madd(std.simd.i16x16.widen_i8(std.simd.i8x16.load_slice(w, at)), std.simd.i16x16.widen_i8(std.simd.i8x16.load_slice(x, at)))
+}
+
+/// The 32 products of one block, summed into eight integer lanes. The `max` changes nothing (no pair
+/// is below -2 * 127 * 127), but without it LLVM regroups the additions, no longer sees the second
+/// vpmaddwd and uses 32-bit multiplications, at half the speed.
+@inline(always)
+priv fn block(w: [i8], x: [i8], at: u64) -> simd<i32, 8> requires w.len() == x.len() && at + 32 <= w.len() {
+    std.simd.i32x8.wrapping_add(pairs(w, x, at), std.simd.i32x8.max(pairs(w, x, at + 16), std.simd.i32x8.splat(-32767)))
+}
+
+/// Adds neighbours, as vphaddd does: std.simd has no such call, but this compiles to it.
+@inline(always)
+priv fn add_pairs(a: simd<i32, 8>, b: simd<i32, 8>) -> simd<i32, 8> {
+    let x = std.simd.i32x8.to_array(a)
+    let y = std.simd.i32x8.to_array(b)
+    std.simd.i32x8.wrapping_add(
+        std.simd.i32x8.from_array([x[0], x[2], y[0], y[2], x[4], x[6], y[4], y[6]]),
+        std.simd.i32x8.from_array([x[1], x[3], y[1], y[3], x[5], x[7], y[5], y[7]]))
+}
+
+/// Adds the low and high halves of each.
+@inline(always)
+priv fn add_halves(a: simd<i32, 8>, b: simd<i32, 8>) -> simd<i32, 8> {
+    let x = std.simd.i32x8.to_array(a)
+    let y = std.simd.i32x8.to_array(b)
+    std.simd.i32x8.wrapping_add(
+        std.simd.i32x8.from_array([x[0], x[1], x[2], x[3], y[0], y[1], y[2], y[3]]),
+        std.simd.i32x8.from_array([x[4], x[5], x[6], x[7], y[4], y[5], y[6], y[7]]))
+}
+
+/// Q8_0 dot product. Each block's products are summed exactly, in integers. Eight blocks at a time
+/// are then scaled and FMA'd into eight float lanes, one lane a block; blocks left over go into one
+/// scalar.
+@inline(always)
+priv fn dot_q8(w: [i8], ws: [f32], x: [i8], xs: [f32]) -> f32 requires w.len() == x.len() && ws.len() == xs.len() && w.len() == 32 * ws.len() {
+    let blocks = ws.len()
+    let acc = std.simd.f32x8.splat(0.0)
+    let b: u64 = 0
+    while b + 8 <= blocks {
+        let p = b * 32
+        let lo = add_pairs(add_pairs(block(w, x, p), block(w, x, p + 32)), add_pairs(block(w, x, p + 64), block(w, x, p + 96)))
+        let hi = add_pairs(add_pairs(block(w, x, p + 128), block(w, x, p + 160)), add_pairs(block(w, x, p + 192), block(w, x, p + 224)))
+        acc = std.simd.f32x8.fma(std.simd.i32x8.to_f32(add_halves(lo, hi)), std.simd.f32x8.mul(std.simd.f32x8.load_slice(ws, b), std.simd.f32x8.load_slice(xs, b)), acc)
+        b = b + 8
+    }
+    let rest: f32 = 0.0
+    while b < blocks {
+        let v = block(w, x, b * 32)
+        let two = add_pairs(v, v)
+        let one = std.simd.i32x8.to_array(add_pairs(two, two))
+        rest = std.f32.fma(one[0].wrapping_add(one[4]).to_f32(), ws[b] * xs[b], rest)
+        b = b + 1
+    }
+    reduce(acc) + rest
+}
+
+/// The largest lane.
+@inline(always)
+priv fn largest(m: simd<f32, 8>) -> f32 {
+    let a = std.simd.f32x8.to_array(m)
+    let b = std.simd.f32x8.to_array(std.simd.f32x8.max(m, std.simd.f32x8.from_array([a[4], a[5], a[6], a[7], a[0], a[1], a[2], a[3]])))
+    let c = std.simd.f32x8.from_array(b)
+    let d = std.simd.f32x8.to_array(std.simd.f32x8.max(c, std.simd.f32x8.from_array([b[2], b[3], b[0], b[1], b[6], b[7], b[4], b[5]])))
+    if d[1] > d[0] { d[1] } else { d[0] }
+}
+
+/// Quantizes x per block of 32: scale = max|x| / 127, values rounded to nearest, ties to even.
+priv fn quantize(mut q: [i8], mut s: [f32], x: [f32]) requires q.len() == x.len() && 32 * s.len() == x.len() {
+    let n = x.len()
+    // Adding 1.5 * 2^23 leaves the rounded value in the low bits of the sum.
+    let round = std.simd.f32x8.splat(12582912.0)
+    let at: u64 = 0
+    let b: u64 = 0
+    while at + 32 <= n {
+        let a0 = std.simd.f32x8.load_slice(x, at)
+        let a1 = std.simd.f32x8.load_slice(x, at + 8)
+        let a2 = std.simd.f32x8.load_slice(x, at + 16)
+        let a3 = std.simd.f32x8.load_slice(x, at + 24)
+        let scale = largest(std.simd.f32x8.max(
+            std.simd.f32x8.max(std.simd.f32x8.abs(a0), std.simd.f32x8.abs(a1)),
+            std.simd.f32x8.max(std.simd.f32x8.abs(a2), std.simd.f32x8.abs(a3)))) / 127.0
+        s[b] = scale
+        let inv = std.simd.f32x8.splat(if scale != 0.0 { 1.0 / scale } else { 0.0 })
+        let r0 = std.simd.f32x8.to_array(std.simd.f32x8.add(std.simd.f32x8.mul(a0, inv), round))
+        let r1 = std.simd.f32x8.to_array(std.simd.f32x8.add(std.simd.f32x8.mul(a1, inv), round))
+        let r2 = std.simd.f32x8.to_array(std.simd.f32x8.add(std.simd.f32x8.mul(a2, inv), round))
+        let r3 = std.simd.f32x8.to_array(std.simd.f32x8.add(std.simd.f32x8.mul(a3, inv), round))
+        std.simd.i8x32.store_slice(std.simd.i8x32.from_array([
+            low(r0[0]), low(r0[1]), low(r0[2]), low(r0[3]), low(r0[4]), low(r0[5]), low(r0[6]), low(r0[7]),
+            low(r1[0]), low(r1[1]), low(r1[2]), low(r1[3]), low(r1[4]), low(r1[5]), low(r1[6]), low(r1[7]),
+            low(r2[0]), low(r2[1]), low(r2[2]), low(r2[3]), low(r2[4]), low(r2[5]), low(r2[6]), low(r2[7]),
+            low(r3[0]), low(r3[1]), low(r3[2]), low(r3[3]), low(r3[4]), low(r3[5]), low(r3[6]), low(r3[7]),
+        ]), mut q, at)
+        at = at + 32
+        b = b + 1
+    }
+}
+@inline(always)
+priv fn low(x: f32) -> i8 { std.f32.to_bits(x).to_i8() }
+
+// ---- shared math ----
+// The languages' own exp, sin, cos and pow differ in the last bit. With f32 weights that has not
+// changed a token, and each engine uses its library's, as the first engines did. With Q8_0 weights
+// one bit can move an activation to the next of 127 steps, so there all three use the code below. A
+// fifth argument (any word) makes f32 runs use it too.
+
+@inline(always)
+@overflow(wrap)
+priv fn exp_shared(given: f32) -> f32 {
+    let low: f32 = if given < -87.0 { -87.0 } else { given }
+    let x: f32 = if low > 88.0 { 88.0 } else { low }
+    let t = x * 1.44269504 + 12582912.0   // the nearest whole number of ln 2s, in the low bits
+    let n = t - 12582912.0
+    let r = std.f32.fma(n, 0.0002121944400, std.f32.fma(n, -0.693359375, x))
+    let p: f32 = 0.00019875691500
+    p = std.f32.fma(p, r, 0.0013981999507)
+    p = std.f32.fma(p, r, 0.0083334519073)
+    p = std.f32.fma(p, r, 0.041665795894)
+    p = std.f32.fma(p, r, 0.16666665459)
+    p = std.f32.fma(p, r, 0.50000001201)
+    p = std.f32.fma(p, r, 1.0)
+    p = std.f32.fma(p, r, 1.0)
+    p * power(t)
+}
+
+/// xs = exp_shared(xs - top), eight at a time: the compiler does not vectorize the scalar one here.
+@overflow(wrap)
+priv fn exp_shared_all(mut xs: [f32], top: f32) {
+    let n = xs.len()
+    let shift = std.simd.f32x8.splat(12582912.0)
+    let one = std.simd.f32x8.splat(1.0)
+    let i: u64 = 0
+    while i + 8 <= n {
+        let given = std.simd.f32x8.sub(std.simd.f32x8.load_slice(xs, i), std.simd.f32x8.splat(top))
+        let x = std.simd.f32x8.min(std.simd.f32x8.max(given, std.simd.f32x8.splat(-87.0)), std.simd.f32x8.splat(88.0))
+        let t = std.simd.f32x8.add(std.simd.f32x8.mul(x, std.simd.f32x8.splat(1.44269504)), shift)
+        let n8 = std.simd.f32x8.sub(t, shift)
+        let r = std.simd.f32x8.fma(n8, std.simd.f32x8.splat(0.0002121944400), std.simd.f32x8.fma(n8, std.simd.f32x8.splat(-0.693359375), x))
+        let p = std.simd.f32x8.splat(0.00019875691500)
+        p = std.simd.f32x8.fma(p, r, std.simd.f32x8.splat(0.0013981999507))
+        p = std.simd.f32x8.fma(p, r, std.simd.f32x8.splat(0.0083334519073))
+        p = std.simd.f32x8.fma(p, r, std.simd.f32x8.splat(0.041665795894))
+        p = std.simd.f32x8.fma(p, r, std.simd.f32x8.splat(0.16666665459))
+        p = std.simd.f32x8.fma(p, r, std.simd.f32x8.splat(0.50000001201))
+        p = std.simd.f32x8.fma(p, r, one)
+        p = std.simd.f32x8.fma(p, r, one)
+        let a = std.simd.f32x8.to_array(t)
+        let two = std.simd.f32x8.from_array([power(a[0]), power(a[1]), power(a[2]), power(a[3]), power(a[4]), power(a[5]), power(a[6]), power(a[7])])
+        std.simd.f32x8.store_slice(std.simd.f32x8.mul(p, two), mut xs, i)
+        i = i + 8
+    }
+    while i < n {
+        xs[i] = exp_shared(xs[i] - top)
+        i = i + 1
+    }
+}
+
+/// Two to the whole number in the low bits of t.
+@inline(always)
+@overflow(wrap)
+priv fn power(t: f32) -> f32 { std.f32.from_bits((std.f32.to_bits(t) - 0x4b400000u32 + 127u32) << 23) }
+
+/// cos and sin of pos * 10000^(-2j/hs), by series and repeated rotation in double precision.
+priv fn rotation_shared(mut co: [f32], mut si: [f32], steps: u64, half: u64) requires co.len() == steps * half && si.len() == steps * half {
+    for j in 0..half {
+        let y: f64 = -9.210340371976184 * j.to_f64() / half.to_f64() / 1024.0
+        let f: f64 = 1.0
+        for k in 0..8 { f = 1.0 + f * y / (8 - k).to_f64() }
+        for _ in 0..10 { f = f * f }
+        let c1: f64 = 1.0
+        let s1: f64 = 1.0
+        for k in 0..11 {
+            let i = 11 - k
+            c1 = 1.0 - c1 * f * f / ((2 * i - 1) * (2 * i)).to_f64()
+            s1 = 1.0 - s1 * f * f / ((2 * i) * (2 * i + 1)).to_f64()
+        }
+        s1 = s1 * f
+        let c: f64 = 1.0
+        let s: f64 = 0.0
+        for p in 0..steps {
+            co[p * half + j] = c.to_f32()
+            si[p * half + j] = s.to_f32()
+            let next = c * c1 - s * s1
+            s = s * c1 + c * s1
+            c = next
+        }
+    }
+}
+
+/// out = weight * x / rms(x)
+priv fn rmsnorm(mut out: [f32], x: [f32], weight: [f32]) requires out.len() == x.len() && weight.len() == x.len() {
+    let n = x.len()
+    let s = std.simd.f32x8.splat(1.0 / std.f32.sqrt(dot(x, x) / n.to_f32() + 0.00001))
+    let i: u64 = 0
+    while i + 8 <= n {
+        std.simd.f32x8.store_slice(std.simd.f32x8.mul(std.simd.f32x8.load_slice(weight, i), std.simd.f32x8.mul(s, std.simd.f32x8.load_slice(x, i))), mut out, i)
+        i = i + 8
+    }
+}
+
+/// y += a * x. Both slices have the same length, so the test in the loop header covers every access.
+@inline
+priv fn axpy(mut y: [f32], x: [f32], a: f32) requires y.len() == x.len() {
+    let n = x.len()
+    let s = std.simd.f32x8.splat(a)
+    let i: u64 = 0
+    while i + 8 <= n {
+        std.simd.f32x8.store_slice(std.simd.f32x8.fma(s, std.simd.f32x8.load_slice(x, i), std.simd.f32x8.load_slice(y, i)), mut y, i)
+        i = i + 8
+    }
+}
+
+/// y += x
+priv fn add(mut y: [f32], x: [f32]) requires y.len() == x.len() {
+    let n = x.len()
+    let i: u64 = 0
+    while i + 8 <= n {
+        std.simd.f32x8.store_slice(std.simd.f32x8.add(std.simd.f32x8.load_slice(y, i), std.simd.f32x8.load_slice(x, i)), mut y, i)
+        i = i + 8
+    }
+}
+
+// ---- memory ----
+
+/// A vector lands wherever the allocator puts it, so every buffer starts `o` floats into its vector.
+priv fn floats(n: u64) -> Vec<f32> { [0.0f32 for _ in 0..n + 16] }
+priv fn bytes(n: u64) -> Vec<i8> { [0i8 for _ in 0..n + 64] }
+
+/// A vector of floats that threads hand to each other, two to a word. Blood has no plain memory that
+/// one thread writes while others hold a view of it, so each thread computes in its own buffers and
+/// copies what others need through one of these. Relaxed is enough: the barrier orders it.
+priv fn exchange(floats: u64) -> Vec<std.sync.Atomic<u64>> { [std.sync.Atomic.new(0u64) for _ in 0..floats / 2] }
+
+/// Copies `mine` out to place `at` on. Both `at` and the length are even.
+priv fn put(to: [std.sync.Atomic<u64>], at: u64, mine: [f32]) requires (at + mine.len()) / 2 <= to.len() {
+    let n = mine.len() / 2
+    let to = to[at / 2..at / 2 + n]
+    for i in 0..n {
+        to[i].store(std.f32.to_bits(mine[2 * i]).to_u64() | (std.f32.to_bits(mine[2 * i + 1]).to_u64() << 32), .Relaxed)
+    }
+}
+
+/// Copies place `at` on into `mine`.
+priv fn get(from: [std.sync.Atomic<u64>], at: u64, mut mine: [f32]) requires (at + mine.len()) / 2 <= from.len() {
+    let n = mine.len() / 2
+    let from = from[at / 2..at / 2 + n]
+    for i in 0..n {
+        let v = from[i].load(.Relaxed)
+        mine[2 * i] = std.f32.from_bits(v.to_u32())
+        mine[2 * i + 1] = std.f32.from_bits((v >> 32).to_u32())
+    }
+}
+
+/// Copies all of `n` floats but lo..hi in: that part this thread worked out itself.
+priv fn get_others(from: [std.sync.Atomic<u64>], mut mine: Vec<f32>, o: u64, n: u64, lo: u64, hi: u64) requires lo <= hi && hi <= n && o + n <= mine.len() {
+    if lo > 0 {
+        let part = mine.items.slice_mut(o, o + lo)
+        get(from, 0, mut part)
+    }
+    if hi < n {
+        let part = mine.items.slice_mut(o + hi, o + n)
+        get(from, hi, mut part)
+    }
+}
+
+// ---- model ----
+
+/// f32 weights are in `f`; Q8_0 weights are in `q`, with a scale for every 32 of them in `s`.
+priv struct Tensor { f: Vec<f32>, q: Vec<i8>, s: Vec<f32> }
+
+priv struct Model {
+    dim: u64, hidden: u64, layers: u64, heads: u64, vocab: u64, steps: u64, hs: u64,
+    threads: u64, o: u64, q8: bool, shared_math: bool, shared: bool,
+    emb: Tensor, wq: Tensor, wk: Tensor, wv: Tensor, wo: Tensor, w1: Tensor, w2: Tensor, w3: Tensor, own_wcls: Tensor,
+    rms_att: Vec<f32>, rms_ffn: Vec<f32>, rms_final: Vec<f32>, rot_cos: Vec<f32>, rot_sin: Vec<f32>,
+}
+
+/// One word starts a step (its value changes every time), one word per worker ends it, each on its
+/// own 128 bytes.
+@align(128)
+priv struct Go { turn: std.sync.Atomic<u64>, job: std.sync.Atomic<u64>, layer: std.sync.Atomic<u64>, pos: std.sync.Atomic<u64> }
+@align(128)
+priv struct Done { turn: std.sync.Atomic<u64>, best: std.sync.Atomic<u64> }
+
+priv struct Shared {
+    go: Go, done: Vec<Done>,
+    x: Vec<std.sync.Atomic<u64>>, q: Vec<std.sync.Atomic<u64>>, k: Vec<std.sync.Atomic<u64>>, v: Vec<std.sync.Atomic<u64>>,
+    att: Vec<std.sync.Atomic<u64>>, out: Vec<std.sync.Atomic<u64>>, h: Vec<std.sync.Atomic<u64>>,
+}
+
+/// What one thread owns: its working vectors, and the key and value cache of its heads.
+priv struct Own {
+    xb: Vec<f32>, xb2: Vec<f32>, q: Vec<f32>, k: Vec<f32>, v: Vec<f32>, hb: Vec<f32>, logits: Vec<f32>,
+    xq: Vec<i8>, xs: Vec<f32>, kc: Vec<f32>, vc: Vec<f32>, att: Vec<f32>,
+}
+
+/// Where thread t's rows of n start: equal parts, cut at even rows.
+@inline
+priv fn cut(n: u64, t: u64, threads: u64) -> u64 { if t == threads { n } else { n * t / threads / 2 * 2 } }
+
+priv fn Own.new(m: Model, t: u64) -> Own {
+    let widest = std.num.max(m.dim, m.hidden)
+    let cache = m.layers * m.steps * (m.heads * (t + 1) / m.threads - m.heads * t / m.threads) * m.hs
+    Own {
+        xb: floats(m.dim), xb2: floats(m.dim), q: floats(m.dim), k: floats(m.dim), v: floats(m.dim), hb: floats(m.hidden),
+        logits: floats(cut(m.vocab, t + 1, m.threads) - cut(m.vocab, t, m.threads)),
+        xq: bytes(widest), xs: floats(widest / 32 + 1), kc: floats(cache), vc: floats(cache), att: floats(m.steps),
+    }
+}
+
+/// out[r] = w[row + r] . x for every r. x is given both ways; the model decides which is used.
+/// The rows are walked by addition: working each start out as r * cols costs checked multiplications.
+priv fn matmul(m: Model, mut out: [f32], x: [f32], xq: [i8], xs: [f32], w: Tensor, row: u64) requires xq.len() == x.len() && 32 * xs.len() == x.len() || !m.q8 {
+    let cols = x.len()
+    let rows = out.len()
+    if m.q8 {
+        let blocks = xs.len()
+        let from = 4 * m.o + row * cols
+        let from_s = m.o + row * blocks
+        for r in 0..rows {
+            let to = from + cols
+            let to_s = from_s + blocks
+            out[r] = dot_q8(w.q[from..to], w.s[from_s..to_s], xq, xs)
+            from = to
+            from_s = to_s
+        }
+    } else {
+        let from = m.o + row * cols
+        for r in 0..rows {
+            let to = from + cols
+            out[r] = dot(w.f[from..to], x)
+            from = to
+        }
+    }
+}
+
+@inline
+priv fn swiglu(a: f32, b: f32, shared_math: bool) -> f32 { a * (1.0 / (1.0 + (if shared_math { exp_shared(0.0 - a) } else { std.f32.exp(0.0 - a) }))) * b }
+
+/// hb[r] = swiglu(w1[row + r] . x, w3[row + r] . x) for every r.
+priv fn feed_up(m: Model, mut hb: [f32], x: [f32], xq: [i8], xs: [f32], row: u64) requires xq.len() == x.len() && 32 * xs.len() == x.len() || !m.q8 {
+    let cols = x.len()
+    let rows = hb.len()
+    if m.q8 {
+        let blocks = xs.len()
+        let from = 4 * m.o + row * cols
+        let from_s = m.o + row * blocks
+        for r in 0..rows {
+            let to = from + cols
+            let to_s = from_s + blocks
+            hb[r] = swiglu(dot_q8(m.w1.q[from..to], m.w1.s[from_s..to_s], xq, xs), dot_q8(m.w3.q[from..to], m.w3.s[from_s..to_s], xq, xs), m.shared_math)
+            from = to
+            from_s = to_s
+        }
+    } else {
+        let from = m.o + row * cols
+        for r in 0..rows {
+            let to = from + cols
+            hb[r] = swiglu(dot(m.w1.f[from..to], x), dot(m.w3.f[from..to], x), m.shared_math)
+            from = to
+        }
+    }
+}
+
+priv const QKV: u64 = 0
+priv const ATTENTION: u64 = 1
+priv const OUT: u64 = 2
+priv const UP: u64 = 3
+priv const DOWN: u64 = 4
+priv const CLASSIFY: u64 = 5
+priv const STOP: u64 = 6
+
+/// Rotates heads h0..h1, adds their keys and values to this thread's cache, and attends.
+priv fn attention(m: Model, mut me: Own, l: u64, pos: u64, h0: u64, h1: u64) {
+    let hs = m.hs
+    let half = hs / 2
+    let o = m.o
+    let mine = (h1 - h0) * hs
+    let inv_sqrt_hs = 1.0 / std.f32.sqrt(hs.to_f32())
+    let rc = m.rot_cos[o + pos * half..o + (pos + 1) * half]
+    let rs = m.rot_sin[o + pos * half..o + (pos + 1) * half]
+    for h in h0..h1 {
+        // Where this head's keys and values start for position 0 and for this one.
+        let first = o + l * m.steps * mine + (h - h0) * hs
+        let here = first + pos * mine
+        let at = o + h * hs
+        {
+            let q = me.q.items.slice_mut(at, at + hs)
+            let k = me.k[at..at + hs]
+            let n = me.kc.items.slice_mut(here, here + hs)
+            for j in 0..half {
+                let co = rc[j]
+                let si = rs[j]
+                let a = q[2 * j]
+                let b = q[2 * j + 1]
+                let d = k[2 * j]
+                let e = k[2 * j + 1]
+                q[2 * j] = a * co - b * si
+                q[2 * j + 1] = a * si + b * co
+                n[2 * j] = d * co - e * si
+                n[2 * j + 1] = d * si + e * co
+            }
+            let v = me.v[at..at + hs]
+            let kept = me.vc.items.slice_mut(here, here + hs)
+            for j in 0..hs { kept[j] = v[j] }
+        }
+        let qh = me.q[at..at + hs]
+        let att = me.att.items.slice_mut(o, o + pos + 1)
+        let top: f32 = -1.0e30
+        let there = first
+        for i in 0..att.len() {
+            let a = dot(qh, me.kc[there..there + hs]) * inv_sqrt_hs
+            att[i] = a
+            if a > top { top = a }
+            there = there + mine
+        }
+        let total: f32 = 0.0
+        if m.shared_math {
+            exp_shared_all(mut att, top)
+        } else {
+            for i in 0..att.len() { att[i] = std.f32.exp(att[i] - top) }
+        }
+        for i in 0..att.len() { total = total + att[i] }
+        let sum = me.xb.items.slice_mut(at, at + hs)
+        for j in 0..sum.len() { sum[j] = 0.0 }
+        there = first
+        for i in 0..att.len() {
+            axpy(mut sum, me.vc[there..there + hs], att[i] / total)
+            there = there + mine
+        }
+    }
+}
+
+/// A vector of atomics cannot be indexed in place, a slice of them can.
+@inline
+priv fn post_best(sh: Shared, t: u64, best: u64) {
+    let done: [Done] = sh.done
+    done[t].best.store(best, .Relaxed)
+}
+
+/// Thread t's share of one step. With one thread nothing goes through the exchanges. The main thread
+/// (t = 0) already holds what it sent to `x`.
+priv fn share(m: Model, sh: Shared, mut me: Own, job: u64, l: u64, pos: u64, t: u64) {
+    let o = m.o
+    let dim = m.dim
+    let many = m.threads > 1
+    let lo = cut(dim, t, m.threads)
+    let hi = cut(dim, t + 1, m.threads)
+    let h0 = m.heads * t / m.threads
+    let h1 = m.heads * (t + 1) / m.threads
+    if job == QKV || job == UP || job == CLASSIFY {
+        if t > 0 {
+            let xb = me.xb.items.slice_mut(o, o + dim)
+            get(sh.x, 0, mut xb)
+        }
+    }
+    if job == OUT && many { get_others(sh.att, mut me.xb, o, dim, h0 * m.hs, h1 * m.hs) }
+    // How long this step's input is.
+    let n = if job == DOWN { m.hidden } else { dim }
+    if job == DOWN && many { get_others(sh.h, mut me.hb, o, n, cut(n, t, m.threads), cut(n, t + 1, m.threads)) }
+    if m.q8 && job != ATTENTION {
+        let q = me.xq.items.slice_mut(4 * o, 4 * o + n)
+        let s = me.xs.items.slice_mut(o, o + n / 32)
+        quantize(mut q, mut s, if job == DOWN { me.hb[o..o + n] } else { me.xb[o..o + n] })
+    }
+    let xq = me.xq[4 * o..4 * o + n]
+    let xs = me.xs[o..o + n / 32]
+    if job == QKV {
+        let xb = me.xb[o..o + dim]
+        {
+            let q = me.q.items.slice_mut(o + lo, o + hi)
+            matmul(m, mut q, xb, xq, xs, m.wq, l * dim + lo)
+            let k = me.k.items.slice_mut(o + lo, o + hi)
+            matmul(m, mut k, xb, xq, xs, m.wk, l * dim + lo)
+            let v = me.v.items.slice_mut(o + lo, o + hi)
+            matmul(m, mut v, xb, xq, xs, m.wv, l * dim + lo)
+        }
+        if many {
+            put(sh.q, lo, me.q[o + lo..o + hi])
+            put(sh.k, lo, me.k[o + lo..o + hi])
+            put(sh.v, lo, me.v[o + lo..o + hi])
+        }
+    } else if job == ATTENTION {
+        let a = h0 * m.hs
+        let b = h1 * m.hs
+        if many {
+            let q = me.q.items.slice_mut(o + a, o + b)
+            get(sh.q, a, mut q)
+            let k = me.k.items.slice_mut(o + a, o + b)
+            get(sh.k, a, mut k)
+            let v = me.v.items.slice_mut(o + a, o + b)
+            get(sh.v, a, mut v)
+        }
+        attention(m, mut me, l, pos, h0, h1)
+        if many { put(sh.att, a, me.xb[o + a..o + b]) }
+    } else if job == OUT || job == DOWN {
+        {
+            let out = me.xb2.items.slice_mut(o + lo, o + hi)
+            if job == OUT { matmul(m, mut out, me.xb[o..o + n], xq, xs, m.wo, l * dim + lo) } else { matmul(m, mut out, me.hb[o..o + n], xq, xs, m.w2, l * dim + lo) }
+        }
+        if t > 0 { put(sh.out, lo, me.xb2[o + lo..o + hi]) }
+    } else if job == UP {
+        let from = cut(m.hidden, t, m.threads)
+        let to = cut(m.hidden, t + 1, m.threads)
+        {
+            let hb = me.hb.items.slice_mut(o + from, o + to)
+            feed_up(m, mut hb, me.xb[o..o + dim], xq, xs, l * m.hidden + from)
+        }
+        if many { put(sh.h, from, me.hb[o + from..o + to]) }
+    } else {
+        // `logits` holds this thread's rows only, so rows are counted from its first one.
+        let first = cut(m.vocab, t, m.threads)
+        let logits = me.logits.items.slice_mut(o, o + cut(m.vocab, t + 1, m.threads) - first)
+        if m.shared { matmul(m, mut logits, me.xb[o..o + dim], xq, xs, m.emb, first) } else { matmul(m, mut logits, me.xb[o..o + dim], xq, xs, m.own_wcls, first) }
+        let at: u64 = 0
+        let best: f32 = if logits.len() > 0 { logits[0] } else { std.f32.NEG_INFINITY }
+        for i in 1..logits.len() {
+            let v = logits[i]
+            if v > best {
+                best = v
+                at = i
+            }
+        }
+        let packed: u64 = (std.f32.to_bits(best).to_u64() << 32) | (first + at)
+        post_best(sh, t, packed)
+    }
+}
+
+/// Runs one step on every thread and waits for all of them.
+priv fn run(m: Model, sh: Shared, mut me: Own, job: u64, l: u64, pos: u64) {
+    if m.threads == 1 {
+        share(m, sh, mut me, job, l, pos, 0)
+        return
+    }
+    let turn = sh.go.turn.load(.Relaxed) + 1
+    sh.go.job.store(job, .Relaxed)
+    sh.go.layer.store(l, .Relaxed)
+    sh.go.pos.store(pos, .Relaxed)
+    sh.go.turn.store(turn, .Release)
+    if job == STOP { return }
+    share(m, sh, mut me, job, l, pos, 0)
+    let done: [Done] = sh.done
+    for t in 1..m.threads {
+        while done[t].turn.load(.Acquire) != turn { }
+    }
+}
+
+/// A worker's life: wait for a step, do its share, say so.
+priv fn worker(m: Model, sh: Shared, t: u64) {
+    let me = Own.new(m, t)
+    let turn: u64 = 1
+    let done: [Done] = sh.done
+    // The main thread waits for this, so every buffer above is written before the clock starts.
+    while true {
+        while sh.go.turn.load(.Acquire) != turn { }
+        let job = sh.go.job.load(.Relaxed)
+        if job == STOP { return }
+        share(m, sh, mut me, job, sh.go.layer.load(.Relaxed), sh.go.pos.load(.Relaxed), t)
+        done[t].turn.store(turn, .Release)
+        turn = turn + 1
+    }
+}
+
+/// Norms x into xb and sends it to the workers.
+priv fn norm(m: Model, sh: Shared, mut me: Own, x: [f32], weight: [f32]) requires x.len() == m.dim && weight.len() == x.len() {
+    let o = m.o
+    {
+        let xb = me.xb.items.slice_mut(o, o + m.dim)
+        rmsnorm(mut xb, x, weight)
+    }
+    if m.threads > 1 { put(sh.x, 0, me.xb[o..o + m.dim]) }
+}
+
+/// x += the last step's result, gathered from every thread.
+priv fn add_out(m: Model, sh: Shared, mut me: Own, mut x: [f32]) requires x.len() == m.dim {
+    let o = m.o
+    if m.threads > 1 { get_others(sh.out, mut me.xb2, o, m.dim, 0, cut(m.dim, 1, m.threads)) }
+    add(mut x, me.xb2[o..o + m.dim])
+}
+
+priv struct Outcome { tokens: Vec<u64>, elapsed: u64, state: u32 }
+
+/// The main thread: the serial parts, and its share of every step.
+priv fn lead(m: Model, sh: Shared) -> Outcome {
+    let me = Own.new(m, 0)
+    let o = m.o
+    let dim = m.dim
+    let x_store = floats(dim)
+    let x = x_store.items.slice_mut(o, o + dim)
+    let tokens: Vec<u64> = [0u64 for _ in 0..m.steps]
+    let token: u64 = 1   // BOS
+    let start: u64 = 0
+    let done: [Done] = sh.done
+    for pos in 0..m.steps {
+        if pos == 1 { start = std.perf.now_ns() }
+        if m.q8 {
+            let e = m.emb.q[4 * o + token * dim..4 * o + (token + 1) * dim]
+            let es = m.emb.s[o + token * (dim / 32)..o + (token + 1) * (dim / 32)]
+            for b in 0..es.len() {
+                let s = es[b]
+                for i in 0..32 { x[b * 32 + i] = e[b * 32 + i].to_f32() * s }
+            }
+        } else {
+            let e = m.emb.f[o + token * dim..o + (token + 1) * dim]
+            for i in 0..dim { x[i] = e[i] }
+        }
+        for l in 0..m.layers {
+            norm(m, sh, mut me, x, m.rms_att[o + l * dim..o + (l + 1) * dim])
+            run(m, sh, mut me, QKV, l, pos)
+            run(m, sh, mut me, ATTENTION, l, pos)
+            run(m, sh, mut me, OUT, l, pos)
+            add_out(m, sh, mut me, mut x)
+            norm(m, sh, mut me, x, m.rms_ffn[o + l * dim..o + (l + 1) * dim])
+            run(m, sh, mut me, UP, l, pos)
+            run(m, sh, mut me, DOWN, l, pos)
+            add_out(m, sh, mut me, mut x)
+        }
+        norm(m, sh, mut me, x, m.rms_final[o..o + dim])
+        run(m, sh, mut me, CLASSIFY, 0, pos)
+        let top: f32 = std.f32.NEG_INFINITY
+        for t in 0..m.threads {
+            let v = done[t].best.load(.Relaxed)
+            let value = std.f32.from_bits((v >> 32).to_u32())
+            if t == 0 || value > top {
+                top = value
+                token = v & 0xffffffff
+            }
+        }
+        tokens[pos] = token
+    }
+    let elapsed = std.perf.now_ns() - start
+    if m.threads > 1 { run(m, sh, mut me, STOP, 0, 0) }
+    // FNV-1a over the bits of the last hidden state, worked out after the clock stopped.
+    let state: u32 = 2166136261
+    for i in 0..dim { state = (state ^ std.f32.to_bits(x[i])).wrapping_mul(16777619) }
+    Outcome { tokens, elapsed, state }
+}
+
+// ---- loading ----
+
+/// Reads `count` floats from the file at byte `at`, in 64 KiB pieces, into a vector that holds them
+/// from element `o` on.
+priv fn load_f(fd: std.os.Fd, mut at: u64, count: u64, o: u64) -> Vec<f32> needs { std.sys.Fs } fails { std.sys.IoError } {
+    let out = floats(count)
+    let done: u64 = 0
+    while done < count {
+        let want = std.num.min(count - done, 16384)
+        let chunk = std.sys.Fs.read_exact_at(fd, at, want * 4)?
+        let i: u64 = 0
+        while i + 8 <= want {
+            std.simd.f32x8.store_slice(std.simd.f32x8.load(chunk, i * 4), mut out, o + done + i)
+            i = i + 8
+        }
+        while i < want {
+            let j = i * 4
+            let bits = chunk[j].to_u32() | (chunk[j + 1].to_u32() << 8) | (chunk[j + 2].to_u32() << 16) | (chunk[j + 3].to_u32() << 24)
+            out[o + done + i] = std.f32.from_bits(bits)
+            i = i + 1
+        }
+        done = done + want
+        at = at + want * 4
+    }
+    out
+}
+
+/// The same for bytes. `count` is a multiple of 32.
+priv fn load_i8(fd: std.os.Fd, mut at: u64, count: u64, o: u64) -> Vec<i8> needs { std.sys.Fs } fails { std.sys.IoError } {
+    let out = bytes(count)
+    let done: u64 = 0
+    while done < count {
+        let want = std.num.min(count - done, 65536)
+        let chunk = std.sys.Fs.read_exact_at(fd, at, want)?
+        let i: u64 = 0
+        while i + 32 <= want {
+            std.simd.i8x32.store_slice(std.simd.i8x32.load(chunk, i), mut out, 4 * o + done + i)
+            i = i + 32
+        }
+        done = done + want
+        at = at + want
+    }
+    out
+}
+
+priv fn load(fd: std.os.Fd, mut at: u64, count: u64, o: u64, q8: bool) -> Tensor needs { std.sys.Fs } fails { std.sys.IoError } {
+    if !q8 { return Tensor { f: load_f(fd, mut at, count, o)?, q: [], s: [] } }
+    let s = load_f(fd, mut at, count / 32, o)?
+    Tensor { f: [], q: load_i8(fd, mut at, count, o)?, s }
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } fails { std.sys.IoError } {
+    let args = std.os.args()
+    if args.len() < 3 {
+        std.sys.Stdio.write_out("usage: llm CHECKPOINT STEPS THREADS [START [shared]]\n")?
+        return 2
+    }
+    let asked: u64 = std.num.parse_u64(args[1]) ?? 64
+    let threads: u64 = std.num.parse_u64(args[2]) ?? 0
+    if threads < 1 || threads > 64 {
+        std.sys.Stdio.eprintln("THREADS must be 1 to 64")
+        return 2
+    }
+    let o: u64 = if args.len() > 3 { (std.num.parse_u64(args[3]) ?? 0) % 16 } else { 0 }
+    let fd = std.sys.Fs.open(args[0], std.sys.OpenHow.Read)?
+    defer std.sys.Fs.close_quiet(move fd)
+    let magic = std.sys.Fs.read_exact_at(fd, 0, 8)?
+    // "BQ80", version 1
+    let q8 = magic[0] == 66 && magic[1] == 81 && magic[2] == 56 && magic[3] == 48 && magic[4] == 1
+    let at: u64 = if q8 { 8 } else { 0 }
+    let header = std.sys.Fs.read_exact_at(fd, at, 28)?
+    at = at + 28
+    let r = std.bytes.Reader.new(header)
+    let dim = (r.i32_le() ?? 0).to_u64()
+    let hidden = (r.i32_le() ?? 0).to_u64()
+    let layers = (r.i32_le() ?? 0).to_u64()
+    let heads = (r.i32_le() ?? 0).to_u64()
+    let _kv_heads = r.i32_le() ?? 0
+    let signed_vocab = (r.i32_le() ?? 0).to_i64()
+    let seq = (r.i32_le() ?? 0).to_u64()
+    let shared = signed_vocab > 0
+    let vocab = (if signed_vocab < 0 { 0 - signed_vocab } else { signed_vocab }).to_u64()
+    let steps = std.num.min(asked, seq)
+    let hs = dim / heads
+    let unit: u64 = if q8 { 32 } else { 8 }
+    if dim % unit != 0 || hidden % unit != 0 || hs % 8 != 0 {
+        std.sys.Stdio.eprintln("sizes must be multiples of $unit")
+        return 1
+    }
+
+    let emb = load(fd, mut at, vocab * dim, o, q8)?
+    let rms_att = load_f(fd, mut at, layers * dim, o)?
+    let wq = load(fd, mut at, layers * dim * dim, o, q8)?
+    let wk = load(fd, mut at, layers * dim * dim, o, q8)?
+    let wv = load(fd, mut at, layers * dim * dim, o, q8)?
+    let wo = load(fd, mut at, layers * dim * dim, o, q8)?
+    let rms_ffn = load_f(fd, mut at, layers * dim, o)?
+    let w1 = load(fd, mut at, layers * hidden * dim, o, q8)?
+    let w2 = load(fd, mut at, layers * dim * hidden, o, q8)?
+    let w3 = load(fd, mut at, layers * hidden * dim, o, q8)?
+    let rms_final = load_f(fd, mut at, dim, o)?
+    // A checkpoint that does not share its output weights keeps them after two rotation tables
+    // (which a Q8_0 one leaves out).
+    if !q8 { at = at + seq * hs * 4 }
+    let own_wcls = if shared { Tensor { f: [], q: [], s: [] } } else { load(fd, mut at, vocab * dim, o, q8)? }
+
+    // Rotation tables, worked out once: cos and sin of pos * 10000^(-2j/hs).
+    let half = hs / 2
+    let rot_cos = floats(steps * half)
+    let rot_sin = floats(steps * half)
+    let shared_math = q8 || args.len() > 4
+    if shared_math {
+        let co = rot_cos.items.slice_mut(o, o + steps * half)
+        let si = rot_sin.items.slice_mut(o, o + steps * half)
+        rotation_shared(mut co, mut si, steps, half)
+    } else { for p in 0..steps {
+        for j in 0..half {
+            let freq = 1.0 / std.f32.pow(10000.0, (2 * j).to_f32() / hs.to_f32())
+            let angle = p.to_f32() * freq
+            rot_cos[o + p * half + j] = std.f32.cos(angle)
+            rot_sin[o + p * half + j] = std.f32.sin(angle)
+        }
+    } }
+    let m = Model { dim, hidden, layers, heads, vocab, steps, hs, threads, o, q8, shared_math, shared, emb, wq, wk, wv, wo, w1, w2, w3, own_wcls, rms_att, rms_ffn, rms_final, rot_cos, rot_sin }
+    let sh = Shared {
+        go: Go { turn: std.sync.Atomic.new(0u64), job: std.sync.Atomic.new(0u64), layer: std.sync.Atomic.new(0u64), pos: std.sync.Atomic.new(0u64) },
+        done: [Done { turn: std.sync.Atomic.new(0u64), best: std.sync.Atomic.new(0u64) } for _ in 0..threads],
+        x: exchange(dim), q: exchange(dim), k: exchange(dim), v: exchange(dim), att: exchange(dim), out: exchange(dim), h: exchange(hidden),
+    }
+
+    // One long task per thread for the whole run. Task 0 runs on this thread; a pool narrower than
+    // THREADS could leave a spinning thread waiting for one that never starts, so that is refused.
+    let results: Vec<Option<Outcome>> = []
+    provide { std.tasks.PoolTasks } {
+        if threads <= std.tasks.Tasks.width() {
+            results = std.tasks.run_workers<Option<Outcome>>(threads) { t => if t == 0 { .Some(lead(m, sh)) } else { worker(m, sh, t); .None } }
+        }
+    }
+    if results.len() == 0 {
+        std.sys.Stdio.eprintln("the task pool is narrower than THREADS; set BLOOD_THREADS")
+        return 1
+    }
+    let .Some(got) = results[0] else { return 1 }
+    let text = ""
+    for i in 0..steps {
+        if i > 0 { text.push(" ") }
+        text.push("${got.tokens[i]}")
+    }
+    let rate = (steps - 1).to_f64() * 1000000000.0 / got.elapsed.to_f64()
+    text.push("\ntok/s ${std.text.fmt_f64_fixed(rate, 3)} elapsed_ns ${got.elapsed} steps $steps\nstate ")
+    let state = got.state.to_u64()
+    for i in 0..8 {
+        let digit = (state >> (28 - 4 * i)) & 15
+        text.push("0123456789abcdef"[digit..digit + 1])
+    }
+    text.push("\n")
+    std.sys.Stdio.write_out(text)?
+    0
+}

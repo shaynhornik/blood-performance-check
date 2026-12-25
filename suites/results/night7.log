@@ -1,0 +1,27 @@
+
+pixels | pixel-restore/seed-42   load 1.86   outputs identical
+  rust-1.100.1-gnu                        3.54 ms  CV 16.3%
+  rust-1.100.1-musl                       3.52 ms  CV 14.0%
+  blood-0.0.19                            3.42 ms  CV 13.8%   1.03x (0.98-1.09) rust-1.100.1-gnu   1.03x (0.97-1.14) rust-1.100.1-musl
+  blood-0.0.22                            3.32 ms  CV 14.2%   1.07x (1.01-1.11) rust-1.100.1-gnu   1.06x (1.00-1.16) rust-1.100.1-musl
+
+pixels | pixel-restore/seed-314   load 1.61   outputs identical
+  rust-1.100.1-gnu                        3.54 ms  CV 11.0%
+  rust-1.100.1-musl                       3.58 ms  CV 15.1%
+  blood-0.0.19                            4.08 ms  CV 14.2%   0.87x (0.82-0.95) rust-1.100.1-gnu   0.88x (0.83-0.96) rust-1.100.1-musl
+  blood-0.0.22                            3.38 ms  CV 13.9%   1.05x (0.98-1.10) rust-1.100.1-gnu   1.06x (1.01-1.11) rust-1.100.1-musl
+
+pixels | pixel-restore/seed-2026   load 1.51   outputs identical
+  rust-1.100.1-gnu                        3.40 ms  CV 12.5%
+  rust-1.100.1-musl                       3.37 ms  CV 12.5%
+  blood-0.0.19                            4.10 ms  CV 15.8%   0.83x (0.80-1.09) rust-1.100.1-gnu   0.82x (0.80-1.06) rust-1.100.1-musl
+  blood-0.0.22                            3.24 ms  CV 11.7%   1.05x (0.98-1.13) rust-1.100.1-gnu   1.04x (0.97-1.08) rust-1.100.1-musl
+ALL-DONE
+
+pixels | pixel-restore/seed-42   load 1.28   outputs identical
+  1 rounds done again because something else used the machine
+  rust-1.100.1-gnu                        3.24 ms  CV  4.9%
+  rust-1.100.1-musl                       3.28 ms  CV 11.8%
+  blood-0.0.19                            3.17 ms  CV 13.7%   1.02x (0.96-1.05) rust-1.100.1-gnu   1.03x (0.97-1.09) rust-1.100.1-musl
+  blood-0.0.22                            3.16 ms  CV 12.1%   1.03x (1.00-1.05) rust-1.100.1-gnu   1.04x (1.02-1.08) rust-1.100.1-musl
+ALL-DONE

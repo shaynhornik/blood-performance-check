@@ -1,0 +1,8069 @@
+[
+ {
+  "suite": "clbg-kernels",
+  "workload": "nbody N=5000000",
+  "published_blood_ms": 198.595,
+  "published_rival_ms": 185.49,
+  "published_ratio": 0.934,
+  "published_blood_variant": "blood-thin",
+  "published_rival_variant": "c-o3",
+  "published_ci95_ms": {
+   "blood": [
+    188.049,
+    207.4
+   ],
+   "rival": [
+    180.368,
+    189.784
+   ]
+  },
+  "published_all_variants": {
+   "blood-release": {
+    "median_ms": 200.326,
+    "ci95_ms": [
+     191.313,
+     202.799
+    ]
+   },
+   "blood-thin": {
+    "median_ms": 198.595,
+    "ci95_ms": [
+     188.049,
+     207.4
+    ]
+   },
+   "c-o3": {
+    "median_ms": 185.49,
+    "ci95_ms": [
+     180.368,
+     189.784
+    ]
+   },
+   "c-o3-nofma": {
+    "median_ms": 415.978,
+    "ci95_ms": [
+     403.152,
+     452.422
+    ]
+   }
+  },
+  "receipt": "results/v0.0.17/clbg-kernels.json (kernel receipt: clbg-nbody.json)",
+  "timing": "external (whole process, N in argv; no internal timer)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/clbg/nbody-blood-0.0.19",
+    "5000000"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/clbg/nbody-blood-0.0.19-thin",
+    "5000000"
+   ],
+   "blood-0.0.22": [
+    "bin/clbg/nbody-blood-0.0.22",
+    "5000000"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/clbg/nbody-blood-0.0.22-thin",
+    "5000000"
+   ],
+   "clang-18": [
+    "bin/clbg/nbody-clang-18",
+    "5000000"
+   ],
+   "gcc-13": [
+    "bin/clbg/nbody-gcc-13",
+    "5000000"
+   ],
+   "clang-18-nofma": [
+    "bin/clbg/nbody-clang-18-nofma",
+    "5000000"
+   ]
+  },
+  "parity": "stdout (exact bytes); published sha256 of stdout at published N: a209785651d3f855b56ffcac6bce1eda49dff67124f34418aedd4ddb91c384c8",
+  "expected_stdout_sha256": "a209785651d3f855b56ffcac6bce1eda49dff67124f34418aedd4ddb91c384c8"
+ },
+ {
+  "suite": "clbg-kernels",
+  "workload": "spectral-norm N=2500",
+  "published_blood_ms": 394.507,
+  "published_rival_ms": 329.407,
+  "published_ratio": 0.835,
+  "published_blood_variant": "blood-thin",
+  "published_rival_variant": "c-o3",
+  "published_ci95_ms": {
+   "blood": [
+    372.04,
+    415.305
+   ],
+   "rival": [
+    322.093,
+    333.256
+   ]
+  },
+  "published_all_variants": {
+   "blood-release": {
+    "median_ms": 429.173,
+    "ci95_ms": [
+     393.344,
+     449.527
+    ]
+   },
+   "blood-thin": {
+    "median_ms": 394.507,
+    "ci95_ms": [
+     372.04,
+     415.305
+    ]
+   },
+   "c-o3": {
+    "median_ms": 329.407,
+    "ci95_ms": [
+     322.093,
+     333.256
+    ]
+   },
+   "c-o3-nofma": {
+    "median_ms": 342.898,
+    "ci95_ms": [
+     335.212,
+     358.175
+    ]
+   }
+  },
+  "receipt": "results/v0.0.17/clbg-kernels.json (kernel receipt: clbg-spectral-norm.json)",
+  "timing": "external (whole process, N in argv; no internal timer)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/clbg/spectral-norm-blood-0.0.19",
+    "2500"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/clbg/spectral-norm-blood-0.0.19-thin",
+    "2500"
+   ],
+   "blood-0.0.22": [
+    "bin/clbg/spectral-norm-blood-0.0.22",
+    "2500"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/clbg/spectral-norm-blood-0.0.22-thin",
+    "2500"
+   ],
+   "clang-18": [
+    "bin/clbg/spectral-norm-clang-18",
+    "2500"
+   ],
+   "gcc-13": [
+    "bin/clbg/spectral-norm-gcc-13",
+    "2500"
+   ],
+   "clang-18-nofma": [
+    "bin/clbg/spectral-norm-clang-18-nofma",
+    "2500"
+   ]
+  },
+  "parity": "stdout (exact bytes); published sha256 of stdout at published N: f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
+  "expected_stdout_sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
+ },
+ {
+  "suite": "clbg-kernels",
+  "workload": "fannkuch-redux N=10",
+  "published_blood_ms": 221.969,
+  "published_rival_ms": 235.516,
+  "published_ratio": 1.061,
+  "published_blood_variant": "blood-thin",
+  "published_rival_variant": "c-o3",
+  "published_ci95_ms": {
+   "blood": [
+    214.531,
+    241.542
+   ],
+   "rival": [
+    226.633,
+    239.154
+   ]
+  },
+  "published_all_variants": {
+   "blood-release": {
+    "median_ms": 223.416,
+    "ci95_ms": [
+     219.532,
+     224.578
+    ]
+   },
+   "blood-thin": {
+    "median_ms": 221.969,
+    "ci95_ms": [
+     214.531,
+     241.542
+    ]
+   },
+   "c-o3": {
+    "median_ms": 235.516,
+    "ci95_ms": [
+     226.633,
+     239.154
+    ]
+   }
+  },
+  "receipt": "results/v0.0.17/clbg-kernels.json (kernel receipt: clbg-fannkuch-redux.json)",
+  "timing": "external (whole process, N in argv; no internal timer)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/clbg/fannkuch-redux-blood-0.0.19",
+    "10"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/clbg/fannkuch-redux-blood-0.0.19-thin",
+    "10"
+   ],
+   "blood-0.0.22": [
+    "bin/clbg/fannkuch-redux-blood-0.0.22",
+    "10"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/clbg/fannkuch-redux-blood-0.0.22-thin",
+    "10"
+   ],
+   "clang-18": [
+    "bin/clbg/fannkuch-redux-clang-18",
+    "10"
+   ],
+   "gcc-13": [
+    "bin/clbg/fannkuch-redux-gcc-13",
+    "10"
+   ]
+  },
+  "parity": "stdout (exact bytes); published sha256 of stdout at published N: 26f4debed9b9f8db7609e17f35756a3f72c1d85d40977a4377a1ef34ffc4d4c8",
+  "expected_stdout_sha256": "26f4debed9b9f8db7609e17f35756a3f72c1d85d40977a4377a1ef34ffc4d4c8"
+ },
+ {
+  "suite": "clbg-kernels",
+  "workload": "mandelbrot N=4000",
+  "published_blood_ms": 1000.941,
+  "published_rival_ms": 1023.277,
+  "published_ratio": 1.0223,
+  "published_blood_variant": "blood-release",
+  "published_rival_variant": "c-o3-nofma",
+  "published_ci95_ms": {
+   "blood": [
+    994.503,
+    1018.364
+   ],
+   "rival": [
+    1004.645,
+    1069.885
+   ]
+  },
+  "published_all_variants": {
+   "blood-release": {
+    "median_ms": 1000.941,
+    "ci95_ms": [
+     994.503,
+     1018.364
+    ]
+   },
+   "blood-thin": {
+    "median_ms": 1004.257,
+    "ci95_ms": [
+     995.452,
+     1020.117
+    ]
+   },
+   "c-o3-nofma": {
+    "median_ms": 1023.277,
+    "ci95_ms": [
+     1004.645,
+     1069.885
+    ]
+   }
+  },
+  "receipt": "results/v0.0.17/clbg-kernels.json (kernel receipt: clbg-mandelbrot.json)",
+  "timing": "external (whole process, N in argv; no internal timer)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/clbg/mandelbrot-blood-0.0.19",
+    "4000"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/clbg/mandelbrot-blood-0.0.19-thin",
+    "4000"
+   ],
+   "blood-0.0.22": [
+    "bin/clbg/mandelbrot-blood-0.0.22",
+    "4000"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/clbg/mandelbrot-blood-0.0.22-thin",
+    "4000"
+   ],
+   "clang-18-nofma": [
+    "bin/clbg/mandelbrot-clang-18-nofma",
+    "4000"
+   ],
+   "gcc-13-nofma": [
+    "bin/clbg/mandelbrot-gcc-13-nofma",
+    "4000"
+   ]
+  },
+  "parity": "stdout (exact bytes); published sha256 of stdout at published N: d7c903ec07c9bbbb7747b58cd1f174d7ba88b61ad172fb306288bd0fe9140a07",
+  "expected_stdout_sha256": "d7c903ec07c9bbbb7747b58cd1f174d7ba88b61ad172fb306288bd0fe9140a07"
+ },
+ {
+  "suite": "clbg-kernels",
+  "workload": "binary-trees N=16",
+  "published_blood_ms": 289.391,
+  "published_rival_ms": 315.942,
+  "published_ratio": 1.0917,
+  "published_blood_variant": "blood-thin",
+  "published_rival_variant": "c-o3",
+  "published_ci95_ms": {
+   "blood": [
+    232.563,
+    341.763
+   ],
+   "rival": [
+    257.995,
+    384.272
+   ]
+  },
+  "published_all_variants": {
+   "blood-release": {
+    "median_ms": 359.269,
+    "ci95_ms": [
+     319.09,
+     403.414
+    ]
+   },
+   "blood-thin": {
+    "median_ms": 289.391,
+    "ci95_ms": [
+     232.563,
+     341.763
+    ]
+   },
+   "c-o3": {
+    "median_ms": 315.942,
+    "ci95_ms": [
+     257.995,
+     384.272
+    ]
+   }
+  },
+  "receipt": "results/v0.0.17/clbg-kernels.json (kernel receipt: clbg-binary-trees.json)",
+  "timing": "external (whole process, N in argv; no internal timer)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/clbg/binary-trees-blood-0.0.19",
+    "16"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/clbg/binary-trees-blood-0.0.19-thin",
+    "16"
+   ],
+   "blood-0.0.22": [
+    "bin/clbg/binary-trees-blood-0.0.22",
+    "16"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/clbg/binary-trees-blood-0.0.22-thin",
+    "16"
+   ],
+   "clang-18": [
+    "bin/clbg/binary-trees-clang-18",
+    "16"
+   ],
+   "gcc-13": [
+    "bin/clbg/binary-trees-gcc-13",
+    "16"
+   ]
+  },
+  "parity": "stdout (exact bytes); published sha256 of stdout at published N: 3b9e63e2b3523d282d08c35b889a2343c0ee7a24a2540ce6a41bc58f782cd7ff",
+  "expected_stdout_sha256": "3b9e63e2b3523d282d08c35b889a2343c0ee7a24a2540ce6a41bc58f782cd7ff"
+ },
+ {
+  "suite": "clbg-kernels",
+  "workload": "binary-trees-arena N=16 (idiomatic-safe flat arena; not in README headline)",
+  "published_blood_ms": 58.8378075,
+  "published_rival_ms": 46.5908105,
+  "published_ratio": 0.7919,
+  "published_blood_variant": "blood-arena-release",
+  "published_rival_variant": "c-arena-o3",
+  "published_all_variants": {
+   "blood-arena-release": {
+    "median_ms": 58.8378075,
+    "ci95_ms": [
+     56.872147,
+     64.5463715
+    ]
+   },
+   "blood-arena-thin": {
+    "median_ms": 59.0211495,
+    "ci95_ms": [
+     57.48675,
+     62.143888
+    ]
+   },
+   "c-arena-o3": {
+    "median_ms": 46.5908105,
+    "ci95_ms": [
+     45.2678805,
+     50.771986
+    ]
+   },
+   "c-malloc-o3": {
+    "median_ms": 252.9420675,
+    "ci95_ms": [
+     237.935046,
+     333.278578
+    ]
+   }
+  },
+  "receipt": "results/v0.0.17/clbg-binary-trees-arena.json",
+  "timing": "external",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/clbg/bt-arena-blood-0.0.19",
+    "16"
+   ],
+   "blood-0.0.22": [
+    "bin/clbg/bt-arena-blood-0.0.22",
+    "16"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/clbg/bt-arena-blood-0.0.19-thin",
+    "16"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/clbg/bt-arena-blood-0.0.22-thin",
+    "16"
+   ],
+   "clang-18-arena": [
+    "bin/clbg/bt-arena-clang-18",
+    "16"
+   ],
+   "clang-18-malloc": [
+    "bin/clbg/binary-trees-clang-18",
+    "16"
+   ]
+  },
+  "parity": "stdout (exact bytes)"
+ },
+ {
+  "suite": "clbg-kernels",
+  "workload": "binary-trees-arena N=18 (idiomatic-safe flat arena; not in README headline)",
+  "published_blood_ms": 281.497982,
+  "published_rival_ms": 256.5700385,
+  "published_ratio": 0.9114,
+  "published_blood_variant": "blood-arena-release",
+  "published_rival_variant": "c-arena-o3",
+  "published_all_variants": {
+   "blood-arena-release": {
+    "median_ms": 281.497982,
+    "ci95_ms": [
+     269.117346,
+     332.312896
+    ]
+   },
+   "blood-arena-thin": {
+    "median_ms": 297.6347555,
+    "ci95_ms": [
+     266.272831,
+     328.8367435
+    ]
+   },
+   "c-arena-o3": {
+    "median_ms": 256.5700385,
+    "ci95_ms": [
+     217.640653,
+     274.5216835
+    ]
+   },
+   "c-malloc-o3": {
+    "median_ms": 1864.980936,
+    "ci95_ms": [
+     1729.73447,
+     1956.8374935
+    ]
+   }
+  },
+  "receipt": "results/v0.0.17/clbg-binary-trees-arena.json",
+  "timing": "external",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/clbg/bt-arena-blood-0.0.19",
+    "18"
+   ],
+   "blood-0.0.22": [
+    "bin/clbg/bt-arena-blood-0.0.22",
+    "18"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/clbg/bt-arena-blood-0.0.19-thin",
+    "18"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/clbg/bt-arena-blood-0.0.22-thin",
+    "18"
+   ],
+   "clang-18-arena": [
+    "bin/clbg/bt-arena-clang-18",
+    "18"
+   ],
+   "clang-18-malloc": [
+    "bin/clbg/binary-trees-clang-18",
+    "18"
+   ]
+  },
+  "parity": "stdout (exact bytes)"
+ },
+ {
+  "suite": "lz4",
+  "workload": "block_decompress (Silesia-12 raw block decode x10)",
+  "published_blood_ms": 1115.7452805,
+  "published_rival_ms": 1046.2719795,
+  "published_ratio": 0.9377,
+  "published_ci95_ms": {
+   "blood": [
+    1055.64699,
+    1241.47126
+   ],
+   "rival": [
+    1035.264256,
+    1181.0994925
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 8.7,
+   "rival": 8.6
+  },
+  "receipt": "results/v0.0.17/lz4.json (runs.block_decompress)",
+  "timing": "external (whole process; reads 212 MB corpus + dump files inside the timed window)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/lz4/lz4-blood-0.0.19",
+    "bd_pre",
+    "10",
+    "dump/lz4",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "blood-0.0.22": [
+    "bin/lz4/lz4-blood-0.0.22",
+    "bd_pre",
+    "10",
+    "dump/lz4",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "liblz4-1.10.0-clang-18": [
+    "bin/lz4/lz4-c-clang-18",
+    "bd_pre",
+    "10",
+    "dump/lz4",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "liblz4-1.10.0-gcc-13": [
+    "bin/lz4/lz4-c-gcc-13",
+    "bd_pre",
+    "10",
+    "dump/lz4",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ]
+  },
+  "parity": "stdout (exact bytes; decompress modes print an FNV-1a-64 digest, compress modes print only \"ok in=<bytes>\" so also compare stderr \"out=\")",
+  "published_stdout_digest_fnv1a64": "82924ac8877fc4ef",
+  "published_blood_variant": "blood --frozen build --release (no LTO flag recorded)",
+  "published_rival_variant": "liblz4-1.10.0"
+ },
+ {
+  "suite": "lz4",
+  "workload": "block_compress (block encode x3)",
+  "published_blood_ms": 1327.815131,
+  "published_rival_ms": 1343.345113,
+  "published_ratio": 1.0117,
+  "published_ci95_ms": {
+   "blood": [
+    1294.2271565,
+    1393.304594
+   ],
+   "rival": [
+    1324.8118155,
+    1370.658273
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 7.7,
+   "rival": 5.5
+  },
+  "receipt": "results/v0.0.17/lz4.json (runs.block_compress)",
+  "timing": "external (whole process; reads 212 MB corpus + dump files inside the timed window)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/lz4/lz4-blood-0.0.19",
+    "bc",
+    "3",
+    "-",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "blood-0.0.22": [
+    "bin/lz4/lz4-blood-0.0.22",
+    "bc",
+    "3",
+    "-",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "liblz4-1.10.0-clang-18": [
+    "bin/lz4/lz4-c-clang-18",
+    "bc",
+    "3",
+    "-",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "liblz4-1.10.0-gcc-13": [
+    "bin/lz4/lz4-c-gcc-13",
+    "bc",
+    "3",
+    "-",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ]
+  },
+  "parity": "stdout (exact bytes; decompress modes print an FNV-1a-64 digest, compress modes print only \"ok in=<bytes>\" so also compare stderr \"out=\")",
+  "published_output_bytes": "Blood 100,880,323 B; liblz4 100,880,323 B (published, v0.0.17)",
+  "published_blood_variant": "blood --frozen build --release (no LTO flag recorded)",
+  "published_rival_variant": "liblz4-1.10.0"
+ },
+ {
+  "suite": "lz4",
+  "workload": "frame_decompress (frame decode x5)",
+  "published_blood_ms": 981.1982455,
+  "published_rival_ms": 938.9162925,
+  "published_ratio": 0.9569,
+  "published_ci95_ms": {
+   "blood": [
+    918.4468485,
+    1068.044197
+   ],
+   "rival": [
+    890.942786,
+    1073.062446
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 8.2,
+   "rival": 11.4
+  },
+  "receipt": "results/v0.0.17/lz4.json (runs.frame_decompress)",
+  "timing": "external (whole process; reads 212 MB corpus + dump files inside the timed window)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/lz4/lz4-blood-0.0.19",
+    "fd_pre",
+    "5",
+    "dump/lz4",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "blood-0.0.22": [
+    "bin/lz4/lz4-blood-0.0.22",
+    "fd_pre",
+    "5",
+    "dump/lz4",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "liblz4-1.10.0-clang-18": [
+    "bin/lz4/lz4-c-clang-18",
+    "fd_pre",
+    "5",
+    "dump/lz4",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "liblz4-1.10.0-gcc-13": [
+    "bin/lz4/lz4-c-gcc-13",
+    "fd_pre",
+    "5",
+    "dump/lz4",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ]
+  },
+  "parity": "stdout (exact bytes; decompress modes print an FNV-1a-64 digest, compress modes print only \"ok in=<bytes>\" so also compare stderr \"out=\")",
+  "published_stdout_digest_fnv1a64": "82924ac8877fc4ef",
+  "published_blood_variant": "blood --frozen build --release (no LTO flag recorded)",
+  "published_rival_variant": "liblz4-1.10.0"
+ },
+ {
+  "suite": "lz4",
+  "workload": "frame_compress (frame encode x2)",
+  "published_blood_ms": 1189.752028,
+  "published_rival_ms": 1127.9866195,
+  "published_ratio": 0.9481,
+  "published_ci95_ms": {
+   "blood": [
+    1102.973918,
+    1266.7925595
+   ],
+   "rival": [
+    1089.545467,
+    1261.440425
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 8.4,
+   "rival": 9.7
+  },
+  "receipt": "results/v0.0.17/lz4.json (runs.frame_compress)",
+  "timing": "external (whole process; reads 212 MB corpus + dump files inside the timed window)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/lz4/lz4-blood-0.0.19",
+    "fc",
+    "2",
+    "-",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "blood-0.0.22": [
+    "bin/lz4/lz4-blood-0.0.22",
+    "fc",
+    "2",
+    "-",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "liblz4-1.10.0-clang-18": [
+    "bin/lz4/lz4-c-clang-18",
+    "fc",
+    "2",
+    "-",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "liblz4-1.10.0-gcc-13": [
+    "bin/lz4/lz4-c-gcc-13",
+    "fc",
+    "2",
+    "-",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ]
+  },
+  "parity": "stdout (exact bytes; decompress modes print an FNV-1a-64 digest, compress modes print only \"ok in=<bytes>\" so also compare stderr \"out=\")",
+  "published_output_bytes": "Blood 100,934,595 B; liblz4 100,934,523 B (published, v0.0.17)",
+  "published_blood_variant": "blood --frozen build --release (no LTO flag recorded)",
+  "published_rival_variant": "liblz4-1.10.0"
+ },
+ {
+  "suite": "zlib",
+  "workload": "Silesia-12 zlib decompress (dump = libdeflate L6 output) x3",
+  "published_blood_ms": 945.787808,
+  "published_rival_ms": 1204.191317,
+  "published_ratio": 1.2732,
+  "published_ci95_ms": {
+   "blood": [
+    896.30349,
+    1004.275666
+   ],
+   "rival": [
+    1117.4301105,
+    1272.8100955
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 6.4,
+   "rival": 7.6
+  },
+  "receipt": "results/v0.0.17/zlib.json (runs.zlib_decompress)",
+  "timing": "external (whole process; reads 212 MB corpus + 12 dump files inside the timed window; decompress also FNV-hashes all output once)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/zlib/zlib-blood-0.0.19",
+    "zd",
+    "3",
+    "6",
+    "dump/zlib",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "blood-0.0.22": [
+    "bin/zlib/zlib-blood-0.0.22",
+    "zd",
+    "3",
+    "6",
+    "dump/zlib",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "libdeflate-1.27-clang-18": [
+    "bin/zlib/zlib-libdeflate-clang-18",
+    "zd",
+    "3",
+    "6",
+    "dump/zlib",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "libdeflate-1.27-gcc-13": [
+    "bin/zlib/zlib-libdeflate-gcc-13",
+    "zd",
+    "3",
+    "6",
+    "dump/zlib",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ]
+  },
+  "parity": "stdout (exact; compress modes print only \"ok in=<bytes>\", so ALSO compare stderr \"out=\" and expect Blood != libdeflate sizes; decompress prints fnv digest)",
+  "published_stdout_digest_fnv1a64": "82924ac8877fc4ef",
+  "published_blood_variant": "blood --frozen build --release (no LTO flag recorded)",
+  "published_rival_variant": "libdeflate (receipt build, v3, AVX-512/VNNI kernels disabled)"
+ },
+ {
+  "suite": "zlib",
+  "workload": "Silesia-12 zlib compress level 1",
+  "published_blood_ms": 685.200378,
+  "published_rival_ms": 1205.997729,
+  "published_ratio": 1.7601,
+  "published_ci95_ms": {
+   "blood": [
+    650.0985025,
+    714.3155475
+   ],
+   "rival": [
+    1169.3037995,
+    1300.2397715
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 8.0,
+   "rival": 7.6
+  },
+  "receipt": "results/v0.0.17/zlib.json (runs.zlib_compress_l1)",
+  "timing": "external (whole process; reads 212 MB corpus + 12 dump files inside the timed window; decompress also FNV-hashes all output once)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/zlib/zlib-blood-0.0.19",
+    "zc",
+    "1",
+    "1",
+    "-",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "blood-0.0.22": [
+    "bin/zlib/zlib-blood-0.0.22",
+    "zc",
+    "1",
+    "1",
+    "-",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "libdeflate-1.27-clang-18": [
+    "bin/zlib/zlib-libdeflate-clang-18",
+    "zc",
+    "1",
+    "1",
+    "-",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "libdeflate-1.27-gcc-13": [
+    "bin/zlib/zlib-libdeflate-gcc-13",
+    "zc",
+    "1",
+    "1",
+    "-",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ]
+  },
+  "parity": "stdout (exact; compress modes print only \"ok in=<bytes>\", so ALSO compare stderr \"out=\" and expect Blood != libdeflate sizes; decompress prints fnv digest)",
+  "published_output_bytes": "Blood 76,697,134 B; libdeflate 73,503,064 B (published, v0.0.17)",
+  "published_blood_variant": "blood --frozen build --release (no LTO flag recorded)",
+  "published_rival_variant": "libdeflate (receipt build, v3, AVX-512/VNNI kernels disabled)"
+ },
+ {
+  "suite": "zlib",
+  "workload": "Silesia-12 zlib compress level 6",
+  "published_blood_ms": 1826.3613455,
+  "published_rival_ms": 2516.8386705,
+  "published_ratio": 1.3781,
+  "published_ci95_ms": {
+   "blood": [
+    1791.761967,
+    1914.482814
+   ],
+   "rival": [
+    2437.502958,
+    2697.289848
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 4.1,
+   "rival": 6.5
+  },
+  "receipt": "results/v0.0.17/zlib.json (runs.zlib_compress_l6)",
+  "timing": "external (whole process; reads 212 MB corpus + 12 dump files inside the timed window; decompress also FNV-hashes all output once)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/zlib/zlib-blood-0.0.19",
+    "zc",
+    "1",
+    "6",
+    "-",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "blood-0.0.22": [
+    "bin/zlib/zlib-blood-0.0.22",
+    "zc",
+    "1",
+    "6",
+    "-",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "libdeflate-1.27-clang-18": [
+    "bin/zlib/zlib-libdeflate-clang-18",
+    "zc",
+    "1",
+    "6",
+    "-",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "libdeflate-1.27-gcc-13": [
+    "bin/zlib/zlib-libdeflate-gcc-13",
+    "zc",
+    "1",
+    "6",
+    "-",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ]
+  },
+  "parity": "stdout (exact; compress modes print only \"ok in=<bytes>\", so ALSO compare stderr \"out=\" and expect Blood != libdeflate sizes; decompress prints fnv digest)",
+  "published_output_bytes": "Blood 66,789,619 B; libdeflate 67,510,056 B (published, v0.0.17)",
+  "published_blood_variant": "blood --frozen build --release (no LTO flag recorded)",
+  "published_rival_variant": "libdeflate (receipt build, v3, AVX-512/VNNI kernels disabled)"
+ },
+ {
+  "suite": "zlib",
+  "workload": "Silesia-12 zlib compress level 9",
+  "published_blood_ms": 3994.930957,
+  "published_rival_ms": 5375.0841895,
+  "published_ratio": 1.3455,
+  "published_ci95_ms": {
+   "blood": [
+    3861.113148,
+    4101.38335
+   ],
+   "rival": [
+    5221.0849615,
+    5657.802771
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 4.7,
+   "rival": 4.7
+  },
+  "receipt": "results/v0.0.17/zlib.json (runs.zlib_compress_l9)",
+  "timing": "external (whole process; reads 212 MB corpus + 12 dump files inside the timed window; decompress also FNV-hashes all output once)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/zlib/zlib-blood-0.0.19",
+    "zc",
+    "1",
+    "9",
+    "-",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "blood-0.0.22": [
+    "bin/zlib/zlib-blood-0.0.22",
+    "zc",
+    "1",
+    "9",
+    "-",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "libdeflate-1.27-clang-18": [
+    "bin/zlib/zlib-libdeflate-clang-18",
+    "zc",
+    "1",
+    "9",
+    "-",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ],
+   "libdeflate-1.27-gcc-13": [
+    "bin/zlib/zlib-libdeflate-gcc-13",
+    "zc",
+    "1",
+    "9",
+    "-",
+    "corpus/silesia/dickens",
+    "corpus/silesia/mozilla",
+    "corpus/silesia/mr",
+    "corpus/silesia/nci",
+    "corpus/silesia/ooffice",
+    "corpus/silesia/osdb",
+    "corpus/silesia/reymont",
+    "corpus/silesia/samba",
+    "corpus/silesia/sao",
+    "corpus/silesia/webster",
+    "corpus/silesia/x-ray",
+    "corpus/silesia/xml"
+   ]
+  },
+  "parity": "stdout (exact; compress modes print only \"ok in=<bytes>\", so ALSO compare stderr \"out=\" and expect Blood != libdeflate sizes; decompress prints fnv digest)",
+  "published_output_bytes": "Blood 65,153,365 B; libdeflate 66,715,157 B (published, v0.0.17)",
+  "published_blood_variant": "blood --frozen build --release (no LTO flag recorded)",
+  "published_rival_variant": "libdeflate (receipt build, v3, AVX-512/VNNI kernels disabled)"
+ },
+ {
+  "suite": "json",
+  "workload": "DOM twitter.json x80 (std.json.Doc vs yyjson-notrim)",
+  "published_blood_ms": 30.5522285,
+  "published_rival_ms": 31.537497,
+  "published_ratio": 1.0322,
+  "published_blood_variant": "blood-doc-thin",
+  "published_rival_variant": "yyjson-notrim",
+  "published_ci95_ms": {
+   "blood": [
+    25.0593945,
+    33.356563
+   ],
+   "rival": [
+    26.8542245,
+    35.606553
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 27.8,
+   "rival": 14.8
+  },
+  "published_other": {
+   "blood-doc-rel": 34.161648,
+   "yyjson-pool": 35.7726795,
+   "yyjson-default (glibc trim, not primary)": 71.8081655,
+   "simdjson-dom-reuse": 31.4985545,
+   "simdjson-dom": 28.8548245,
+   "go-json (not runnable on desktop)": 913.6963755
+  },
+  "published_separate_direct_pair_runs": {
+   "yyjson-notrim": 27.4249225,
+   "blood-doc-thin (vs yyjson)": 22.8147825,
+   "simdjson-dom-reuse": 30.9858845,
+   "blood-doc-thin (vs simdjson)": 31.338047,
+   "note": "receipt runs dom_direct_yy_twitter and dom_direct_twitter, taken in separate bbench sessions from the 9-way run above"
+  },
+  "receipt": "results/v0.0.17/json.json (runs.dom_twitter, dom_direct_yy_twitter, dom_direct_twitter)",
+  "timing": "external (whole process; parse repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/json/blood-json-0.0.19-rel",
+    "dom",
+    "data/json/twitter.json",
+    "80"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/json/blood-json-0.0.19-thin",
+    "dom",
+    "data/json/twitter.json",
+    "80"
+   ],
+   "blood-0.0.22": [
+    "bin/json/blood-json-0.0.22-rel",
+    "dom",
+    "data/json/twitter.json",
+    "80"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/json/blood-json-0.0.22-thin",
+    "dom",
+    "data/json/twitter.json",
+    "80"
+   ],
+   "yyjson-0.13.0-notrim": [
+    "bin/json/yyjson-bench",
+    "dom-notrim",
+    "data/json/twitter.json",
+    "80"
+   ],
+   "yyjson-0.13.0-pool": [
+    "bin/json/yyjson-bench",
+    "dom-pool",
+    "data/json/twitter.json",
+    "80"
+   ],
+   "simdjson-5.4.1-dom-reuse": [
+    "bin/json/simdjson-bench",
+    "dom-reuse",
+    "data/json/twitter.json",
+    "80"
+   ]
+  },
+  "parity": "stdout (exact bytes; structural counters + checksums)"
+ },
+ {
+  "suite": "json",
+  "workload": "DOM citm_catalog.json x30 (std.json.Doc vs yyjson-notrim)",
+  "published_blood_ms": 30.1680865,
+  "published_rival_ms": 35.6779625,
+  "published_ratio": 1.1826,
+  "published_blood_variant": "blood-doc-thin",
+  "published_rival_variant": "yyjson-notrim",
+  "published_ci95_ms": {
+   "blood": [
+    26.9230985,
+    33.019475
+   ],
+   "rival": [
+    29.838842,
+    39.113753
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 16.5,
+   "rival": 16.0
+  },
+  "published_other": {
+   "blood-doc-rel": 33.1211465,
+   "yyjson-pool": 34.4945655,
+   "yyjson-default (glibc trim, not primary)": 71.9943225,
+   "simdjson-dom-reuse": 31.68642,
+   "simdjson-dom": 32.9363215,
+   "go-json (not runnable on desktop)": 799.0429085
+  },
+  "published_separate_direct_pair_runs": {
+   "yyjson-notrim": 39.2033725,
+   "blood-doc-thin (vs yyjson)": 32.517767,
+   "simdjson-dom-reuse": 35.7219395,
+   "blood-doc-thin (vs simdjson)": 32.1419975,
+   "note": "receipt runs dom_direct_yy_citm and dom_direct_citm, taken in separate bbench sessions from the 9-way run above"
+  },
+  "receipt": "results/v0.0.17/json.json (runs.dom_citm, dom_direct_yy_citm, dom_direct_citm)",
+  "timing": "external (whole process; parse repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/json/blood-json-0.0.19-rel",
+    "dom",
+    "data/json/citm_catalog.json",
+    "30"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/json/blood-json-0.0.19-thin",
+    "dom",
+    "data/json/citm_catalog.json",
+    "30"
+   ],
+   "blood-0.0.22": [
+    "bin/json/blood-json-0.0.22-rel",
+    "dom",
+    "data/json/citm_catalog.json",
+    "30"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/json/blood-json-0.0.22-thin",
+    "dom",
+    "data/json/citm_catalog.json",
+    "30"
+   ],
+   "yyjson-0.13.0-notrim": [
+    "bin/json/yyjson-bench",
+    "dom-notrim",
+    "data/json/citm_catalog.json",
+    "30"
+   ],
+   "yyjson-0.13.0-pool": [
+    "bin/json/yyjson-bench",
+    "dom-pool",
+    "data/json/citm_catalog.json",
+    "30"
+   ],
+   "simdjson-5.4.1-dom-reuse": [
+    "bin/json/simdjson-bench",
+    "dom-reuse",
+    "data/json/citm_catalog.json",
+    "30"
+   ]
+  },
+  "parity": "stdout (exact bytes; structural counters + checksums)"
+ },
+ {
+  "suite": "json",
+  "workload": "DOM canada.json x20 (std.json.Doc vs yyjson-notrim)",
+  "published_blood_ms": 50.5105325,
+  "published_rival_ms": 57.296134,
+  "published_ratio": 1.1343,
+  "published_blood_variant": "blood-doc-thin",
+  "published_rival_variant": "yyjson-notrim",
+  "published_ci95_ms": {
+   "blood": [
+    46.126379,
+    59.0344795
+   ],
+   "rival": [
+    55.200932,
+    72.175947
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 15.0,
+   "rival": 18.2
+  },
+  "published_other": {
+   "blood-doc-rel": 57.916164,
+   "yyjson-pool": 59.033252,
+   "yyjson-default (glibc trim, not primary)": 60.464958,
+   "simdjson-dom-reuse": 67.922216,
+   "simdjson-dom": 68.9622585,
+   "go-json (not runnable on desktop)": 1041.137008
+  },
+  "published_separate_direct_pair_runs": {
+   "yyjson-notrim": 61.2438225,
+   "blood-doc-thin (vs yyjson)": 49.190214,
+   "simdjson-dom-reuse": 69.37871,
+   "blood-doc-thin (vs simdjson)": 52.2847095,
+   "note": "receipt runs dom_direct_yy_canada and dom_direct_canada, taken in separate bbench sessions from the 9-way run above"
+  },
+  "receipt": "results/v0.0.17/json.json (runs.dom_canada, dom_direct_yy_canada, dom_direct_canada)",
+  "timing": "external (whole process; parse repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/json/blood-json-0.0.19-rel",
+    "dom",
+    "data/json/canada.json",
+    "20"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/json/blood-json-0.0.19-thin",
+    "dom",
+    "data/json/canada.json",
+    "20"
+   ],
+   "blood-0.0.22": [
+    "bin/json/blood-json-0.0.22-rel",
+    "dom",
+    "data/json/canada.json",
+    "20"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/json/blood-json-0.0.22-thin",
+    "dom",
+    "data/json/canada.json",
+    "20"
+   ],
+   "yyjson-0.13.0-notrim": [
+    "bin/json/yyjson-bench",
+    "dom-notrim",
+    "data/json/canada.json",
+    "20"
+   ],
+   "yyjson-0.13.0-pool": [
+    "bin/json/yyjson-bench",
+    "dom-pool",
+    "data/json/canada.json",
+    "20"
+   ],
+   "simdjson-5.4.1-dom-reuse": [
+    "bin/json/simdjson-bench",
+    "dom-reuse",
+    "data/json/canada.json",
+    "20"
+   ]
+  },
+  "parity": "stdout (exact bytes; structural counters + checksums)"
+ },
+ {
+  "suite": "json",
+  "workload": "DOM gsoc-2018.json x20 (std.json.Doc vs yyjson-notrim)",
+  "published_blood_ms": 23.3214445,
+  "published_rival_ms": 29.569011,
+  "published_ratio": 1.2679,
+  "published_blood_variant": "blood-doc-thin",
+  "published_rival_variant": "yyjson-notrim",
+  "published_ci95_ms": {
+   "blood": [
+    20.6015905,
+    27.159889
+   ],
+   "rival": [
+    28.934444,
+    42.370435
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 13.9,
+   "rival": 20.9
+  },
+  "published_other": {
+   "blood-doc-rel": 23.592402,
+   "yyjson-pool": 31.1166045,
+   "yyjson-default (glibc trim, not primary)": 68.2935665,
+   "simdjson-dom-reuse": 27.658995,
+   "simdjson-dom": 28.095809,
+   "go-json (not runnable on desktop)": 433.8653315
+  },
+  "published_separate_direct_pair_runs": {
+   "yyjson-notrim": 34.85776,
+   "blood-doc-thin (vs yyjson)": 23.9556915,
+   "simdjson-dom-reuse": 25.3570275,
+   "blood-doc-thin (vs simdjson)": 22.618141,
+   "note": "receipt runs dom_direct_yy_gsoc and dom_direct_gsoc, taken in separate bbench sessions from the 9-way run above"
+  },
+  "receipt": "results/v0.0.17/json.json (runs.dom_gsoc, dom_direct_yy_gsoc, dom_direct_gsoc)",
+  "timing": "external (whole process; parse repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/json/blood-json-0.0.19-rel",
+    "dom",
+    "data/json/gsoc-2018.json",
+    "20"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/json/blood-json-0.0.19-thin",
+    "dom",
+    "data/json/gsoc-2018.json",
+    "20"
+   ],
+   "blood-0.0.22": [
+    "bin/json/blood-json-0.0.22-rel",
+    "dom",
+    "data/json/gsoc-2018.json",
+    "20"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/json/blood-json-0.0.22-thin",
+    "dom",
+    "data/json/gsoc-2018.json",
+    "20"
+   ],
+   "yyjson-0.13.0-notrim": [
+    "bin/json/yyjson-bench",
+    "dom-notrim",
+    "data/json/gsoc-2018.json",
+    "20"
+   ],
+   "yyjson-0.13.0-pool": [
+    "bin/json/yyjson-bench",
+    "dom-pool",
+    "data/json/gsoc-2018.json",
+    "20"
+   ],
+   "simdjson-5.4.1-dom-reuse": [
+    "bin/json/simdjson-bench",
+    "dom-reuse",
+    "data/json/gsoc-2018.json",
+    "20"
+   ]
+  },
+  "parity": "stdout (exact bytes; structural counters + checksums)"
+ },
+ {
+  "suite": "json",
+  "workload": "stream twitter.json x80 (std.json.Pull vs simdjson On-Demand reuse)",
+  "published_blood_ms": 28.9492005,
+  "published_rival_ms": 31.007132,
+  "published_ratio": 1.0711,
+  "published_blood_variant": "blood-pull-thin",
+  "published_rival_variant": "simdjson-od-reuse",
+  "published_ci95_ms": {
+   "blood": [
+    23.45262,
+    30.421987
+   ],
+   "rival": [
+    26.7366255,
+    33.68374
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 15.5,
+   "rival": 11.6
+  },
+  "published_other": {
+   "blood-pull-rel": 28.6253045,
+   "simdjson-od": 30.860774
+  },
+  "receipt": "results/v0.0.17/json.json (runs.stream_twitter)",
+  "timing": "external (whole process; parse repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/json/blood-json-0.0.19-rel",
+    "pull",
+    "data/json/twitter.json",
+    "80"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/json/blood-json-0.0.19-thin",
+    "pull",
+    "data/json/twitter.json",
+    "80"
+   ],
+   "blood-0.0.22": [
+    "bin/json/blood-json-0.0.22-rel",
+    "pull",
+    "data/json/twitter.json",
+    "80"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/json/blood-json-0.0.22-thin",
+    "pull",
+    "data/json/twitter.json",
+    "80"
+   ],
+   "simdjson-5.4.1-ondemand-reuse": [
+    "bin/json/simdjson-bench",
+    "ondemand-reuse",
+    "data/json/twitter.json",
+    "80"
+   ]
+  },
+  "parity": "stdout (exact bytes)"
+ },
+ {
+  "suite": "json",
+  "workload": "stream citm_catalog.json x30 (std.json.Pull vs simdjson On-Demand reuse)",
+  "published_blood_ms": 29.4782985,
+  "published_rival_ms": 35.5580055,
+  "published_ratio": 1.2062,
+  "published_blood_variant": "blood-pull-thin",
+  "published_rival_variant": "simdjson-od-reuse",
+  "published_ci95_ms": {
+   "blood": [
+    26.0302335,
+    31.096872
+   ],
+   "rival": [
+    28.043568,
+    39.081638
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 10.8,
+   "rival": 14.1
+  },
+  "published_other": {
+   "blood-pull-rel": 29.467773,
+   "simdjson-od": 35.695635
+  },
+  "receipt": "results/v0.0.17/json.json (runs.stream_citm)",
+  "timing": "external (whole process; parse repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/json/blood-json-0.0.19-rel",
+    "pull",
+    "data/json/citm_catalog.json",
+    "30"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/json/blood-json-0.0.19-thin",
+    "pull",
+    "data/json/citm_catalog.json",
+    "30"
+   ],
+   "blood-0.0.22": [
+    "bin/json/blood-json-0.0.22-rel",
+    "pull",
+    "data/json/citm_catalog.json",
+    "30"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/json/blood-json-0.0.22-thin",
+    "pull",
+    "data/json/citm_catalog.json",
+    "30"
+   ],
+   "simdjson-5.4.1-ondemand-reuse": [
+    "bin/json/simdjson-bench",
+    "ondemand-reuse",
+    "data/json/citm_catalog.json",
+    "30"
+   ]
+  },
+  "parity": "stdout (exact bytes)"
+ },
+ {
+  "suite": "json",
+  "workload": "stream canada.json x20 (std.json.Pull vs simdjson On-Demand reuse)",
+  "published_blood_ms": 62.0233705,
+  "published_rival_ms": 79.191808,
+  "published_ratio": 1.2768,
+  "published_blood_variant": "blood-pull-thin",
+  "published_rival_variant": "simdjson-od-reuse",
+  "published_ci95_ms": {
+   "blood": [
+    56.049936,
+    68.677316
+   ],
+   "rival": [
+    66.704106,
+    93.111197
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 13.4,
+   "rival": 25.5
+  },
+  "published_other": {
+   "blood-pull-rel": 66.207924,
+   "simdjson-od": 76.02797
+  },
+  "receipt": "results/v0.0.17/json.json (runs.stream_canada)",
+  "timing": "external (whole process; parse repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/json/blood-json-0.0.19-rel",
+    "pull",
+    "data/json/canada.json",
+    "20"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/json/blood-json-0.0.19-thin",
+    "pull",
+    "data/json/canada.json",
+    "20"
+   ],
+   "blood-0.0.22": [
+    "bin/json/blood-json-0.0.22-rel",
+    "pull",
+    "data/json/canada.json",
+    "20"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/json/blood-json-0.0.22-thin",
+    "pull",
+    "data/json/canada.json",
+    "20"
+   ],
+   "simdjson-5.4.1-ondemand-reuse": [
+    "bin/json/simdjson-bench",
+    "ondemand-reuse",
+    "data/json/canada.json",
+    "20"
+   ]
+  },
+  "parity": "stdout (exact bytes)"
+ },
+ {
+  "suite": "json",
+  "workload": "stream gsoc-2018.json x20 (std.json.Pull vs simdjson On-Demand reuse)",
+  "published_blood_ms": 17.5706105,
+  "published_rival_ms": 25.1363,
+  "published_ratio": 1.4306,
+  "published_blood_variant": "blood-pull-thin",
+  "published_rival_variant": "simdjson-od-reuse",
+  "published_ci95_ms": {
+   "blood": [
+    16.314065,
+    19.915903
+   ],
+   "rival": [
+    24.7615385,
+    26.846449
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 9.9,
+   "rival": 7.6
+  },
+  "published_other": {
+   "blood-pull-rel": 17.680579,
+   "simdjson-od": 29.062179
+  },
+  "receipt": "results/v0.0.17/json.json (runs.stream_gsoc)",
+  "timing": "external (whole process; parse repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/json/blood-json-0.0.19-rel",
+    "pull",
+    "data/json/gsoc-2018.json",
+    "20"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/json/blood-json-0.0.19-thin",
+    "pull",
+    "data/json/gsoc-2018.json",
+    "20"
+   ],
+   "blood-0.0.22": [
+    "bin/json/blood-json-0.0.22-rel",
+    "pull",
+    "data/json/gsoc-2018.json",
+    "20"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/json/blood-json-0.0.22-thin",
+    "pull",
+    "data/json/gsoc-2018.json",
+    "20"
+   ],
+   "simdjson-5.4.1-ondemand-reuse": [
+    "bin/json/simdjson-bench",
+    "ondemand-reuse",
+    "data/json/gsoc-2018.json",
+    "20"
+   ]
+  },
+  "parity": "stdout (exact bytes)"
+ },
+ {
+  "suite": "json",
+  "workload": "typed twitter.json x80 (@derive(std.Json) vs yyjson extract pool)",
+  "published_blood_ms": 48.3455195,
+  "published_rival_ms": 34.840465,
+  "published_ratio": 0.7207,
+  "published_blood_variant": "blood-typed-thin",
+  "published_rival_variant": "yyjson-extract-pool",
+  "published_ci95_ms": {
+   "blood": [
+    44.291308,
+    56.57248
+   ],
+   "rival": [
+    29.589163,
+    47.3325695
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 14.1,
+   "rival": 31.2
+  },
+  "published_other": {
+   "blood-typed-rel": 47.369585,
+   "yyjson-extract": 69.0817905
+  },
+  "receipt": "results/v0.0.17/json.json (runs.typed_twitter)",
+  "timing": "external (whole process; parse repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/json/blood-json-0.0.19-rel",
+    "typed-twitter",
+    "data/json/twitter.json",
+    "80"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/json/blood-json-0.0.19-thin",
+    "typed-twitter",
+    "data/json/twitter.json",
+    "80"
+   ],
+   "blood-0.0.22": [
+    "bin/json/blood-json-0.0.22-rel",
+    "typed-twitter",
+    "data/json/twitter.json",
+    "80"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/json/blood-json-0.0.22-thin",
+    "typed-twitter",
+    "data/json/twitter.json",
+    "80"
+   ],
+   "yyjson-0.13.0-extract-pool": [
+    "bin/json/yyjson-bench",
+    "typed-twitter-pool",
+    "data/json/twitter.json",
+    "80"
+   ]
+  },
+  "parity": "stdout (exact bytes)"
+ },
+ {
+  "suite": "json",
+  "workload": "typed citm_catalog.json x30 (@derive(std.Json) vs yyjson extract pool)",
+  "published_blood_ms": 22.2990075,
+  "published_rival_ms": 28.5464745,
+  "published_ratio": 1.2802,
+  "published_blood_variant": "blood-typed-thin",
+  "published_rival_variant": "yyjson-extract-pool",
+  "published_ci95_ms": {
+   "blood": [
+    21.61689,
+    25.28471
+   ],
+   "rival": [
+    25.468489,
+    37.781864
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 12.3,
+   "rival": 26.0
+  },
+  "published_other": {
+   "blood-typed-rel": 22.9128935,
+   "yyjson-extract": 56.4325135
+  },
+  "receipt": "results/v0.0.17/json.json (runs.typed_citm)",
+  "timing": "external (whole process; parse repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/json/blood-json-0.0.19-rel",
+    "typed-citm",
+    "data/json/citm_catalog.json",
+    "30"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/json/blood-json-0.0.19-thin",
+    "typed-citm",
+    "data/json/citm_catalog.json",
+    "30"
+   ],
+   "blood-0.0.22": [
+    "bin/json/blood-json-0.0.22-rel",
+    "typed-citm",
+    "data/json/citm_catalog.json",
+    "30"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/json/blood-json-0.0.22-thin",
+    "typed-citm",
+    "data/json/citm_catalog.json",
+    "30"
+   ],
+   "yyjson-0.13.0-extract-pool": [
+    "bin/json/yyjson-bench",
+    "typed-citm-pool",
+    "data/json/citm_catalog.json",
+    "30"
+   ]
+  },
+  "parity": "stdout (exact bytes)"
+ },
+ {
+  "suite": "json",
+  "workload": "typed canada.json x20 (@derive(std.Json) vs yyjson extract pool)",
+  "published_blood_ms": 37.0421155,
+  "published_rival_ms": 49.9464625,
+  "published_ratio": 1.3484,
+  "published_blood_variant": "blood-typed-thin",
+  "published_rival_variant": "yyjson-extract-pool",
+  "published_ci95_ms": {
+   "blood": [
+    35.8112175,
+    43.4822535
+   ],
+   "rival": [
+    44.094588,
+    57.198936
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 14.7,
+   "rival": 14.9
+  },
+  "published_other": {
+   "blood-typed-rel": 41.876043,
+   "yyjson-extract": 49.1993585
+  },
+  "receipt": "results/v0.0.17/json.json (runs.typed_canada)",
+  "timing": "external (whole process; parse repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/json/blood-json-0.0.19-rel",
+    "typed-canada",
+    "data/json/canada.json",
+    "20"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/json/blood-json-0.0.19-thin",
+    "typed-canada",
+    "data/json/canada.json",
+    "20"
+   ],
+   "blood-0.0.22": [
+    "bin/json/blood-json-0.0.22-rel",
+    "typed-canada",
+    "data/json/canada.json",
+    "20"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/json/blood-json-0.0.22-thin",
+    "typed-canada",
+    "data/json/canada.json",
+    "20"
+   ],
+   "yyjson-0.13.0-extract-pool": [
+    "bin/json/yyjson-bench",
+    "typed-canada-pool",
+    "data/json/canada.json",
+    "20"
+   ]
+  },
+  "parity": "stdout (exact bytes)"
+ },
+ {
+  "suite": "image",
+  "workload": "PNG decode photo 4K x5",
+  "published_blood_ms": 272.1283285,
+  "published_rival_ms": 882.221759,
+  "published_ratio": 3.2419,
+  "published_ci95_ms": {
+   "blood": [
+    247.593885,
+    291.400792
+   ],
+   "rival": [
+    845.9052655,
+    935.749295
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 11.6,
+   "rival": 5.7
+  },
+  "receipt": "results/v0.0.17/image.json (runs.dec_photo_4k_png)",
+  "timing": "external (whole process; codec repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/image/img-blood-0.0.19",
+    "dec",
+    "5",
+    "-",
+    "corpus/image/photo_4k.png"
+   ],
+   "blood-0.0.22": [
+    "bin/image/img-blood-0.0.22",
+    "dec",
+    "5",
+    "-",
+    "corpus/image/photo_4k.png"
+   ],
+   "libpng-1.6.43-ubuntu-deb": [
+    "bin/image/img-c",
+    "dec",
+    "5",
+    "-",
+    "corpus/image/photo_4k.png"
+   ]
+  },
+  "parity": "stdout (exact; decode modes print a hash of RGBA pixels, encode modes print only a constant) - for encode also compare decoded pixels via setup.sh check and stderr out= sizes",
+  "published_blood_variant": "blood --frozen build --release (no LTO flag recorded)",
+  "published_rival_variant": "Ubuntu distro lib (see workload)"
+ },
+ {
+  "suite": "image",
+  "workload": "PNG decode UI 4K x5",
+  "published_blood_ms": 124.116409,
+  "published_rival_ms": 540.284304,
+  "published_ratio": 4.353,
+  "published_ci95_ms": {
+   "blood": [
+    117.539811,
+    125.813584
+   ],
+   "rival": [
+    524.3491625,
+    599.294097
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 6.8,
+   "rival": 12.5
+  },
+  "receipt": "results/v0.0.17/image.json (runs.dec_ui_4k_png)",
+  "timing": "external (whole process; codec repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/image/img-blood-0.0.19",
+    "dec",
+    "5",
+    "-",
+    "corpus/image/ui_4k.png"
+   ],
+   "blood-0.0.22": [
+    "bin/image/img-blood-0.0.22",
+    "dec",
+    "5",
+    "-",
+    "corpus/image/ui_4k.png"
+   ],
+   "libpng-1.6.43-ubuntu-deb": [
+    "bin/image/img-c",
+    "dec",
+    "5",
+    "-",
+    "corpus/image/ui_4k.png"
+   ]
+  },
+  "parity": "stdout (exact; decode modes print a hash of RGBA pixels, encode modes print only a constant) - for encode also compare decoded pixels via setup.sh check and stderr out= sizes",
+  "published_blood_variant": "blood --frozen build --release (no LTO flag recorded)",
+  "published_rival_variant": "Ubuntu distro lib (see workload)"
+ },
+ {
+  "suite": "image",
+  "workload": "JPEG 4:2:0 decode photo 4K x10",
+  "published_blood_ms": 257.6165055,
+  "published_rival_ms": 316.2067595,
+  "published_ratio": 1.2274,
+  "published_ci95_ms": {
+   "blood": [
+    243.048268,
+    263.050546
+   ],
+   "rival": [
+    304.868204,
+    342.8973755
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 16.8,
+   "rival": 17.2
+  },
+  "receipt": "results/v0.0.17/image.json (runs.dec_photo_4k_jpg420)",
+  "timing": "external (whole process; codec repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/image/img-blood-0.0.19",
+    "dec_lossy",
+    "10",
+    "-",
+    "corpus/image/photo_4k_420_q85.jpg"
+   ],
+   "blood-0.0.22": [
+    "bin/image/img-blood-0.0.22",
+    "dec_lossy",
+    "10",
+    "-",
+    "corpus/image/photo_4k_420_q85.jpg"
+   ],
+   "libjpeg-turbo-2.1.5-ubuntu-deb": [
+    "bin/image/img-c",
+    "dec_lossy",
+    "10",
+    "-",
+    "corpus/image/photo_4k_420_q85.jpg"
+   ]
+  },
+  "parity": "stdout (exact; decode modes print a hash of RGBA pixels, encode modes print only a constant) - for encode also compare decoded pixels via setup.sh check and stderr out= sizes",
+  "published_blood_variant": "blood --frozen build --release (no LTO flag recorded)",
+  "published_rival_variant": "Ubuntu distro lib (see workload)"
+ },
+ {
+  "suite": "image",
+  "workload": "WebP VP8 decode photo 4K x5",
+  "published_blood_ms": 397.9205295,
+  "published_rival_ms": 398.6390515,
+  "published_ratio": 1.0018,
+  "published_ci95_ms": {
+   "blood": [
+    395.877044,
+    403.181192
+   ],
+   "rival": [
+    394.046054,
+    413.6473625
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 1.8,
+   "rival": 3.1
+  },
+  "receipt": "results/v0.0.17/image.json (runs.dec_photo_4k_vp8)",
+  "timing": "external (whole process; codec repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/image/img-blood-0.0.19",
+    "dec_lossy",
+    "5",
+    "-",
+    "corpus/image/photo_4k_vp8_q80.webp"
+   ],
+   "blood-0.0.22": [
+    "bin/image/img-blood-0.0.22",
+    "dec_lossy",
+    "5",
+    "-",
+    "corpus/image/photo_4k_vp8_q80.webp"
+   ],
+   "libwebp-1.3.2-ubuntu-deb": [
+    "bin/image/img-c",
+    "dec_lossy",
+    "5",
+    "-",
+    "corpus/image/photo_4k_vp8_q80.webp"
+   ]
+  },
+  "parity": "stdout (exact; decode modes print a hash of RGBA pixels, encode modes print only a constant) - for encode also compare decoded pixels via setup.sh check and stderr out= sizes",
+  "published_blood_variant": "blood --frozen build --release (no LTO flag recorded)",
+  "published_rival_variant": "Ubuntu distro lib (see workload)"
+ },
+ {
+  "suite": "image",
+  "workload": "WebP VP8L decode UI 4K x10",
+  "published_blood_ms": 184.0053795,
+  "published_rival_ms": 245.91543,
+  "published_ratio": 1.3365,
+  "published_ci95_ms": {
+   "blood": [
+    174.067189,
+    212.932493
+   ],
+   "rival": [
+    238.094324,
+    266.168931
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 12.3,
+   "rival": 7.8
+  },
+  "receipt": "results/v0.0.17/image.json (runs.dec_ui_4k_vp8l)",
+  "timing": "external (whole process; codec repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/image/img-blood-0.0.19",
+    "dec",
+    "10",
+    "-",
+    "corpus/image/ui_4k_vp8l.webp"
+   ],
+   "blood-0.0.22": [
+    "bin/image/img-blood-0.0.22",
+    "dec",
+    "10",
+    "-",
+    "corpus/image/ui_4k_vp8l.webp"
+   ],
+   "libwebp-1.3.2-ubuntu-deb": [
+    "bin/image/img-c",
+    "dec",
+    "10",
+    "-",
+    "corpus/image/ui_4k_vp8l.webp"
+   ]
+  },
+  "parity": "stdout (exact; decode modes print a hash of RGBA pixels, encode modes print only a constant) - for encode also compare decoded pixels via setup.sh check and stderr out= sizes",
+  "published_blood_variant": "blood --frozen build --release (no LTO flag recorded)",
+  "published_rival_variant": "Ubuntu distro lib (see workload)"
+ },
+ {
+  "suite": "image",
+  "workload": "PNG encode photo 4K x1 (default presets; output sizes differ)",
+  "published_blood_ms": 305.5969545,
+  "published_rival_ms": 3869.9426565,
+  "published_ratio": 12.6636,
+  "published_ci95_ms": {
+   "blood": [
+    296.219657,
+    320.9857945
+   ],
+   "rival": [
+    3756.425176,
+    4461.181451
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 10.7,
+   "rival": 11.7
+  },
+  "receipt": "results/v0.0.17/image.json (runs.enc_photo_4k_png)",
+  "timing": "external (whole process; codec repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/image/img-blood-0.0.19",
+    "enc_png",
+    "1",
+    "-",
+    "corpus/image/photo_4k.rgba"
+   ],
+   "blood-0.0.22": [
+    "bin/image/img-blood-0.0.22",
+    "enc_png",
+    "1",
+    "-",
+    "corpus/image/photo_4k.rgba"
+   ],
+   "libpng-1.6.43-ubuntu-deb": [
+    "bin/image/img-c",
+    "enc_png",
+    "1",
+    "-",
+    "corpus/image/photo_4k.rgba"
+   ]
+  },
+  "parity": "stdout (exact; decode modes print a hash of RGBA pixels, encode modes print only a constant) - for encode also compare decoded pixels via setup.sh check and stderr out= sizes",
+  "published_output_bytes": "Blood 10,022,933 B; libpng 11,194,344 B (v0.0.17 libpng wrote RGBA8; current benches/image/c/main.c strips alpha, so the rival will now write fewer bytes and run differently)",
+  "published_blood_variant": "blood --frozen build --release (no LTO flag recorded)",
+  "published_rival_variant": "Ubuntu distro lib (see workload)"
+ },
+ {
+  "suite": "image",
+  "workload": "JPEG 4:2:0 q85 encode photo 4K x10",
+  "published_blood_ms": 259.4598395,
+  "published_rival_ms": 347.008447,
+  "published_ratio": 1.3374,
+  "published_ci95_ms": {
+   "blood": [
+    237.948575,
+    296.222186
+   ],
+   "rival": [
+    326.592134,
+    393.100746
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 28.8,
+   "rival": 14.3
+  },
+  "receipt": "results/v0.0.17/image.json (runs.enc_photo_4k_jpg420)",
+  "timing": "external (whole process; codec repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/image/img-blood-0.0.19",
+    "enc_jpg420_85",
+    "10",
+    "-",
+    "corpus/image/photo_4k.rgba"
+   ],
+   "blood-0.0.22": [
+    "bin/image/img-blood-0.0.22",
+    "enc_jpg420_85",
+    "10",
+    "-",
+    "corpus/image/photo_4k.rgba"
+   ],
+   "libjpeg-turbo-2.1.5-ubuntu-deb": [
+    "bin/image/img-c",
+    "enc_jpg420_85",
+    "10",
+    "-",
+    "corpus/image/photo_4k.rgba"
+   ]
+  },
+  "parity": "stdout (exact; decode modes print a hash of RGBA pixels, encode modes print only a constant) - for encode also compare decoded pixels via setup.sh check and stderr out= sizes",
+  "published_output_bytes": "both 1,229,263 B",
+  "published_blood_variant": "blood --frozen build --release (no LTO flag recorded)",
+  "published_rival_variant": "Ubuntu distro lib (see workload)"
+ },
+ {
+  "suite": "image",
+  "workload": "WebP VP8L encode UI 4K x5 (Blood fast lossless vs libwebp default; output sizes differ)",
+  "published_blood_ms": 84.6960915,
+  "published_rival_ms": 1208.4583655,
+  "published_ratio": 14.2682,
+  "published_ci95_ms": {
+   "blood": [
+    80.6026505,
+    97.165046
+   ],
+   "rival": [
+    1098.318084,
+    1339.0326395
+   ]
+  },
+  "published_cv_pct": {
+   "blood": 12.5,
+   "rival": 10.2
+  },
+  "receipt": "results/v0.0.17/image.json (runs.enc_ui_4k_vp8l)",
+  "timing": "external (whole process; codec repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/image/img-blood-0.0.19",
+    "enc_webp",
+    "5",
+    "-",
+    "corpus/image/ui_4k.rgba"
+   ],
+   "blood-0.0.22": [
+    "bin/image/img-blood-0.0.22",
+    "enc_webp",
+    "5",
+    "-",
+    "corpus/image/ui_4k.rgba"
+   ],
+   "libwebp-1.3.2-ubuntu-deb": [
+    "bin/image/img-c",
+    "enc_webp",
+    "5",
+    "-",
+    "corpus/image/ui_4k.rgba"
+   ]
+  },
+  "parity": "stdout (exact; decode modes print a hash of RGBA pixels, encode modes print only a constant) - for encode also compare decoded pixels via setup.sh check and stderr out= sizes",
+  "published_output_bytes": "Blood 2,436 B; libwebp 2,700 B",
+  "published_blood_variant": "blood --frozen build --release (no LTO flag recorded)",
+  "published_rival_variant": "Ubuntu distro lib (see workload)"
+ },
+ {
+  "suite": "regex",
+  "workload": "literal_sherlock 'Sherlock' on en-sampled.txt x1000",
+  "published_blood_ms": 18.7765825,
+  "published_rival_ms": 38.578469,
+  "published_ratio": 2.0546,
+  "published_blood_variant": "blood-thin",
+  "published_rival_variant": "rust-rel (headline pair rust_rel_vs_blood_thin)",
+  "published_other": {
+   "pair rust_rel_vs_blood_rel": {
+    "rust-rel": 36.60091,
+    "blood-rel": 20.3653285
+   },
+   "pair rust_thin_vs_blood_thin": {
+    "rust-thin": 55.10947,
+    "blood-thin": 20.180389
+   },
+   "pair pcre2_jit_vs_blood_thin": {
+    "pcre2-jit": 49.6930895,
+    "blood-thin": 17.0571375
+   }
+  },
+  "published_verdict_headline_pair": "Faster",
+  "receipt": "results/v0.0.17/regex.json (summary.literal_sherlock; runs literal_sherlock__*)",
+  "timing": "external (whole process; find_all repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/regex/blood-0.0.19-rel",
+    "find_all",
+    "Sherlock",
+    "data/regex/en-sampled.txt",
+    "1000"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/regex/blood-0.0.19-thin",
+    "find_all",
+    "Sherlock",
+    "data/regex/en-sampled.txt",
+    "1000"
+   ],
+   "blood-0.0.22": [
+    "bin/regex/blood-0.0.22-rel",
+    "find_all",
+    "Sherlock",
+    "data/regex/en-sampled.txt",
+    "1000"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/regex/blood-0.0.22-thin",
+    "find_all",
+    "Sherlock",
+    "data/regex/en-sampled.txt",
+    "1000"
+   ],
+   "rust-regex-1.13.2-rel": [
+    "bin/regex/rust-rel",
+    "find_all",
+    "Sherlock",
+    "data/regex/en-sampled.txt",
+    "1000"
+   ],
+   "rust-regex-1.13.2-thin": [
+    "bin/regex/rust-thin",
+    "find_all",
+    "Sherlock",
+    "data/regex/en-sampled.txt",
+    "1000"
+   ],
+   "pcre2-10.50-jit": [
+    "bin/regex/pcre2-rel",
+    "jit_find_all",
+    "Sherlock",
+    "data/regex/en-sampled.txt",
+    "1000"
+   ]
+  },
+  "parity": "stdout (exact bytes)"
+ },
+ {
+  "suite": "regex",
+  "workload": "alt7_names 'Sherlock|Holmes|Watson|Irene|Adler|Inspector|Lestrade' on en-sampled.txt x300",
+  "published_blood_ms": 33.739593,
+  "published_rival_ms": 44.9439625,
+  "published_ratio": 1.3321,
+  "published_blood_variant": "blood-thin",
+  "published_rival_variant": "rust-rel (headline pair rust_rel_vs_blood_thin)",
+  "published_other": {
+   "pair rust_rel_vs_blood_rel": {
+    "rust-rel": 42.6370345,
+    "blood-rel": 34.652835
+   },
+   "pair rust_thin_vs_blood_thin": {
+    "rust-thin": 42.1115785,
+    "blood-thin": 32.6403945
+   },
+   "pair pcre2_jit_vs_blood_thin": {
+    "pcre2-jit": 267.6137745,
+    "blood-thin": 31.873254
+   }
+  },
+  "published_verdict_headline_pair": "Faster",
+  "receipt": "results/v0.0.17/regex.json (summary.alt7_names; runs alt7_names__*)",
+  "timing": "external (whole process; find_all repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/regex/blood-0.0.19-rel",
+    "find_all",
+    "Sherlock|Holmes|Watson|Irene|Adler|Inspector|Lestrade",
+    "data/regex/en-sampled.txt",
+    "300"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/regex/blood-0.0.19-thin",
+    "find_all",
+    "Sherlock|Holmes|Watson|Irene|Adler|Inspector|Lestrade",
+    "data/regex/en-sampled.txt",
+    "300"
+   ],
+   "blood-0.0.22": [
+    "bin/regex/blood-0.0.22-rel",
+    "find_all",
+    "Sherlock|Holmes|Watson|Irene|Adler|Inspector|Lestrade",
+    "data/regex/en-sampled.txt",
+    "300"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/regex/blood-0.0.22-thin",
+    "find_all",
+    "Sherlock|Holmes|Watson|Irene|Adler|Inspector|Lestrade",
+    "data/regex/en-sampled.txt",
+    "300"
+   ],
+   "rust-regex-1.13.2-rel": [
+    "bin/regex/rust-rel",
+    "find_all",
+    "Sherlock|Holmes|Watson|Irene|Adler|Inspector|Lestrade",
+    "data/regex/en-sampled.txt",
+    "300"
+   ],
+   "rust-regex-1.13.2-thin": [
+    "bin/regex/rust-thin",
+    "find_all",
+    "Sherlock|Holmes|Watson|Irene|Adler|Inspector|Lestrade",
+    "data/regex/en-sampled.txt",
+    "300"
+   ],
+   "pcre2-10.50-jit": [
+    "bin/regex/pcre2-rel",
+    "jit_find_all",
+    "Sherlock|Holmes|Watson|Irene|Adler|Inspector|Lestrade",
+    "data/regex/en-sampled.txt",
+    "300"
+   ]
+  },
+  "parity": "stdout (exact bytes)"
+ },
+ {
+  "suite": "regex",
+  "workload": "ci_sherlock '(?i)sherlock' on en-sampled.txt x200",
+  "published_blood_ms": 12.585743,
+  "published_rival_ms": 27.4081185,
+  "published_ratio": 2.1777,
+  "published_blood_variant": "blood-thin",
+  "published_rival_variant": "rust-rel (headline pair rust_rel_vs_blood_thin)",
+  "published_other": {
+   "pair rust_rel_vs_blood_rel": {
+    "rust-rel": 33.3778295,
+    "blood-rel": 16.1150415
+   },
+   "pair rust_thin_vs_blood_thin": {
+    "rust-thin": 31.591525,
+    "blood-thin": 13.187241
+   },
+   "pair pcre2_jit_vs_blood_thin": {
+    "pcre2-jit": 138.003855,
+    "blood-thin": 12.106681
+   }
+  },
+  "published_verdict_headline_pair": "Faster",
+  "receipt": "results/v0.0.17/regex.json (summary.ci_sherlock; runs ci_sherlock__*)",
+  "timing": "external (whole process; find_all repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/regex/blood-0.0.19-rel",
+    "find_all",
+    "(?i)sherlock",
+    "data/regex/en-sampled.txt",
+    "200"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/regex/blood-0.0.19-thin",
+    "find_all",
+    "(?i)sherlock",
+    "data/regex/en-sampled.txt",
+    "200"
+   ],
+   "blood-0.0.22": [
+    "bin/regex/blood-0.0.22-rel",
+    "find_all",
+    "(?i)sherlock",
+    "data/regex/en-sampled.txt",
+    "200"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/regex/blood-0.0.22-thin",
+    "find_all",
+    "(?i)sherlock",
+    "data/regex/en-sampled.txt",
+    "200"
+   ],
+   "rust-regex-1.13.2-rel": [
+    "bin/regex/rust-rel",
+    "find_all",
+    "(?i)sherlock",
+    "data/regex/en-sampled.txt",
+    "200"
+   ],
+   "rust-regex-1.13.2-thin": [
+    "bin/regex/rust-thin",
+    "find_all",
+    "(?i)sherlock",
+    "data/regex/en-sampled.txt",
+    "200"
+   ],
+   "pcre2-10.50-jit": [
+    "bin/regex/pcre2-rel",
+    "jit_find_all",
+    "(?i)sherlock",
+    "data/regex/en-sampled.txt",
+    "200"
+   ]
+  },
+  "parity": "stdout (exact bytes)"
+ },
+ {
+  "suite": "regex",
+  "workload": "word_ing '\\\\w+ing\\\\b' on en-sampled.txt x40",
+  "published_blood_ms": 18.3390415,
+  "published_rival_ms": 205.8774245,
+  "published_ratio": 11.2262,
+  "published_blood_variant": "blood-thin",
+  "published_rival_variant": "rust-rel (headline pair rust_rel_vs_blood_thin)",
+  "published_other": {
+   "pair rust_rel_vs_blood_rel": {
+    "rust-rel": 206.719346,
+    "blood-rel": 18.742762
+   },
+   "pair rust_thin_vs_blood_thin": {
+    "rust-thin": 263.139135,
+    "blood-thin": 21.458362
+   },
+   "pair pcre2_jit_vs_blood_thin": {
+    "pcre2-jit": 193.5121835,
+    "blood-thin": 19.5652885
+   }
+  },
+  "published_verdict_headline_pair": "Faster",
+  "receipt": "results/v0.0.17/regex.json (summary.word_ing; runs word_ing__*)",
+  "timing": "external (whole process; find_all repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/regex/blood-0.0.19-rel",
+    "find_all",
+    "\\w+ing\\b",
+    "data/regex/en-sampled.txt",
+    "40"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/regex/blood-0.0.19-thin",
+    "find_all",
+    "\\w+ing\\b",
+    "data/regex/en-sampled.txt",
+    "40"
+   ],
+   "blood-0.0.22": [
+    "bin/regex/blood-0.0.22-rel",
+    "find_all",
+    "\\w+ing\\b",
+    "data/regex/en-sampled.txt",
+    "40"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/regex/blood-0.0.22-thin",
+    "find_all",
+    "\\w+ing\\b",
+    "data/regex/en-sampled.txt",
+    "40"
+   ],
+   "rust-regex-1.13.2-rel": [
+    "bin/regex/rust-rel",
+    "find_all",
+    "\\w+ing\\b",
+    "data/regex/en-sampled.txt",
+    "40"
+   ],
+   "rust-regex-1.13.2-thin": [
+    "bin/regex/rust-thin",
+    "find_all",
+    "\\w+ing\\b",
+    "data/regex/en-sampled.txt",
+    "40"
+   ],
+   "pcre2-10.50-jit": [
+    "bin/regex/pcre2-rel",
+    "jit_find_all",
+    "\\w+ing\\b",
+    "data/regex/en-sampled.txt",
+    "40"
+   ]
+  },
+  "parity": "stdout (exact bytes)"
+ },
+ {
+  "suite": "regex",
+  "workload": "email_src '[\\\\w.+-]+@[\\\\w-]+\\\\.[\\\\w.-]+' on rust-src-tools.txt x10",
+  "published_blood_ms": 8.6633685,
+  "published_rival_ms": 10.4635895,
+  "published_ratio": 1.2078,
+  "published_blood_variant": "blood-thin",
+  "published_rival_variant": "rust-rel (headline pair rust_rel_vs_blood_thin)",
+  "published_other": {
+   "pair rust_rel_vs_blood_rel": {
+    "rust-rel": 8.5962785,
+    "blood-rel": 6.8148415
+   },
+   "pair rust_thin_vs_blood_thin": {
+    "rust-thin": 11.9182755,
+    "blood-thin": 9.172826
+   },
+   "pair pcre2_jit_vs_blood_thin": {
+    "pcre2-jit": 300.149224,
+    "blood-thin": 6.959827
+   }
+  },
+  "published_verdict_headline_pair": "Faster",
+  "receipt": "results/v0.0.17/regex.json (summary.email_src; runs email_src__*)",
+  "timing": "external (whole process; find_all repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/regex/blood-0.0.19-rel",
+    "find_all",
+    "[\\w.+-]+@[\\w-]+\\.[\\w.-]+",
+    "data/regex/rust-src-tools.txt",
+    "10"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/regex/blood-0.0.19-thin",
+    "find_all",
+    "[\\w.+-]+@[\\w-]+\\.[\\w.-]+",
+    "data/regex/rust-src-tools.txt",
+    "10"
+   ],
+   "blood-0.0.22": [
+    "bin/regex/blood-0.0.22-rel",
+    "find_all",
+    "[\\w.+-]+@[\\w-]+\\.[\\w.-]+",
+    "data/regex/rust-src-tools.txt",
+    "10"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/regex/blood-0.0.22-thin",
+    "find_all",
+    "[\\w.+-]+@[\\w-]+\\.[\\w.-]+",
+    "data/regex/rust-src-tools.txt",
+    "10"
+   ],
+   "rust-regex-1.13.2-rel": [
+    "bin/regex/rust-rel",
+    "find_all",
+    "[\\w.+-]+@[\\w-]+\\.[\\w.-]+",
+    "data/regex/rust-src-tools.txt",
+    "10"
+   ],
+   "rust-regex-1.13.2-thin": [
+    "bin/regex/rust-thin",
+    "find_all",
+    "[\\w.+-]+@[\\w-]+\\.[\\w.-]+",
+    "data/regex/rust-src-tools.txt",
+    "10"
+   ],
+   "pcre2-10.50-jit": [
+    "bin/regex/pcre2-rel",
+    "jit_find_all",
+    "[\\w.+-]+@[\\w-]+\\.[\\w.-]+",
+    "data/regex/rust-src-tools.txt",
+    "10"
+   ]
+  },
+  "parity": "stdout (exact bytes)"
+ },
+ {
+  "suite": "regex",
+  "workload": "date_iso '[0-9]{4}-[0-9]{2}-[0-9]{2}' on rust-src-tools.txt x25",
+  "published_blood_ms": 10.9949275,
+  "published_rival_ms": 59.966574,
+  "published_ratio": 5.454,
+  "published_blood_variant": "blood-thin",
+  "published_rival_variant": "rust-rel (headline pair rust_rel_vs_blood_thin)",
+  "published_other": {
+   "pair rust_rel_vs_blood_rel": {
+    "rust-rel": 60.2967795,
+    "blood-rel": 8.9177715
+   },
+   "pair rust_thin_vs_blood_thin": {
+    "rust-thin": 60.681141,
+    "blood-thin": 10.0521125
+   },
+   "pair pcre2_jit_vs_blood_thin": {
+    "pcre2-jit": 23.0871015,
+    "blood-thin": 9.5261415
+   }
+  },
+  "published_verdict_headline_pair": "Faster",
+  "receipt": "results/v0.0.17/regex.json (summary.date_iso; runs date_iso__*)",
+  "timing": "external (whole process; find_all repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/regex/blood-0.0.19-rel",
+    "find_all",
+    "[0-9]{4}-[0-9]{2}-[0-9]{2}",
+    "data/regex/rust-src-tools.txt",
+    "25"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/regex/blood-0.0.19-thin",
+    "find_all",
+    "[0-9]{4}-[0-9]{2}-[0-9]{2}",
+    "data/regex/rust-src-tools.txt",
+    "25"
+   ],
+   "blood-0.0.22": [
+    "bin/regex/blood-0.0.22-rel",
+    "find_all",
+    "[0-9]{4}-[0-9]{2}-[0-9]{2}",
+    "data/regex/rust-src-tools.txt",
+    "25"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/regex/blood-0.0.22-thin",
+    "find_all",
+    "[0-9]{4}-[0-9]{2}-[0-9]{2}",
+    "data/regex/rust-src-tools.txt",
+    "25"
+   ],
+   "rust-regex-1.13.2-rel": [
+    "bin/regex/rust-rel",
+    "find_all",
+    "[0-9]{4}-[0-9]{2}-[0-9]{2}",
+    "data/regex/rust-src-tools.txt",
+    "25"
+   ],
+   "rust-regex-1.13.2-thin": [
+    "bin/regex/rust-thin",
+    "find_all",
+    "[0-9]{4}-[0-9]{2}-[0-9]{2}",
+    "data/regex/rust-src-tools.txt",
+    "25"
+   ],
+   "pcre2-10.50-jit": [
+    "bin/regex/pcre2-rel",
+    "jit_find_all",
+    "[0-9]{4}-[0-9]{2}-[0-9]{2}",
+    "data/regex/rust-src-tools.txt",
+    "25"
+   ]
+  },
+  "parity": "stdout (exact bytes)"
+ },
+ {
+  "suite": "regex",
+  "workload": "bounded_dot 'Sherlock.{0,20}Holmes' on en-sampled.txt x250",
+  "published_blood_ms": 9.5801055,
+  "published_rival_ms": 22.549534,
+  "published_ratio": 2.3538,
+  "published_blood_variant": "blood-thin",
+  "published_rival_variant": "rust-rel (headline pair rust_rel_vs_blood_thin)",
+  "published_other": {
+   "pair rust_rel_vs_blood_rel": {
+    "rust-rel": 24.6386925,
+    "blood-rel": 9.688176
+   },
+   "pair rust_thin_vs_blood_thin": {
+    "rust-thin": 25.3976955,
+    "blood-thin": 10.5354505
+   },
+   "pair pcre2_jit_vs_blood_thin": {
+    "pcre2-jit": 19.654326,
+    "blood-thin": 10.1134035
+   }
+  },
+  "published_verdict_headline_pair": "Faster",
+  "receipt": "results/v0.0.17/regex.json (summary.bounded_dot; runs bounded_dot__*)",
+  "timing": "external (whole process; find_all repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/regex/blood-0.0.19-rel",
+    "find_all",
+    "Sherlock.{0,20}Holmes",
+    "data/regex/en-sampled.txt",
+    "250"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/regex/blood-0.0.19-thin",
+    "find_all",
+    "Sherlock.{0,20}Holmes",
+    "data/regex/en-sampled.txt",
+    "250"
+   ],
+   "blood-0.0.22": [
+    "bin/regex/blood-0.0.22-rel",
+    "find_all",
+    "Sherlock.{0,20}Holmes",
+    "data/regex/en-sampled.txt",
+    "250"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/regex/blood-0.0.22-thin",
+    "find_all",
+    "Sherlock.{0,20}Holmes",
+    "data/regex/en-sampled.txt",
+    "250"
+   ],
+   "rust-regex-1.13.2-rel": [
+    "bin/regex/rust-rel",
+    "find_all",
+    "Sherlock.{0,20}Holmes",
+    "data/regex/en-sampled.txt",
+    "250"
+   ],
+   "rust-regex-1.13.2-thin": [
+    "bin/regex/rust-thin",
+    "find_all",
+    "Sherlock.{0,20}Holmes",
+    "data/regex/en-sampled.txt",
+    "250"
+   ],
+   "pcre2-10.50-jit": [
+    "bin/regex/pcre2-rel",
+    "jit_find_all",
+    "Sherlock.{0,20}Holmes",
+    "data/regex/en-sampled.txt",
+    "250"
+   ]
+  },
+  "parity": "stdout (exact bytes)"
+ },
+ {
+  "suite": "regex",
+  "workload": "quoted_str '\"[^\"]{0,30}\"' on rust-src-tools.txt x15",
+  "published_blood_ms": 29.875109,
+  "published_rival_ms": 44.2498135,
+  "published_ratio": 1.4812,
+  "published_blood_variant": "blood-thin",
+  "published_rival_variant": "rust-rel (headline pair rust_rel_vs_blood_thin)",
+  "published_other": {
+   "pair rust_rel_vs_blood_rel": {
+    "rust-rel": 45.553416,
+    "blood-rel": 29.4557905
+   },
+   "pair rust_thin_vs_blood_thin": {
+    "rust-thin": 44.2207655,
+    "blood-thin": 28.848603
+   },
+   "pair pcre2_jit_vs_blood_thin": {
+    "pcre2-jit": 26.7865085,
+    "blood-thin": 27.5167385
+   }
+  },
+  "published_verdict_headline_pair": "Faster",
+  "receipt": "results/v0.0.17/regex.json (summary.quoted_str; runs quoted_str__*)",
+  "timing": "external (whole process; find_all repeated in-process)",
+  "commands": {
+   "blood-0.0.19": [
+    "bin/regex/blood-0.0.19-rel",
+    "find_all",
+    "\"[^\"]{0,30}\"",
+    "data/regex/rust-src-tools.txt",
+    "15"
+   ],
+   "blood-0.0.19-thin": [
+    "bin/regex/blood-0.0.19-thin",
+    "find_all",
+    "\"[^\"]{0,30}\"",
+    "data/regex/rust-src-tools.txt",
+    "15"
+   ],
+   "blood-0.0.22": [
+    "bin/regex/blood-0.0.22-rel",
+    "find_all",
+    "\"[^\"]{0,30}\"",
+    "data/regex/rust-src-tools.txt",
+    "15"
+   ],
+   "blood-0.0.22-thin": [
+    "bin/regex/blood-0.0.22-thin",
+    "find_all",
+    "\"[^\"]{0,30}\"",
+    "data/regex/rust-src-tools.txt",
+    "15"
+   ],
+   "rust-regex-1.13.2-rel": [
+    "bin/regex/rust-rel",
+    "find_all",
+    "\"[^\"]{0,30}\"",
+    "data/regex/rust-src-tools.txt",
+    "15"
+   ],
+   "rust-regex-1.13.2-thin": [
+    "bin/regex/rust-thin",
+    "find_all",
+    "\"[^\"]{0,30}\"",
+    "data/regex/rust-src-tools.txt",
+    "15"
+   ],
+   "pcre2-10.50-jit": [
+    "bin/regex/pcre2-rel",
+    "jit_find_all",
+    "\"[^\"]{0,30}\"",
+    "data/regex/rust-src-tools.txt",
+    "15"
+   ]
+  },
+  "parity": "stdout (exact bytes)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_01_pm_resume [t1] (core18; Rare literal across kernel tree; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_02_pm_resume_i [t1] (core18; Case-insensitive literal across kernel tree; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-i",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-i",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-i",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-i",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-i",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-i",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_03_az_resume [t1] (core18; Suffix literal regex; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "[A-Z]+_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "[A-Z]+_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "[A-Z]+_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "[A-Z]+_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "[A-Z]+_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "[A-Z]+_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_04_pm_resume_w [t1] (core18; Unicode word-boundary literal; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-w",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-w",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-w",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-w",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-w",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-w",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_05_greek [t1] (core18; Unicode script class; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_06_greek_i [t1] (core18; Case-insensitive Unicode script class; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-i",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-i",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-i",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-i",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-i",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-i",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_07_wah [t1] (core18; Unicode word char before short literal; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "\\wAh",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "\\wAh",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "\\wAh",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "\\wAh",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "\\wAh",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "\\wAh",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_08_w5_x5 [t1] (core18; Literal-free 5-word Unicode regex (DFA/NFA stress); vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_09_alt4 [t1] (core18; 4-way literal alternation; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_10_alt4_i [t1] (core18; Case-insensitive 4-way literal alternation; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-i",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-i",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-i",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-i",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-i",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-i",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_01_sherlock [t1] (core18; 1 GB single-file literal (default mmap vs pread); vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "exact stdout + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_02_sherlock_n [t1] (core18; 1 GB single-file literal with line numbers; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "exact stdout + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_03_sherlock_i [t1] (core18; 1 GB single-file case-insensitive literal; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-i",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-i",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-i",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-i",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-i",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-i",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "exact stdout + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_04_sherlock_w [t1] (core18; 1 GB single-file word-boundary literal; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-w",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-w",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-w",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-w",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-w",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-w",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "exact stdout + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_05_alt5 [t1] (core18; 1 GB single-file 5-way alternation; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "exact stdout + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_06_alt5_i [t1] (core18; 1 GB single-file case-insensitive 5-way alternation; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-i",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-i",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-i",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-i",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-i",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-i",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "exact stdout + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_07_w_holmes_w [t1] (core18; 1 GB single-file inner-literal regex; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "\\w+\\s+Holmes\\s+\\w+",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "\\w+\\s+Holmes\\s+\\w+",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "\\w+\\s+Holmes\\s+\\w+",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "\\w+\\s+Holmes\\s+\\w+",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "\\w+\\s+Holmes\\s+\\w+",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "\\w+\\s+Holmes\\s+\\w+",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "exact stdout + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_08_w5_x7 [t1] (core18; 1 GB single-file literal-free 7-word Unicode regex; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "exact stdout + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_11_gitignore_pm_resume [t1] (extra; Exercises all .gitignore files in linux-6.12 without a .git dir; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "--no-require-git",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "--no-require-git",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "--no-require-git",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "--no-require-git",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "--no-require-git",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "--no-require-git",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_12_gitignore_files [t1] (extra; Pure directory walk + .gitignore + pipe output (no regex); vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "--no-require-git",
+    "--files",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "--no-require-git",
+    "--files",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "--no-require-git",
+    "--files",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "--no-require-git",
+    "--files",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "--no-require-git",
+    "--files",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "--no-require-git",
+    "--files",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_13_files_with_matches [t1] (extra; Early-exit per-file search (-l); vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-l",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-l",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-l",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-l",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-l",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-l",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_14_high_output_static_int [t1] (extra; High-volume match formatting and stdout pipe-drain throughput; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-F",
+    "-e",
+    "static int ",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-F",
+    "-e",
+    "static int ",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-F",
+    "-e",
+    "static int ",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-F",
+    "-e",
+    "static int ",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-F",
+    "-e",
+    "static int ",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-F",
+    "-e",
+    "static int ",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_15_no_match [t1] (extra; Zero-match walk + scan floor (expects exit 1); vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 1,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-F",
+    "-e",
+    "ZZZZ_NO_SUCH_SYMBOL_9999",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-F",
+    "-e",
+    "ZZZZ_NO_SUCH_SYMBOL_9999",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-F",
+    "-e",
+    "ZZZZ_NO_SUCH_SYMBOL_9999",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-F",
+    "-e",
+    "ZZZZ_NO_SUCH_SYMBOL_9999",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-F",
+    "-e",
+    "ZZZZ_NO_SUCH_SYMBOL_9999",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-F",
+    "-e",
+    "ZZZZ_NO_SUCH_SYMBOL_9999",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_16_context_c2 [t1] (extra; Context-line emission (-C 2); vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-C",
+    "2",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-C",
+    "2",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-C",
+    "2",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-C",
+    "2",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-C",
+    "2",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-C",
+    "2",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_09_high_output_alt [t1] (extra; High-output single-file alternation drained through a pipe; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "Sherlock|Watson|London|police|murder",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "Sherlock|Watson|London|police|murder",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "Sherlock|Watson|London|police|murder",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "Sherlock|Watson|London|police|murder",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "Sherlock|Watson|London|police|murder",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-n",
+    "-e",
+    "Sherlock|Watson|London|police|murder",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "exact stdout + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_10_sherlock_nommap [t1] (extra; Isolates read-buffer vs mmap on 1 GB single-file literal; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "--no-mmap",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "--no-mmap",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "--no-mmap",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "--no-mmap",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "--no-mmap",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "--no-mmap",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "exact stdout + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_11_gzip_z [t1] (extra; Compressed search (-z) on 100 MB gzip-compressed OpenSubtitles slice; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-z",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en_100m.txt.gz"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-z",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en_100m.txt.gz"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-z",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en_100m.txt.gz"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-z",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en_100m.txt.gz"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-z",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en_100m.txt.gz"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-z",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en_100m.txt.gz"
+   ]
+  },
+  "parity": "exact stdout + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_12_unicode_i [t1] (extra; Non-ASCII UTF-8 case-insensitive alternation; vendor tag: matched-1t)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-i",
+    "-e",
+    "café|naïve|résumé|über|fiancé",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-i",
+    "-e",
+    "café|naïve|résumé|über|fiancé",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-i",
+    "-e",
+    "café|naïve|résumé|über|fiancé",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-i",
+    "-e",
+    "café|naïve|résumé|über|fiancé",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-i",
+    "-e",
+    "café|naïve|résumé|über|fiancé",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-j1",
+    "-i",
+    "-e",
+    "café|naïve|résumé|über|fiancé",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "exact stdout + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_01_pm_resume [default] (core18; Rare literal across kernel tree; vendor tag: matched-mt)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_02_pm_resume_i [default] (core18; Case-insensitive literal across kernel tree; vendor tag: matched-mt)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-i",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-i",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-i",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-i",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-i",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-i",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_03_az_resume [default] (core18; Suffix literal regex; vendor tag: matched-mt)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "[A-Z]+_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "[A-Z]+_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "[A-Z]+_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "[A-Z]+_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "[A-Z]+_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "[A-Z]+_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_04_pm_resume_w [default] (core18; Unicode word-boundary literal; vendor tag: matched-mt)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-w",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-w",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-w",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-w",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-w",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-w",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_05_greek [default] (core18; Unicode script class; vendor tag: matched-mt)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_06_greek_i [default] (core18; Case-insensitive Unicode script class; vendor tag: matched-mt)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-i",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-i",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-i",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-i",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-i",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-i",
+    "-e",
+    "\\p{Greek}",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_07_wah [default] (core18; Unicode word char before short literal; vendor tag: matched-mt)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "\\wAh",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "\\wAh",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "\\wAh",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "\\wAh",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "\\wAh",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "\\wAh",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_08_w5_x5 [default] (core18; Literal-free 5-word Unicode regex (DFA/NFA stress); vendor tag: matched-mt)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_09_alt4 [default] (core18; 4-way literal alternation; vendor tag: matched-mt)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_10_alt4_i [default] (core18; Case-insensitive 4-way literal alternation; vendor tag: matched-mt)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-i",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-i",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-i",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-i",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-i",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-i",
+    "-e",
+    "ERR_SYS|PME_TURN_OFF|LINK_REQ_RST|CFG_BME_EVT",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_01_sherlock [default] (core18; 1 GB single-file literal (default mmap vs pread); vendor tag: asymmetric-single-file)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_02_sherlock_n [default] (core18; 1 GB single-file literal with line numbers; vendor tag: asymmetric-single-file)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_03_sherlock_i [default] (core18; 1 GB single-file case-insensitive literal; vendor tag: asymmetric-single-file)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-i",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-i",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-i",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-i",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-i",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-i",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_04_sherlock_w [default] (core18; 1 GB single-file word-boundary literal; vendor tag: asymmetric-single-file)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-w",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-w",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-w",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-w",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-w",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-w",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_05_alt5 [default] (core18; 1 GB single-file 5-way alternation; vendor tag: asymmetric-single-file)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_06_alt5_i [default] (core18; 1 GB single-file case-insensitive 5-way alternation; vendor tag: asymmetric-single-file)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-i",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-i",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-i",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-i",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-i",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-i",
+    "-e",
+    "Sherlock Holmes|John Watson|Irene Adler|Inspector Lestrade|Professor Moriarty",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_07_w_holmes_w [default] (core18; 1 GB single-file inner-literal regex; vendor tag: asymmetric-single-file)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "\\w+\\s+Holmes\\s+\\w+",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "\\w+\\s+Holmes\\s+\\w+",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "\\w+\\s+Holmes\\s+\\w+",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "\\w+\\s+Holmes\\s+\\w+",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "\\w+\\s+Holmes\\s+\\w+",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "\\w+\\s+Holmes\\s+\\w+",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_08_w5_x7 [default] (core18; 1 GB single-file literal-free 7-word Unicode regex; vendor tag: asymmetric-single-file)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-e",
+    "\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}\\s+\\w{5}",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_11_gitignore_pm_resume [default] (extra; Exercises all .gitignore files in linux-6.12 without a .git dir; vendor tag: matched-mt)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "--no-require-git",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "--no-require-git",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "--no-require-git",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "--no-require-git",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "--no-require-git",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "--no-require-git",
+    "-n",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_12_gitignore_files [default] (extra; Pure directory walk + .gitignore + pipe output (no regex); vendor tag: matched-mt)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "--no-require-git",
+    "--files",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "--no-require-git",
+    "--files",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "--no-require-git",
+    "--files",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "--no-require-git",
+    "--files",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "--no-require-git",
+    "--files",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "--no-require-git",
+    "--files",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_13_files_with_matches [default] (extra; Early-exit per-file search (-l); vendor tag: matched-mt)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-l",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-l",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-l",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-l",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-l",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-l",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_14_high_output_static_int [default] (extra; High-volume match formatting and stdout pipe-drain throughput; vendor tag: matched-mt)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-F",
+    "-e",
+    "static int ",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-F",
+    "-e",
+    "static int ",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-F",
+    "-e",
+    "static int ",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-F",
+    "-e",
+    "static int ",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-F",
+    "-e",
+    "static int ",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-F",
+    "-e",
+    "static int ",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_15_no_match [default] (extra; Zero-match walk + scan floor (expects exit 1); vendor tag: matched-mt)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 1,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-F",
+    "-e",
+    "ZZZZ_NO_SUCH_SYMBOL_9999",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-F",
+    "-e",
+    "ZZZZ_NO_SUCH_SYMBOL_9999",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-F",
+    "-e",
+    "ZZZZ_NO_SUCH_SYMBOL_9999",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-F",
+    "-e",
+    "ZZZZ_NO_SUCH_SYMBOL_9999",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-F",
+    "-e",
+    "ZZZZ_NO_SUCH_SYMBOL_9999",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-F",
+    "-e",
+    "ZZZZ_NO_SUCH_SYMBOL_9999",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "linux_16_context_c2 [default] (extra; Context-line emission (-C 2); vendor tag: matched-mt)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-C",
+    "2",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-C",
+    "2",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-C",
+    "2",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-C",
+    "2",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-C",
+    "2",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-C",
+    "2",
+    "-e",
+    "PM_RESUME",
+    "--",
+    "data/grep/linux-6.12"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_09_high_output_alt [default] (extra; High-output single-file alternation drained through a pipe; vendor tag: asymmetric-single-file)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "Sherlock|Watson|London|police|murder",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "Sherlock|Watson|London|police|murder",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "Sherlock|Watson|London|police|murder",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "Sherlock|Watson|London|police|murder",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "Sherlock|Watson|London|police|murder",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-n",
+    "-e",
+    "Sherlock|Watson|London|police|murder",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_10_sherlock_nommap [default] (extra; Isolates read-buffer vs mmap on 1 GB single-file literal; vendor tag: asymmetric-single-file)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "--no-mmap",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "--no-mmap",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "--no-mmap",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "--no-mmap",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "--no-mmap",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "--no-mmap",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_11_gzip_z [default] (extra; Compressed search (-z) on 100 MB gzip-compressed OpenSubtitles slice; vendor tag: asymmetric-single-file)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-z",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en_100m.txt.gz"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-z",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en_100m.txt.gz"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-z",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en_100m.txt.gz"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-z",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en_100m.txt.gz"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-z",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en_100m.txt.gz"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-z",
+    "-n",
+    "-e",
+    "Sherlock Holmes",
+    "--",
+    "data/grep/en_100m.txt.gz"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ },
+ {
+  "suite": "grep",
+  "workload": "subs_12_unicode_i [default] (extra; Non-ASCII UTF-8 case-insensitive alternation; vendor tag: asymmetric-single-file)",
+  "published_blood_ms": null,
+  "published_rival_ms": null,
+  "published_ratio": null,
+  "receipt": "none: README lists grep as \"Pending (no receipt yet)\"; no numbers published",
+  "timing": "external (single process per run; vendor drains stdout through a pipe, not /dev/null)",
+  "env": {
+   "LC_ALL": "C",
+   "TZ": "UTC",
+   "BGREP_NO_CACHE": "1"
+  },
+  "expect_exit_code": 0,
+  "commands": {
+   "blood-0.0.19": [
+    "bin/grep/bgrep-0.0.19",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-i",
+    "-e",
+    "café|naïve|résumé|über|fiancé",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.21": [
+    "bin/grep/bgrep-0.0.21",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-i",
+    "-e",
+    "café|naïve|résumé|über|fiancé",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "blood-0.0.22": [
+    "bin/grep/bgrep-0.0.22",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-i",
+    "-e",
+    "café|naïve|résumé|über|fiancé",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-musl": [
+    "bin/grep/rg-musl",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-i",
+    "-e",
+    "café|naïve|résumé|über|fiancé",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-v3": [
+    "bin/grep/rg-v3",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-i",
+    "-e",
+    "café|naïve|résumé|über|fiancé",
+    "--",
+    "data/grep/en.txt"
+   ],
+   "rg-16.0.0-native": [
+    "bin/grep/rg-native",
+    "--no-config",
+    "--color=never",
+    "--no-heading",
+    "-i",
+    "-e",
+    "café|naïve|résumé|über|fiancé",
+    "--",
+    "data/grep/en.txt"
+   ]
+  },
+  "parity": "sorted stdout lines (LC_ALL=C sort) + exit code; stdout must be drained through a pipe (not /dev/null)"
+ }
+]

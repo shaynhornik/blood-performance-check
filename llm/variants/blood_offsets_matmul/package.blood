@@ -1,0 +1,7 @@
+/// Llama2-architecture inference in Blood: the same algorithm as the C and Rust versions.
+Package {
+    name: "llm"
+    src: "."
+    entry: "llm.main"
+    caps: [.Env, .Fs, .Stdio]
+}

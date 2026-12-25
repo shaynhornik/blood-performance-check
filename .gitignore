@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+llm/bin/
+llm/models/
+llm/target/
+suites/**/work/
+suites/**/target/
+suites/place/bin/
+.blood/

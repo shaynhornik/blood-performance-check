@@ -1,0 +1,4440 @@
+{
+ "cases": [
+  {
+   "suite": "cli",
+   "workload": "bgrep/log_count",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 14.354,
+   "published_rival_ms": 18.117,
+   "published_ratio": 1.262,
+   "published_rival_variant": "rg-14.1.0",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too. bgrep may use up to 4 pread workers on one file; the rg command runs one thread on a single file. `-j1` variants are the matched-thread version.",
+   "expected_stdout_sha256": "75e9d29c5f54e490469438751a9abbeb32706f88b77956283e9d4620f6dcbd85",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bgrep",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bgrep",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-14.1.0": [
+     "bin/rival/rg-14.1.0",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0": [
+     "bin/rival/rg-16.0.0",
+     "--no-config",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-lto": [
+     "bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-lto-native": [
+     "bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-musl": [
+     "bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.22-j1": [
+     "bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.19-j1": [
+     "bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "grep": [
+     "grep",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bgrep/tree_count",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 83.75,
+   "published_rival_ms": 138.976,
+   "published_ratio": 1.659,
+   "published_rival_variant": "rg-14.1.0",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too. `--sort path` makes rg single-threaded and bgrep multi-threaded (up to 16 workers); the rg-14.1.0-nosort row drops it (unordered output, so its stdout hash differs: compare sorted).",
+   "commands": {
+    "blood-0.0.19": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.19/bgrep",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "blood-0.0.22": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.22/bgrep",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-14.1.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-14.1.0",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0",
+     "--no-config",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-lto": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-lto-native": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-musl": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "blood-0.0.22-j1": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "blood-0.0.19-j1": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-14.1.0-nosort": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-14.1.0",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bgrep",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bgrep",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-14.1.0": [
+     "bin/rival/rg-14.1.0",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0": [
+     "bin/rival/rg-16.0.0",
+     "--no-config",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-lto": [
+     "bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-lto-native": [
+     "bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-musl": [
+     "bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "blood-0.0.22-j1": [
+     "bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "blood-0.0.19-j1": [
+     "bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-14.1.0-nosort": [
+     "bin/rival/rg-14.1.0",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bjq/json_array_select",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 26.758,
+   "published_rival_ms": 440.073,
+   "published_ratio": 16.446,
+   "published_rival_variant": "jq",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too.",
+   "expected_stdout_sha256": "745647943717b4cb9ef3e64cd2505667fc128c9a070896a1d51ca63c21d8b625",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bjq",
+     "-r",
+     ".[] | select(.status >= 500) | .id",
+     "@corpus/array15m.json"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bjq",
+     "-r",
+     ".[] | select(.status >= 500) | .id",
+     "@corpus/array15m.json"
+    ],
+    "jq": [
+     "jq",
+     "-r",
+     ".[] | select(.status >= 500) | .id",
+     "@corpus/array15m.json"
+    ],
+    "jaq-3.2.0": [
+     "bin/rival/jaq-3.2.0",
+     "-r",
+     ".[] | select(.status >= 500) | .id",
+     "@corpus/array15m.json"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bjq/ndjson_levels",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 32.386,
+   "published_rival_ms": 284.818,
+   "published_ratio": 8.794,
+   "published_rival_variant": "jq",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too.",
+   "expected_stdout_sha256": "ac26a0e072f369fb7d5db587cb3d8f2759e0bc2ffdbf24c713fb878d1dad89d9",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bjq",
+     "-r",
+     ".level",
+     "@corpus/events.ndjson"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bjq",
+     "-r",
+     ".level",
+     "@corpus/events.ndjson"
+    ],
+    "jq": [
+     "jq",
+     "-r",
+     ".level",
+     "@corpus/events.ndjson"
+    ],
+    "jaq-3.2.0": [
+     "bin/rival/jaq-3.2.0",
+     "-r",
+     ".level",
+     "@corpus/events.ndjson"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bjq/ndjson_select",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 33.19,
+   "published_rival_ms": 360.72,
+   "published_ratio": 10.868,
+   "published_rival_variant": "jq",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too.",
+   "expected_stdout_sha256": "065c239b693b666f7c34ad35c947889813f28334f881bfcdbb03430428483992",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bjq",
+     "-c",
+     "select(.status >= 400) | {id, level, ms}",
+     "@corpus/events.ndjson"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bjq",
+     "-c",
+     "select(.status >= 400) | {id, level, ms}",
+     "@corpus/events.ndjson"
+    ],
+    "jq": [
+     "jq",
+     "-c",
+     "select(.status >= 400) | {id, level, ms}",
+     "@corpus/events.ndjson"
+    ],
+    "jaq-3.2.0": [
+     "bin/rival/jaq-3.2.0",
+     "-c",
+     "select(.status >= 400) | {id, level, ms}",
+     "@corpus/events.ndjson"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bawk/csv_errors",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 45.616,
+   "published_rival_ms": 92.583,
+   "published_ratio": 2.03,
+   "published_rival_variant": "mawk",
+   "published_other": {
+    "gawk": 142.732
+   },
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too.",
+   "expected_stdout_sha256": "ee5599f4fdd3be2392639dec8d70d6b7daa88025f4c3770c7ebe6c874b715e33",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bawk",
+     "-F,",
+     "NR>1 && $5==500 {n++} END{print n}",
+     "@corpus/rows500k.csv"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bawk",
+     "-F,",
+     "NR>1 && $5==500 {n++} END{print n}",
+     "@corpus/rows500k.csv"
+    ],
+    "mawk": [
+     "mawk",
+     "-F,",
+     "NR>1 && $5==500 {n++} END{print n}",
+     "@corpus/rows500k.csv"
+    ],
+    "gawk": [
+     "gawk",
+     "-F,",
+     "NR>1 && $5==500 {n++} END{print n}",
+     "@corpus/rows500k.csv"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bawk/tsv_sum",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 27.648,
+   "published_rival_ms": 82.298,
+   "published_ratio": 2.977,
+   "published_rival_variant": "mawk",
+   "published_other": {
+    "gawk": 110.957
+   },
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too.",
+   "expected_stdout_sha256": "cac631019951062158021d18d23f8a8b3fe930e41a1ae128b9cebf259872a821",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bawk",
+     "-F",
+     "\\t",
+     "{s+=$3} END{printf \"%.0f\\n\", s}",
+     "@corpus/rows500k.tsv"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bawk",
+     "-F",
+     "\\t",
+     "{s+=$3} END{printf \"%.0f\\n\", s}",
+     "@corpus/rows500k.tsv"
+    ],
+    "mawk": [
+     "mawk",
+     "-F",
+     "\\t",
+     "{s+=$3} END{printf \"%.0f\\n\", s}",
+     "@corpus/rows500k.tsv"
+    ],
+    "gawk": [
+     "gawk",
+     "-F",
+     "\\t",
+     "{s+=$3} END{printf \"%.0f\\n\", s}",
+     "@corpus/rows500k.tsv"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bdiff/unified50k",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 1,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 3.95,
+   "published_rival_ms": 12.055,
+   "published_ratio": 3.052,
+   "published_rival_variant": "diff",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too. Both exit 1 (files differ).",
+   "expected_stdout_sha256": "dab4e1f4d2db7c3b7704295794fc59a18b81a7addb4a1dd6fddf3ef69e603e55",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bdiff",
+     "-u",
+     "--label",
+     "old",
+     "--label",
+     "new",
+     "@corpus/old50k.txt",
+     "@corpus/new50k.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bdiff",
+     "-u",
+     "--label",
+     "old",
+     "--label",
+     "new",
+     "@corpus/old50k.txt",
+     "@corpus/new50k.txt"
+    ],
+    "diff": [
+     "diff",
+     "-u",
+     "--label",
+     "old",
+     "--label",
+     "new",
+     "@corpus/old50k.txt",
+     "@corpus/new50k.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bwc/log_chars",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 0.516,
+   "published_rival_ms": 0.424,
+   "published_ratio": 0.822,
+   "published_rival_variant": "wc",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too. Sub-millisecond row (bwc -m uses fstat in the C locale); dominated by process start.",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bwc",
+     "-m",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bwc",
+     "-m",
+     "@corpus/log50m.txt"
+    ],
+    "wc": [
+     "wc",
+     "-m",
+     "@corpus/log50m.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bwc/log_lines",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 14.376,
+   "published_rival_ms": 15.938,
+   "published_ratio": 1.109,
+   "published_rival_variant": "wc",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too. bwc -l stripes the 50 MB file over up to 4 workers; pinned to one core here and in the vendor run.",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bwc",
+     "-l",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bwc",
+     "-l",
+     "@corpus/log50m.txt"
+    ],
+    "wc": [
+     "wc",
+     "-l",
+     "@corpus/log50m.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bwc/tsv_words",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 4.355,
+   "published_rival_ms": 208.829,
+   "published_ratio": 47.952,
+   "published_rival_variant": "wc",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too.",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bwc",
+     "-w",
+     "@corpus/rows500k.tsv"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bwc",
+     "-w",
+     "@corpus/rows500k.tsv"
+    ],
+    "wc": [
+     "wc",
+     "-w",
+     "@corpus/rows500k.tsv"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bsed/log_delete",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 17.966,
+   "published_rival_ms": 110.136,
+   "published_ratio": 6.13,
+   "published_rival_variant": "sed",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too.",
+   "expected_stdout_sha256": "e185d22462c4988443325dff2ecb0aa256b4ff57a450fcac7adc599484c1df00",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bsed",
+     "/DEBUG/d",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bsed",
+     "/DEBUG/d",
+     "@corpus/log50m.txt"
+    ],
+    "sed": [
+     "sed",
+     "/DEBUG/d",
+     "@corpus/log50m.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bsed/log_ere_multi",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 100.878,
+   "published_rival_ms": 496.116,
+   "published_ratio": 4.918,
+   "published_rival_variant": "sed",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too.",
+   "expected_stdout_sha256": "7fe7506afcccbf7b2ca5e3595b79ddaea2cb1a85df750b601fc7bc601f2b5a28",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bsed",
+     "-E",
+     "-e",
+     "s/svc-([0-9]+)/S\\1/",
+     "-e",
+     "1,250000s/INFO/OK/",
+     "-e",
+     "/DEBUG/d",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bsed",
+     "-E",
+     "-e",
+     "s/svc-([0-9]+)/S\\1/",
+     "-e",
+     "1,250000s/INFO/OK/",
+     "-e",
+     "/DEBUG/d",
+     "@corpus/log50m.txt"
+    ],
+    "sed": [
+     "sed",
+     "-E",
+     "-e",
+     "s/svc-([0-9]+)/S\\1/",
+     "-e",
+     "1,250000s/INFO/OK/",
+     "-e",
+     "/DEBUG/d",
+     "@corpus/log50m.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bsed/log_filter",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 16.09,
+   "published_rival_ms": 63.579,
+   "published_ratio": 3.951,
+   "published_rival_variant": "sed",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too.",
+   "expected_stdout_sha256": "fa30dd9f5f9dcff1085a6718c9052a7528c48d438d36ce39ccc7bb4b07ff2c9f",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bsed",
+     "-n",
+     "/ERROR/p",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bsed",
+     "-n",
+     "/ERROR/p",
+     "@corpus/log50m.txt"
+    ],
+    "sed": [
+     "sed",
+     "-n",
+     "/ERROR/p",
+     "@corpus/log50m.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bsed/log_sub",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 16.062,
+   "published_rival_ms": 110.463,
+   "published_ratio": 6.877,
+   "published_rival_variant": "sed",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too.",
+   "expected_stdout_sha256": "3df6e06645b4f2d735dba14f4f5fdff506dd082c1f9ed3277f0708b355f750f7",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bsed",
+     "s/ERROR/FATAL/g",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bsed",
+     "s/ERROR/FATAL/g",
+     "@corpus/log50m.txt"
+    ],
+    "sed": [
+     "sed",
+     "s/ERROR/FATAL/g",
+     "@corpus/log50m.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bsort/lex_1t",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 86.695,
+   "published_rival_ms": 209.678,
+   "published_ratio": 2.419,
+   "published_rival_variant": "sort",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too.",
+   "expected_stdout_sha256": "53ddec829cf69b0bf5cb1cb90c14d0984817a89111e4e93c0100cf71545551d7",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bsort",
+     "--parallel=1",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bsort",
+     "--parallel=1",
+     "@corpus/log50m.txt"
+    ],
+    "sort": [
+     "sort",
+     "--parallel=1",
+     "@corpus/log50m.txt"
+    ],
+    "sort-S50": [
+     "sort",
+     "--parallel=1",
+     "-S",
+     "50%",
+     "@corpus/log50m.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bsort/numeric_1t",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 30.303,
+   "published_rival_ms": 334.699,
+   "published_ratio": 11.045,
+   "published_rival_variant": "sort",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too.",
+   "expected_stdout_sha256": "5489263b93941066a73917d8d32754dc3c399c1cbc20ec5d47605de7722026a7",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bsort",
+     "--parallel=1",
+     "-n",
+     "@corpus/nums500k.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bsort",
+     "--parallel=1",
+     "-n",
+     "@corpus/nums500k.txt"
+    ],
+    "sort": [
+     "sort",
+     "--parallel=1",
+     "-n",
+     "@corpus/nums500k.txt"
+    ],
+    "sort-S50": [
+     "sort",
+     "--parallel=1",
+     "-S",
+     "50%",
+     "-n",
+     "@corpus/nums500k.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bsort/reverse_1t",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 22.174,
+   "published_rival_ms": 170.933,
+   "published_ratio": 7.709,
+   "published_rival_variant": "sort",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too.",
+   "expected_stdout_sha256": "a6b89e9501a31dd7f491d9843337eddb48e08bf6f6c01160119fe9793a8001c3",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bsort",
+     "--parallel=1",
+     "-r",
+     "@corpus/nums500k.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bsort",
+     "--parallel=1",
+     "-r",
+     "@corpus/nums500k.txt"
+    ],
+    "sort": [
+     "sort",
+     "--parallel=1",
+     "-r",
+     "@corpus/nums500k.txt"
+    ],
+    "sort-S50": [
+     "sort",
+     "--parallel=1",
+     "-S",
+     "50%",
+     "-r",
+     "@corpus/nums500k.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bsort/unique_1t",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 21.472,
+   "published_rival_ms": 141.434,
+   "published_ratio": 6.587,
+   "published_rival_variant": "sort",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too.",
+   "expected_stdout_sha256": "c324c23db6402718aafd81de7bf76beb4c0a909cb08dbe27272c48a02fa12c0d",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bsort",
+     "--parallel=1",
+     "-u",
+     "@corpus/nums500k.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bsort",
+     "--parallel=1",
+     "-u",
+     "@corpus/nums500k.txt"
+    ],
+    "sort": [
+     "sort",
+     "--parallel=1",
+     "-u",
+     "@corpus/nums500k.txt"
+    ],
+    "sort-S50": [
+     "sort",
+     "--parallel=1",
+     "-S",
+     "50%",
+     "-u",
+     "@corpus/nums500k.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bdu/tree_b_1t",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 19.302,
+   "published_rival_ms": 19.634,
+   "published_ratio": 1.017,
+   "published_rival_variant": "du",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too. bdu runs `-j 1` (one thread); GNU du >= 9.2 reports 0 apparent bytes for directories under -b/-sb.",
+   "commands": {
+    "blood-0.0.19": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.19/bdu",
+     "-j",
+     "1",
+     "-b",
+     "@corpus/tree"
+    ],
+    "blood-0.0.22": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.22/bdu",
+     "-j",
+     "1",
+     "-b",
+     "@corpus/tree"
+    ],
+    "du": [
+     "tools/sorted.sh",
+     "du",
+     "-b",
+     "@corpus/tree"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bdu",
+     "-j",
+     "1",
+     "-b",
+     "@corpus/tree"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bdu",
+     "-j",
+     "1",
+     "-b",
+     "@corpus/tree"
+    ],
+    "du": [
+     "du",
+     "-b",
+     "@corpus/tree"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bdu/tree_sb_1t",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 20.387,
+   "published_rival_ms": 19.403,
+   "published_ratio": 0.952,
+   "published_rival_variant": "du",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too. bdu runs `-j 1` (one thread); GNU du >= 9.2 reports 0 apparent bytes for directories under -b/-sb.",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bdu",
+     "-j",
+     "1",
+     "-sb",
+     "@corpus/tree"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bdu",
+     "-j",
+     "1",
+     "-sb",
+     "@corpus/tree"
+    ],
+    "du": [
+     "du",
+     "-sb",
+     "@corpus/tree"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bdu/tree_sk_1t",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 22.264,
+   "published_rival_ms": 25.178,
+   "published_ratio": 1.131,
+   "published_rival_variant": "du",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too. bdu runs `-j 1` (one thread); GNU du >= 9.2 reports 0 apparent bytes for directories under -b/-sb.",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bdu",
+     "-j",
+     "1",
+     "-sk",
+     "@corpus/tree"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bdu",
+     "-j",
+     "1",
+     "-sk",
+     "@corpus/tree"
+    ],
+    "du": [
+     "du",
+     "-sk",
+     "@corpus/tree"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bhash/sha256_batch",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 82.66,
+   "published_rival_ms": 90.424,
+   "published_ratio": 1.094,
+   "published_rival_variant": "sha256sum",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too.",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bhash",
+     "--sha256",
+     "@corpus/log50m.txt",
+     "@corpus/events.ndjson",
+     "@corpus/array15m.json",
+     "@corpus/rows500k.tsv",
+     "@corpus/rows500k.csv",
+     "@corpus/old50k.txt",
+     "@corpus/new50k.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bhash",
+     "--sha256",
+     "@corpus/log50m.txt",
+     "@corpus/events.ndjson",
+     "@corpus/array15m.json",
+     "@corpus/rows500k.tsv",
+     "@corpus/rows500k.csv",
+     "@corpus/old50k.txt",
+     "@corpus/new50k.txt"
+    ],
+    "sha256sum": [
+     "sha256sum",
+     "@corpus/log50m.txt",
+     "@corpus/events.ndjson",
+     "@corpus/array15m.json",
+     "@corpus/rows500k.tsv",
+     "@corpus/rows500k.csv",
+     "@corpus/old50k.txt",
+     "@corpus/new50k.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bhash/sha256_log50m",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json",
+   "published_blood_ms": 37.999,
+   "published_rival_ms": 41.563,
+   "published_ratio": 1.094,
+   "published_rival_variant": "sha256sum",
+   "published_other": {},
+   "notes": "Vendor receipt: whole process, `taskset -c 2` on both sides (so one core even for tools that start worker threads), stdout drained through a pipe, LC_ALL=C, 3 warm-up + 10 ABBA runs, 8-vCPU EPYC 9554P VM. Ours: harness pins one core too.",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bhash",
+     "--sha256",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bhash",
+     "--sha256",
+     "@corpus/log50m.txt"
+    ],
+    "sha256sum": [
+     "sha256sum",
+     "@corpus/log50m.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bgrep-supp/compiler_pub_fn_mt",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "many (unpinned)",
+   "vendor_pin": "none",
+   "receipt": "results/v0.0.17/cli-suite.json (supplemental_bgrep)",
+   "published_blood_ms": 13.508,
+   "published_rival_ms": 14.455,
+   "published_ratio": 1.07,
+   "published_rival_variant": "rg-14.1.0",
+   "published_other": {},
+   "notes": "Vendor receipt (supplemental bbench run inside cli-suite.json): UNPINNED, default threads on an 8-vCPU VM, output mode null, pattern 'pub fn', target compiler. Vendor wrote stdout to /dev/null; our harness always uses a pipe, so GNU grep -c is NOT short-circuited here (published GNU grep 1.3 ms is the /dev/null shortcut, not a real scan). `compiler` is Blood's own compiler/ source tree: the receipt used v0.0.17 (2,016 files, 68,272,324 B, not public); ours is v0.0.19's (2,113 files, 79,887,877 B), so match counts and times differ. ",
+   "commands": {
+    "blood-0.0.19": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.19/bgrep",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "blood-0.0.22": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.22/bgrep",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-14.1.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-14.1.0",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0",
+     "--no-config",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0-lto": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0-lto-native": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0-musl": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "blood-0.0.22-j1": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "blood-0.0.19-j1": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-14.1.0-j1": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-14.1.0",
+     "-j1",
+     "--no-config",
+     "-n",
+     "pub fn",
+     "compiler"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bgrep",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bgrep",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-14.1.0": [
+     "bin/rival/rg-14.1.0",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0": [
+     "bin/rival/rg-16.0.0",
+     "--no-config",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0-lto": [
+     "bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0-lto-native": [
+     "bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0-musl": [
+     "bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "blood-0.0.22-j1": [
+     "bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "blood-0.0.19-j1": [
+     "bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-14.1.0-j1": [
+     "bin/rival/rg-14.1.0",
+     "-j1",
+     "--no-config",
+     "-n",
+     "pub fn",
+     "compiler"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bgrep-supp/compiler_lineage_mt",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "many (unpinned)",
+   "vendor_pin": "none",
+   "receipt": "results/v0.0.17/cli-suite.json (supplemental_bgrep)",
+   "published_blood_ms": 11.375,
+   "published_rival_ms": 12.619,
+   "published_ratio": 1.109,
+   "published_rival_variant": "rg-14.1.0",
+   "published_other": {},
+   "notes": "Vendor receipt (supplemental bbench run inside cli-suite.json): UNPINNED, default threads on an 8-vCPU VM, output mode null, pattern 'Lineage', target compiler. Vendor wrote stdout to /dev/null; our harness always uses a pipe, so GNU grep -c is NOT short-circuited here (published GNU grep 1.3 ms is the /dev/null shortcut, not a real scan). `compiler` is Blood's own compiler/ source tree: the receipt used v0.0.17 (2,016 files, 68,272,324 B, not public); ours is v0.0.19's (2,113 files, 79,887,877 B), so match counts and times differ. ",
+   "commands": {
+    "blood-0.0.19": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.19/bgrep",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "blood-0.0.22": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.22/bgrep",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-14.1.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-14.1.0",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0",
+     "--no-config",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0-lto": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0-lto-native": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0-musl": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "blood-0.0.22-j1": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "blood-0.0.19-j1": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-14.1.0-j1": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-14.1.0",
+     "-j1",
+     "--no-config",
+     "-n",
+     "Lineage",
+     "compiler"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bgrep",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bgrep",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-14.1.0": [
+     "bin/rival/rg-14.1.0",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0": [
+     "bin/rival/rg-16.0.0",
+     "--no-config",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0-lto": [
+     "bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0-lto-native": [
+     "bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0-musl": [
+     "bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "blood-0.0.22-j1": [
+     "bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "blood-0.0.19-j1": [
+     "bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-14.1.0-j1": [
+     "bin/rival/rg-14.1.0",
+     "-j1",
+     "--no-config",
+     "-n",
+     "Lineage",
+     "compiler"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bgrep-supp/compiler_rare_mt",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "many (unpinned)",
+   "vendor_pin": "none",
+   "receipt": "results/v0.0.17/cli-suite.json (supplemental_bgrep)",
+   "published_blood_ms": 11.98,
+   "published_rival_ms": 12.677,
+   "published_ratio": 1.058,
+   "published_rival_variant": "rg-14.1.0",
+   "published_other": {},
+   "notes": "Vendor receipt (supplemental bbench run inside cli-suite.json): UNPINNED, default threads on an 8-vCPU VM, output mode null, pattern 'VM_MAX_BYTES', target compiler. Vendor wrote stdout to /dev/null; our harness always uses a pipe, so GNU grep -c is NOT short-circuited here (published GNU grep 1.3 ms is the /dev/null shortcut, not a real scan). `compiler` is Blood's own compiler/ source tree: the receipt used v0.0.17 (2,016 files, 68,272,324 B, not public); ours is v0.0.19's (2,113 files, 79,887,877 B), so match counts and times differ. ",
+   "commands": {
+    "blood-0.0.19": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.19/bgrep",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "blood-0.0.22": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.22/bgrep",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-14.1.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-14.1.0",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0",
+     "--no-config",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0-lto": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0-lto-native": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0-musl": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "blood-0.0.22-j1": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "blood-0.0.19-j1": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-14.1.0-j1": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-14.1.0",
+     "-j1",
+     "--no-config",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bgrep",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bgrep",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-14.1.0": [
+     "bin/rival/rg-14.1.0",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0": [
+     "bin/rival/rg-16.0.0",
+     "--no-config",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0-lto": [
+     "bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0-lto-native": [
+     "bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0-musl": [
+     "bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "blood-0.0.22-j1": [
+     "bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "blood-0.0.19-j1": [
+     "bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-14.1.0-j1": [
+     "bin/rival/rg-14.1.0",
+     "-j1",
+     "--no-config",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bgrep-supp/compiler_pub_fn_1t_pipe",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json (supplemental_bgrep)",
+   "published_blood_ms": 34.756,
+   "published_rival_ms": 72.735,
+   "published_ratio": 2.093,
+   "published_rival_variant": "rg-14.1.0",
+   "published_other": {
+    "grep": 115.988
+   },
+   "notes": "Vendor receipt (supplemental bbench run inside cli-suite.json): `taskset -c 2`, one thread (-j1), output mode pipe, pattern 'pub fn', target compiler. `compiler` is Blood's own compiler/ source tree: the receipt used v0.0.17 (2,016 files, 68,272,324 B, not public); ours is v0.0.19's (2,113 files, 79,887,877 B), so match counts and times differ. HOME PAGE ROW: 'source code words 34.8 vs 72.7 ms'. ",
+   "commands": {
+    "blood-0.0.19": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "blood-0.0.22": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-14.1.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-14.1.0",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "grep": [
+     "tools/sorted.sh",
+     "grep",
+     "-rn",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0",
+     "--no-config",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0-lto": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0-lto-native": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0-musl": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-14.1.0": [
+     "bin/rival/rg-14.1.0",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "grep": [
+     "grep",
+     "-rn",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0": [
+     "bin/rival/rg-16.0.0",
+     "--no-config",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0-lto": [
+     "bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0-lto-native": [
+     "bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0-musl": [
+     "bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bgrep-supp/compiler_lineage_1t_pipe",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json (supplemental_bgrep)",
+   "published_blood_ms": 30.845,
+   "published_rival_ms": 46.836,
+   "published_ratio": 1.518,
+   "published_rival_variant": "rg-14.1.0",
+   "published_other": {
+    "grep": 94.106
+   },
+   "notes": "Vendor receipt (supplemental bbench run inside cli-suite.json): `taskset -c 2`, one thread (-j1), output mode pipe, pattern 'Lineage', target compiler. `compiler` is Blood's own compiler/ source tree: the receipt used v0.0.17 (2,016 files, 68,272,324 B, not public); ours is v0.0.19's (2,113 files, 79,887,877 B), so match counts and times differ. ",
+   "commands": {
+    "blood-0.0.19": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "blood-0.0.22": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-14.1.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-14.1.0",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "grep": [
+     "tools/sorted.sh",
+     "grep",
+     "-rn",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0",
+     "--no-config",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0-lto": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0-lto-native": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0-musl": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-14.1.0": [
+     "bin/rival/rg-14.1.0",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "grep": [
+     "grep",
+     "-rn",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0": [
+     "bin/rival/rg-16.0.0",
+     "--no-config",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0-lto": [
+     "bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0-lto-native": [
+     "bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0-musl": [
+     "bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bgrep-supp/compiler_rare_1t_pipe",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json (supplemental_bgrep)",
+   "published_blood_ms": 30.138,
+   "published_rival_ms": 43.434,
+   "published_ratio": 1.441,
+   "published_rival_variant": "rg-14.1.0",
+   "published_other": {
+    "grep": 55.288
+   },
+   "notes": "Vendor receipt (supplemental bbench run inside cli-suite.json): `taskset -c 2`, one thread (-j1), output mode pipe, pattern 'VM_MAX_BYTES', target compiler. `compiler` is Blood's own compiler/ source tree: the receipt used v0.0.17 (2,016 files, 68,272,324 B, not public); ours is v0.0.19's (2,113 files, 79,887,877 B), so match counts and times differ. ",
+   "commands": {
+    "blood-0.0.19": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "blood-0.0.22": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-14.1.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-14.1.0",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "grep": [
+     "tools/sorted.sh",
+     "grep",
+     "-rn",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0",
+     "--no-config",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0-lto": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0-lto-native": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0-musl": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-14.1.0": [
+     "bin/rival/rg-14.1.0",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "grep": [
+     "grep",
+     "-rn",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0": [
+     "bin/rival/rg-16.0.0",
+     "--no-config",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0-lto": [
+     "bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0-lto-native": [
+     "bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0-musl": [
+     "bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bgrep-supp/corpus_tree_count_mt_nosort",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "many (unpinned)",
+   "vendor_pin": "none",
+   "receipt": "results/v0.0.17/cli-suite.json (supplemental_bgrep)",
+   "published_blood_ms": 14.119,
+   "published_rival_ms": 21.048,
+   "published_ratio": 1.491,
+   "published_rival_variant": "rg-14.1.0",
+   "published_other": {},
+   "notes": "Vendor receipt (supplemental bbench run inside cli-suite.json): UNPINNED, default threads on an 8-vCPU VM, output mode null, pattern 'NEEDLE_A', target corpus/tree. Vendor wrote stdout to /dev/null; our harness always uses a pipe, so GNU grep -c is NOT short-circuited here (published GNU grep 1.3 ms is the /dev/null shortcut, not a real scan). HOME PAGE ROW: 'whole folder count 14.1 vs 21.0 ms'. ",
+   "commands": {
+    "blood-0.0.19": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.19/bgrep",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "blood-0.0.22": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.22/bgrep",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-14.1.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-14.1.0",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0",
+     "--no-config",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-lto": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-lto-native": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-musl": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "blood-0.0.22-j1": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "blood-0.0.19-j1": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-14.1.0-j1": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-14.1.0",
+     "-j1",
+     "--no-config",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bgrep",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bgrep",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-14.1.0": [
+     "bin/rival/rg-14.1.0",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0": [
+     "bin/rival/rg-16.0.0",
+     "--no-config",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-lto": [
+     "bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-lto-native": [
+     "bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-musl": [
+     "bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "blood-0.0.22-j1": [
+     "bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "blood-0.0.19-j1": [
+     "bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-14.1.0-j1": [
+     "bin/rival/rg-14.1.0",
+     "-j1",
+     "--no-config",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bgrep-supp/corpus_tree_count_sorted_mt",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "many (unpinned)",
+   "vendor_pin": "none",
+   "receipt": "results/v0.0.17/cli-suite.json (supplemental_bgrep)",
+   "published_blood_ms": 15.764,
+   "published_rival_ms": 76.674,
+   "published_ratio": 4.864,
+   "published_rival_variant": "rg-14.1.0",
+   "published_other": {},
+   "notes": "Vendor receipt (supplemental bbench run inside cli-suite.json): UNPINNED, default threads on an 8-vCPU VM, output mode null, pattern 'NEEDLE_A', target corpus/tree. Vendor wrote stdout to /dev/null; our harness always uses a pipe, so GNU grep -c is NOT short-circuited here (published GNU grep 1.3 ms is the /dev/null shortcut, not a real scan). rg `--sort path` runs one thread while bgrep uses many; rg-14.1.0-nosort drops it. ",
+   "commands": {
+    "blood-0.0.19": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.19/bgrep",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "blood-0.0.22": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.22/bgrep",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-14.1.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-14.1.0",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0",
+     "--no-config",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-lto": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-lto-native": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-musl": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "blood-0.0.22-j1": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "blood-0.0.19-j1": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-14.1.0-j1": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-14.1.0",
+     "-j1",
+     "--no-config",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-14.1.0-nosort": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-14.1.0",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bgrep",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bgrep",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-14.1.0": [
+     "bin/rival/rg-14.1.0",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0": [
+     "bin/rival/rg-16.0.0",
+     "--no-config",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-lto": [
+     "bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-lto-native": [
+     "bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-musl": [
+     "bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "blood-0.0.22-j1": [
+     "bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "blood-0.0.19-j1": [
+     "bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-14.1.0-j1": [
+     "bin/rival/rg-14.1.0",
+     "-j1",
+     "--no-config",
+     "-c",
+     "--sort",
+     "path",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-14.1.0-nosort": [
+     "bin/rival/rg-14.1.0",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bgrep-supp/corpus_tree_count_1t",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json (supplemental_bgrep)",
+   "published_blood_ms": 54.698,
+   "published_rival_ms": 82.691,
+   "published_ratio": 1.512,
+   "published_rival_variant": "rg-14.1.0",
+   "published_other": {},
+   "notes": "Vendor receipt (supplemental bbench run inside cli-suite.json): `taskset -c 2`, one thread (-j1), output mode null, pattern 'NEEDLE_A', target corpus/tree. Vendor wrote stdout to /dev/null; our harness always uses a pipe, so GNU grep -c is NOT short-circuited here (published GNU grep 1.3 ms is the /dev/null shortcut, not a real scan). ",
+   "commands": {
+    "blood-0.0.19": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "blood-0.0.22": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-14.1.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-14.1.0",
+     "-j1",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0",
+     "--no-config",
+     "-j1",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-lto": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-j1",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-lto-native": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-j1",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-musl": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-j1",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-14.1.0": [
+     "bin/rival/rg-14.1.0",
+     "-j1",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0": [
+     "bin/rival/rg-16.0.0",
+     "--no-config",
+     "-j1",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-lto": [
+     "bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-j1",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-lto-native": [
+     "bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-j1",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ],
+    "rg-16.0.0-musl": [
+     "bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-j1",
+     "-c",
+     "NEEDLE_A",
+     "@corpus/tree"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bgrep-supp/corpus_log_count_mt",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "many (unpinned)",
+   "vendor_pin": "none",
+   "receipt": "results/v0.0.17/cli-suite.json (supplemental_bgrep)",
+   "published_blood_ms": 7.008,
+   "published_rival_ms": 14.463,
+   "published_ratio": 2.064,
+   "published_rival_variant": "rg-14.1.0",
+   "published_other": {},
+   "notes": "Vendor receipt (supplemental bbench run inside cli-suite.json): UNPINNED, default threads on an 8-vCPU VM, output mode null, pattern 'ERROR', target corpus/log50m.txt. Vendor wrote stdout to /dev/null; our harness always uses a pipe, so GNU grep -c is NOT short-circuited here (published GNU grep 1.3 ms is the /dev/null shortcut, not a real scan). ",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bgrep",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bgrep",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-14.1.0": [
+     "bin/rival/rg-14.1.0",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0": [
+     "bin/rival/rg-16.0.0",
+     "--no-config",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-lto": [
+     "bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-lto-native": [
+     "bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-musl": [
+     "bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.22-j1": [
+     "bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.19-j1": [
+     "bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-14.1.0-j1": [
+     "bin/rival/rg-14.1.0",
+     "-j1",
+     "--no-config",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bgrep-supp/corpus_log_count_1t_pipe",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json (supplemental_bgrep)",
+   "published_blood_ms": 12.521,
+   "published_rival_ms": 15.107,
+   "published_ratio": 1.207,
+   "published_rival_variant": "rg-14.1.0",
+   "published_other": {
+    "grep": 17.028
+   },
+   "notes": "Vendor receipt (supplemental bbench run inside cli-suite.json): `taskset -c 2`, one thread (-j1), output mode pipe, pattern 'ERROR', target corpus/log50m.txt. ",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-14.1.0": [
+     "bin/rival/rg-14.1.0",
+     "-j1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "grep": [
+     "grep",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0": [
+     "bin/rival/rg-16.0.0",
+     "--no-config",
+     "-j1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-lto": [
+     "bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-j1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-lto-native": [
+     "bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-j1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-musl": [
+     "bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-j1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bgrep-supp/compiler_pub_fn_1t",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json (supplemental_bgrep)",
+   "published_blood_ms": 32.276,
+   "published_rival_ms": 55.336,
+   "published_ratio": 1.714,
+   "published_rival_variant": "rg-14.1.0",
+   "published_other": {
+    "grep": 59.904
+   },
+   "notes": "Vendor receipt (supplemental bbench run inside cli-suite.json): `taskset -c 2`, one thread (-j1), output mode null, pattern 'pub fn', target compiler. Vendor wrote stdout to /dev/null; our harness always uses a pipe, so GNU grep -c is NOT short-circuited here (published GNU grep 1.3 ms is the /dev/null shortcut, not a real scan). `compiler` is Blood's own compiler/ source tree: the receipt used v0.0.17 (2,016 files, 68,272,324 B, not public); ours is v0.0.19's (2,113 files, 79,887,877 B), so match counts and times differ. ",
+   "commands": {
+    "blood-0.0.19": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "blood-0.0.22": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-14.1.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-14.1.0",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "grep": [
+     "tools/sorted.sh",
+     "grep",
+     "-rn",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0",
+     "--no-config",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0-lto": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0-lto-native": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0-musl": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-14.1.0": [
+     "bin/rival/rg-14.1.0",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "grep": [
+     "grep",
+     "-rn",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0": [
+     "bin/rival/rg-16.0.0",
+     "--no-config",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0-lto": [
+     "bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0-lto-native": [
+     "bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ],
+    "rg-16.0.0-musl": [
+     "bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-j1",
+     "-n",
+     "pub fn",
+     "compiler"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bgrep-supp/compiler_lineage_1t",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json (supplemental_bgrep)",
+   "published_blood_ms": 32.14,
+   "published_rival_ms": 43.974,
+   "published_ratio": 1.368,
+   "published_rival_variant": "rg-14.1.0",
+   "published_other": {
+    "grep": 80.896
+   },
+   "notes": "Vendor receipt (supplemental bbench run inside cli-suite.json): `taskset -c 2`, one thread (-j1), output mode null, pattern 'Lineage', target compiler. Vendor wrote stdout to /dev/null; our harness always uses a pipe, so GNU grep -c is NOT short-circuited here (published GNU grep 1.3 ms is the /dev/null shortcut, not a real scan). `compiler` is Blood's own compiler/ source tree: the receipt used v0.0.17 (2,016 files, 68,272,324 B, not public); ours is v0.0.19's (2,113 files, 79,887,877 B), so match counts and times differ. ",
+   "commands": {
+    "blood-0.0.19": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "blood-0.0.22": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-14.1.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-14.1.0",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "grep": [
+     "tools/sorted.sh",
+     "grep",
+     "-rn",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0",
+     "--no-config",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0-lto": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0-lto-native": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0-musl": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-14.1.0": [
+     "bin/rival/rg-14.1.0",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "grep": [
+     "grep",
+     "-rn",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0": [
+     "bin/rival/rg-16.0.0",
+     "--no-config",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0-lto": [
+     "bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0-lto-native": [
+     "bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ],
+    "rg-16.0.0-musl": [
+     "bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-j1",
+     "-n",
+     "Lineage",
+     "compiler"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bgrep-supp/compiler_rare_1t",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json (supplemental_bgrep)",
+   "published_blood_ms": 33.819,
+   "published_rival_ms": 43.855,
+   "published_ratio": 1.297,
+   "published_rival_variant": "rg-14.1.0",
+   "published_other": {
+    "grep": 58.455
+   },
+   "notes": "Vendor receipt (supplemental bbench run inside cli-suite.json): `taskset -c 2`, one thread (-j1), output mode null, pattern 'VM_MAX_BYTES', target compiler. Vendor wrote stdout to /dev/null; our harness always uses a pipe, so GNU grep -c is NOT short-circuited here (published GNU grep 1.3 ms is the /dev/null shortcut, not a real scan). `compiler` is Blood's own compiler/ source tree: the receipt used v0.0.17 (2,016 files, 68,272,324 B, not public); ours is v0.0.19's (2,113 files, 79,887,877 B), so match counts and times differ. ",
+   "commands": {
+    "blood-0.0.19": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "blood-0.0.22": [
+     "tools/sorted.sh",
+     "@bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-14.1.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-14.1.0",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "grep": [
+     "tools/sorted.sh",
+     "grep",
+     "-rn",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0",
+     "--no-config",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0-lto": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0-lto-native": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0-musl": [
+     "tools/sorted.sh",
+     "@bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-14.1.0": [
+     "bin/rival/rg-14.1.0",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "grep": [
+     "grep",
+     "-rn",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0": [
+     "bin/rival/rg-16.0.0",
+     "--no-config",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0-lto": [
+     "bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0-lto-native": [
+     "bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ],
+    "rg-16.0.0-musl": [
+     "bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-j1",
+     "-n",
+     "VM_MAX_BYTES",
+     "compiler"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bgrep-supp/corpus_log_count_1t",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json (supplemental_bgrep)",
+   "published_blood_ms": 11.774,
+   "published_rival_ms": 13.581,
+   "published_ratio": 1.153,
+   "published_rival_variant": "rg-14.1.0",
+   "published_other": {
+    "grep": 1.344
+   },
+   "notes": "Vendor receipt (supplemental bbench run inside cli-suite.json): `taskset -c 2`, one thread (-j1), output mode null, pattern 'ERROR', target corpus/log50m.txt. Vendor wrote stdout to /dev/null; our harness always uses a pipe, so GNU grep -c is NOT short-circuited here (published GNU grep 1.3 ms is the /dev/null shortcut, not a real scan). ",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-14.1.0": [
+     "bin/rival/rg-14.1.0",
+     "-j1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "grep": [
+     "grep",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0": [
+     "bin/rival/rg-16.0.0",
+     "--no-config",
+     "-j1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-lto": [
+     "bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-j1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-lto-native": [
+     "bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-j1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-musl": [
+     "bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-j1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bgrep-supp/corpus_log_regex_1t_count",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json (supplemental_bgrep)",
+   "published_blood_ms": 19.08,
+   "published_rival_ms": 52.138,
+   "published_ratio": 2.733,
+   "published_rival_variant": "rg-14.1.0",
+   "published_other": {
+    "grep": 1.326
+   },
+   "notes": "Vendor receipt (supplemental bbench run inside cli-suite.json): `taskset -c 2`, one thread (-j1), output mode null, pattern 'svc-(0[0-9]|1[0-5]).*ms=[89][0-9]{2}', target corpus/log50m.txt. Vendor wrote stdout to /dev/null; our harness always uses a pipe, so GNU grep -c is NOT short-circuited here (published GNU grep 1.3 ms is the /dev/null shortcut, not a real scan). Regex pattern: bgrep uses its own DFA; GNU grep -E and rg use their engines. ",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-c",
+     "svc-(0[0-9]|1[0-5]).*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-c",
+     "svc-(0[0-9]|1[0-5]).*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ],
+    "rg-14.1.0": [
+     "bin/rival/rg-14.1.0",
+     "-j1",
+     "-c",
+     "svc-(0[0-9]|1[0-5]).*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ],
+    "grep": [
+     "grep",
+     "-Ec",
+     "svc-(0[0-9]|1[0-5]).*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0": [
+     "bin/rival/rg-16.0.0",
+     "--no-config",
+     "-j1",
+     "-c",
+     "svc-(0[0-9]|1[0-5]).*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-lto": [
+     "bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-j1",
+     "-c",
+     "svc-(0[0-9]|1[0-5]).*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-lto-native": [
+     "bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-j1",
+     "-c",
+     "svc-(0[0-9]|1[0-5]).*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-musl": [
+     "bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-j1",
+     "-c",
+     "svc-(0[0-9]|1[0-5]).*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bgrep-supp/corpus_log_regex_1t_pipe",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json (supplemental_bgrep)",
+   "published_blood_ms": 36.347,
+   "published_rival_ms": 86.211,
+   "published_ratio": 2.372,
+   "published_rival_variant": "rg-14.1.0",
+   "published_other": {
+    "grep": 162.051
+   },
+   "notes": "Vendor receipt (supplemental bbench run inside cli-suite.json): `taskset -c 2`, one thread (-j1), output mode pipe, pattern 'svc-(0[0-9]|1[0-5]).*ms=[89][0-9]{2}', target corpus/log50m.txt. Regex pattern: bgrep uses its own DFA; GNU grep -E and rg use their engines. HOME PAGE ROW: '50 MB log regex 36.3 vs 86.2 ms' (2.37x). ",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bgrep",
+     "-j1",
+     "svc-(0[0-9]|1[0-5]).*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bgrep",
+     "-j1",
+     "svc-(0[0-9]|1[0-5]).*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ],
+    "rg-14.1.0": [
+     "bin/rival/rg-14.1.0",
+     "-j1",
+     "svc-(0[0-9]|1[0-5]).*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ],
+    "grep": [
+     "grep",
+     "-E",
+     "svc-(0[0-9]|1[0-5]).*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0": [
+     "bin/rival/rg-16.0.0",
+     "--no-config",
+     "-j1",
+     "svc-(0[0-9]|1[0-5]).*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-lto": [
+     "bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-j1",
+     "svc-(0[0-9]|1[0-5]).*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-lto-native": [
+     "bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-j1",
+     "svc-(0[0-9]|1[0-5]).*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-musl": [
+     "bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-j1",
+     "svc-(0[0-9]|1[0-5]).*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli",
+   "workload": "bgrep-supp/corpus_log_regex_error_ms_1t",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/cli-suite.json (supplemental_bgrep)",
+   "published_blood_ms": 13.87,
+   "published_rival_ms": 15.842,
+   "published_ratio": 1.142,
+   "published_rival_variant": "rg-14.1.0",
+   "published_other": {
+    "grep": 1.301
+   },
+   "notes": "Vendor receipt (supplemental bbench run inside cli-suite.json): `taskset -c 2`, one thread (-j1), output mode null, pattern 'ERROR.*ms=[89][0-9]{2}', target corpus/log50m.txt. Vendor wrote stdout to /dev/null; our harness always uses a pipe, so GNU grep -c is NOT short-circuited here (published GNU grep 1.3 ms is the /dev/null shortcut, not a real scan). Regex pattern: bgrep uses its own DFA; GNU grep -E and rg use their engines. ",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bgrep",
+     "-j1",
+     "-c",
+     "ERROR.*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bgrep",
+     "-j1",
+     "-c",
+     "ERROR.*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ],
+    "rg-14.1.0": [
+     "bin/rival/rg-14.1.0",
+     "-j1",
+     "-c",
+     "ERROR.*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ],
+    "grep": [
+     "grep",
+     "-Ec",
+     "ERROR.*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0": [
+     "bin/rival/rg-16.0.0",
+     "--no-config",
+     "-j1",
+     "-c",
+     "ERROR.*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-lto": [
+     "bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-j1",
+     "-c",
+     "ERROR.*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-lto-native": [
+     "bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-j1",
+     "-c",
+     "ERROR.*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-musl": [
+     "bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-j1",
+     "-c",
+     "ERROR.*ms=[89][0-9]{2}",
+     "@corpus/log50m.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli6",
+   "workload": "bgrep_log_count",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned, strict 1T)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/film-cli6.json",
+   "published_blood_ms": 13.139,
+   "published_rival_ms": 15.268,
+   "published_ratio": 1.162,
+   "published_rival_variant": "rg-16.0.0",
+   "published_other": {
+    "rg-14.1.0": 16.668,
+    "grep": 17.854,
+    "grep-F": 17.718
+   },
+   "notes": "film-cli6 receipt: strict 1T (`bgrep -j 1`, `rg -j 1 --no-config`, `bsort --parallel=1`, `sort --parallel=1 -S 50%`), `taskset -c 2` on the child, bbench unpinned, output drained through a pipe, LC_ALL=C. rg-16.0.0 there is a cargo build with RUSTFLAGS -C target-cpu=x86-64-v3 and ripgrep's default release profile (no LTO); rg-14.1.0 is Ubuntu's package. ",
+   "expected_stdout_sha256": "75e9d29c5f54e490469438751a9abbeb32706f88b77956283e9d4620f6dcbd85",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bgrep",
+     "-j",
+     "1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bgrep",
+     "-j",
+     "1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0": [
+     "bin/rival/rg-16.0.0",
+     "-j",
+     "1",
+     "--no-config",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-14.1.0": [
+     "bin/rival/rg-14.1.0",
+     "-j",
+     "1",
+     "--no-config",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "grep": [
+     "grep",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "grep-F": [
+     "grep",
+     "-F",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-lto": [
+     "bin/rival/rg-16.0.0-lto",
+     "--no-config",
+     "-j",
+     "1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-lto-native": [
+     "bin/rival/rg-16.0.0-lto-native",
+     "--no-config",
+     "-j",
+     "1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ],
+    "rg-16.0.0-musl": [
+     "bin/rival/rg-16.0.0-musl",
+     "--no-config",
+     "-j",
+     "1",
+     "-c",
+     "ERROR",
+     "@corpus/log50m.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli6",
+   "workload": "bjq_array_select",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned, strict 1T)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/film-cli6.json",
+   "published_blood_ms": 27.037,
+   "published_rival_ms": 415.247,
+   "published_ratio": 15.358,
+   "published_rival_variant": "jq",
+   "published_other": {
+    "jaq-3.2.0": 497.948
+   },
+   "notes": "film-cli6 receipt: strict 1T (`bgrep -j 1`, `rg -j 1 --no-config`, `bsort --parallel=1`, `sort --parallel=1 -S 50%`), `taskset -c 2` on the child, bbench unpinned, output drained through a pipe, LC_ALL=C. rg-16.0.0 there is a cargo build with RUSTFLAGS -C target-cpu=x86-64-v3 and ripgrep's default release profile (no LTO); rg-14.1.0 is Ubuntu's package. ",
+   "expected_stdout_sha256": "745647943717b4cb9ef3e64cd2505667fc128c9a070896a1d51ca63c21d8b625",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bjq",
+     "-r",
+     ".[] | select(.status >= 500) | .id",
+     "@corpus/array15m.json"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bjq",
+     "-r",
+     ".[] | select(.status >= 500) | .id",
+     "@corpus/array15m.json"
+    ],
+    "jaq-3.2.0": [
+     "bin/rival/jaq-3.2.0",
+     "-r",
+     ".[] | select(.status >= 500) | .id",
+     "@corpus/array15m.json"
+    ],
+    "jq": [
+     "jq",
+     "-r",
+     ".[] | select(.status >= 500) | .id",
+     "@corpus/array15m.json"
+    ]
+   }
+  },
+  {
+   "suite": "cli6",
+   "workload": "bsort_numeric",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned, strict 1T)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/film-cli6.json",
+   "published_blood_ms": 31.864,
+   "published_rival_ms": 317.65,
+   "published_ratio": 9.969,
+   "published_rival_variant": "sort-S50",
+   "published_other": {},
+   "notes": "film-cli6 receipt: strict 1T (`bgrep -j 1`, `rg -j 1 --no-config`, `bsort --parallel=1`, `sort --parallel=1 -S 50%`), `taskset -c 2` on the child, bbench unpinned, output drained through a pipe, LC_ALL=C. rg-16.0.0 there is a cargo build with RUSTFLAGS -C target-cpu=x86-64-v3 and ripgrep's default release profile (no LTO); rg-14.1.0 is Ubuntu's package. ",
+   "expected_stdout_sha256": "5489263b93941066a73917d8d32754dc3c399c1cbc20ec5d47605de7722026a7",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bsort",
+     "--parallel=1",
+     "-n",
+     "@corpus/nums500k.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bsort",
+     "--parallel=1",
+     "-n",
+     "@corpus/nums500k.txt"
+    ],
+    "sort-S50": [
+     "sort",
+     "--parallel=1",
+     "-S",
+     "50%",
+     "-n",
+     "@corpus/nums500k.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli6",
+   "workload": "bawk_tsv_sum",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned, strict 1T)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/film-cli6.json",
+   "published_blood_ms": 30.402,
+   "published_rival_ms": 93.728,
+   "published_ratio": 3.083,
+   "published_rival_variant": "mawk",
+   "published_other": {
+    "gawk": 135.28
+   },
+   "notes": "film-cli6 receipt: strict 1T (`bgrep -j 1`, `rg -j 1 --no-config`, `bsort --parallel=1`, `sort --parallel=1 -S 50%`), `taskset -c 2` on the child, bbench unpinned, output drained through a pipe, LC_ALL=C. rg-16.0.0 there is a cargo build with RUSTFLAGS -C target-cpu=x86-64-v3 and ripgrep's default release profile (no LTO); rg-14.1.0 is Ubuntu's package. ",
+   "expected_stdout_sha256": "cac631019951062158021d18d23f8a8b3fe930e41a1ae128b9cebf259872a821",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bawk",
+     "-F",
+     "\\t",
+     "{s+=$3} END{printf \"%.0f\\n\", s}",
+     "@corpus/rows500k.tsv"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bawk",
+     "-F",
+     "\\t",
+     "{s+=$3} END{printf \"%.0f\\n\", s}",
+     "@corpus/rows500k.tsv"
+    ],
+    "mawk": [
+     "mawk",
+     "-F",
+     "\\t",
+     "{s+=$3} END{printf \"%.0f\\n\", s}",
+     "@corpus/rows500k.tsv"
+    ],
+    "gawk": [
+     "gawk",
+     "-F",
+     "\\t",
+     "{s+=$3} END{printf \"%.0f\\n\", s}",
+     "@corpus/rows500k.tsv"
+    ]
+   }
+  },
+  {
+   "suite": "cli6",
+   "workload": "bsed_log_sub_error",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned, strict 1T)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/film-cli6.json",
+   "published_blood_ms": 83.154,
+   "published_rival_ms": 137.17,
+   "published_ratio": 1.65,
+   "published_rival_variant": "sed",
+   "published_other": {
+    "mawk": 98.461
+   },
+   "notes": "film-cli6 receipt: strict 1T (`bgrep -j 1`, `rg -j 1 --no-config`, `bsort --parallel=1`, `sort --parallel=1 -S 50%`), `taskset -c 2` on the child, bbench unpinned, output drained through a pipe, LC_ALL=C. rg-16.0.0 there is a cargo build with RUSTFLAGS -C target-cpu=x86-64-v3 and ripgrep's default release profile (no LTO); rg-14.1.0 is Ubuntu's package. mawk row is `gsub` on every line, not a fixed-string replace. ",
+   "expected_stdout_sha256": "3df6e06645b4f2d735dba14f4f5fdff506dd082c1f9ed3277f0708b355f750f7",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bsed",
+     "s/ERROR/FATAL/g",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bsed",
+     "s/ERROR/FATAL/g",
+     "@corpus/log50m.txt"
+    ],
+    "sed": [
+     "sed",
+     "s/ERROR/FATAL/g",
+     "@corpus/log50m.txt"
+    ],
+    "mawk": [
+     "mawk",
+     "{gsub(/ERROR/,\"FATAL\"); print}",
+     "@corpus/log50m.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli6",
+   "workload": "bsed_log_sub_error_stdin",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned, strict 1T)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/film-cli6.json",
+   "published_blood_ms": 86.329,
+   "published_rival_ms": 129.847,
+   "published_ratio": 1.504,
+   "published_rival_variant": "sed",
+   "published_other": {
+    "mawk": 97.38,
+    "sd-1.0.0": 151.856
+   },
+   "notes": "film-cli6 receipt: strict 1T (`bgrep -j 1`, `rg -j 1 --no-config`, `bsort --parallel=1`, `sort --parallel=1 -S 50%`), `taskset -c 2` on the child, bbench unpinned, output drained through a pipe, LC_ALL=C. rg-16.0.0 there is a cargo build with RUSTFLAGS -C target-cpu=x86-64-v3 and ripgrep's default release profile (no LTO); rg-14.1.0 is Ubuntu's package. Input is standard input (tools/stdin.sh redirects the file; one extra sh process in every candidate). mawk row is `gsub` on every line, not a fixed-string replace. ",
+   "expected_stdout_sha256": "3df6e06645b4f2d735dba14f4f5fdff506dd082c1f9ed3277f0708b355f750f7",
+   "commands": {
+    "blood-0.0.19": [
+     "tools/stdin.sh",
+     "@corpus/log50m.txt",
+     "@bin/blood-0.0.19/bsed",
+     "s/ERROR/FATAL/g"
+    ],
+    "blood-0.0.22": [
+     "tools/stdin.sh",
+     "@corpus/log50m.txt",
+     "@bin/blood-0.0.22/bsed",
+     "s/ERROR/FATAL/g"
+    ],
+    "sed": [
+     "tools/stdin.sh",
+     "@corpus/log50m.txt",
+     "sed",
+     "s/ERROR/FATAL/g"
+    ],
+    "mawk": [
+     "tools/stdin.sh",
+     "@corpus/log50m.txt",
+     "mawk",
+     "{gsub(/ERROR/,\"FATAL\"); print}"
+    ],
+    "sd-1.0.0": [
+     "tools/stdin.sh",
+     "@corpus/log50m.txt",
+     "@bin/rival/sd-1.0.0",
+     "-F",
+     "ERROR",
+     "FATAL"
+    ]
+   }
+  },
+  {
+   "suite": "cli6",
+   "workload": "bsed_log_sub_info",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned, strict 1T)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/film-cli6.json",
+   "published_blood_ms": 98.735,
+   "published_rival_ms": 198.747,
+   "published_ratio": 2.013,
+   "published_rival_variant": "sed",
+   "published_other": {
+    "mawk": 105.762
+   },
+   "notes": "film-cli6 receipt: strict 1T (`bgrep -j 1`, `rg -j 1 --no-config`, `bsort --parallel=1`, `sort --parallel=1 -S 50%`), `taskset -c 2` on the child, bbench unpinned, output drained through a pipe, LC_ALL=C. rg-16.0.0 there is a cargo build with RUSTFLAGS -C target-cpu=x86-64-v3 and ripgrep's default release profile (no LTO); rg-14.1.0 is Ubuntu's package. mawk row is `gsub` on every line, not a fixed-string replace. ",
+   "expected_stdout_sha256": "4a768c25c1e2055a9b41d66a70a57abc2b19fea0e7671ee9d8da891f2f5a619d",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bsed",
+     "s/INFO/OK/g",
+     "@corpus/log50m.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bsed",
+     "s/INFO/OK/g",
+     "@corpus/log50m.txt"
+    ],
+    "sed": [
+     "sed",
+     "s/INFO/OK/g",
+     "@corpus/log50m.txt"
+    ],
+    "mawk": [
+     "mawk",
+     "{gsub(/INFO/,\"OK\"); print}",
+     "@corpus/log50m.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli6",
+   "workload": "bsed_log_sub_info_stdin",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 0,
+   "vendor_threads": "1 core (pinned, strict 1T)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/film-cli6.json",
+   "published_blood_ms": 127.053,
+   "published_rival_ms": 356.312,
+   "published_ratio": 2.804,
+   "published_rival_variant": "sed",
+   "published_other": {
+    "mawk": 153.242,
+    "sd-1.0.0": 331.751
+   },
+   "notes": "film-cli6 receipt: strict 1T (`bgrep -j 1`, `rg -j 1 --no-config`, `bsort --parallel=1`, `sort --parallel=1 -S 50%`), `taskset -c 2` on the child, bbench unpinned, output drained through a pipe, LC_ALL=C. rg-16.0.0 there is a cargo build with RUSTFLAGS -C target-cpu=x86-64-v3 and ripgrep's default release profile (no LTO); rg-14.1.0 is Ubuntu's package. Input is standard input (tools/stdin.sh redirects the file; one extra sh process in every candidate). mawk row is `gsub` on every line, not a fixed-string replace. ",
+   "expected_stdout_sha256": "4a768c25c1e2055a9b41d66a70a57abc2b19fea0e7671ee9d8da891f2f5a619d",
+   "commands": {
+    "blood-0.0.19": [
+     "tools/stdin.sh",
+     "@corpus/log50m.txt",
+     "@bin/blood-0.0.19/bsed",
+     "s/INFO/OK/g"
+    ],
+    "blood-0.0.22": [
+     "tools/stdin.sh",
+     "@corpus/log50m.txt",
+     "@bin/blood-0.0.22/bsed",
+     "s/INFO/OK/g"
+    ],
+    "sed": [
+     "tools/stdin.sh",
+     "@corpus/log50m.txt",
+     "sed",
+     "s/INFO/OK/g"
+    ],
+    "mawk": [
+     "tools/stdin.sh",
+     "@corpus/log50m.txt",
+     "mawk",
+     "{gsub(/INFO/,\"OK\"); print}"
+    ],
+    "sd-1.0.0": [
+     "tools/stdin.sh",
+     "@corpus/log50m.txt",
+     "@bin/rival/sd-1.0.0",
+     "-F",
+     "INFO",
+     "OK"
+    ]
+   }
+  },
+  {
+   "suite": "cli6",
+   "workload": "bdiff_unified50k",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 1,
+   "vendor_threads": "1 core (pinned, strict 1T)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/film-cli6.json",
+   "published_blood_ms": 10.211,
+   "published_rival_ms": 21.821,
+   "published_ratio": 2.137,
+   "published_rival_variant": "diff",
+   "published_other": {},
+   "notes": "film-cli6 receipt: strict 1T (`bgrep -j 1`, `rg -j 1 --no-config`, `bsort --parallel=1`, `sort --parallel=1 -S 50%`), `taskset -c 2` on the child, bbench unpinned, output drained through a pipe, LC_ALL=C. rg-16.0.0 there is a cargo build with RUSTFLAGS -C target-cpu=x86-64-v3 and ripgrep's default release profile (no LTO); rg-14.1.0 is Ubuntu's package. All commands exit 1 (files differ).",
+   "expected_stdout_sha256": "dab4e1f4d2db7c3b7704295794fc59a18b81a7addb4a1dd6fddf3ef69e603e55",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bdiff",
+     "-u",
+     "--label",
+     "old",
+     "--label",
+     "new",
+     "@corpus/old50k.txt",
+     "@corpus/new50k.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bdiff",
+     "-u",
+     "--label",
+     "old",
+     "--label",
+     "new",
+     "@corpus/old50k.txt",
+     "@corpus/new50k.txt"
+    ],
+    "diff": [
+     "diff",
+     "-u",
+     "--label",
+     "old",
+     "--label",
+     "new",
+     "@corpus/old50k.txt",
+     "@corpus/new50k.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli6",
+   "workload": "bdiff_unified50k_git",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 1,
+   "vendor_threads": "1 core (pinned, strict 1T)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/film-cli6.json",
+   "published_blood_ms": 9.718,
+   "published_rival_ms": 43.803,
+   "published_ratio": 4.507,
+   "published_rival_variant": "git-diff-myers",
+   "published_other": {},
+   "notes": "film-cli6 receipt: strict 1T (`bgrep -j 1`, `rg -j 1 --no-config`, `bsort --parallel=1`, `sort --parallel=1 -S 50%`), `taskset -c 2` on the child, bbench unpinned, output drained through a pipe, LC_ALL=C. rg-16.0.0 there is a cargo build with RUSTFLAGS -C target-cpu=x86-64-v3 and ripgrep's default release profile (no LTO); rg-14.1.0 is Ubuntu's package. Parity in the receipt is a SHA-256 over normalized hunks (git's header and function-name suffix stripped): `commands` here are wrapped with tools/normdiff.sh for the one-off check, timing uses the raw commands. All commands exit 1 (files differ).",
+   "commands": {
+    "blood-0.0.19": [
+     "tools/normdiff.sh",
+     "@bin/blood-0.0.19/bdiff",
+     "-u",
+     "--label",
+     "old",
+     "--label",
+     "new",
+     "@corpus/old50k.txt",
+     "@corpus/new50k.txt"
+    ],
+    "blood-0.0.22": [
+     "tools/normdiff.sh",
+     "@bin/blood-0.0.22/bdiff",
+     "-u",
+     "--label",
+     "old",
+     "--label",
+     "new",
+     "@corpus/old50k.txt",
+     "@corpus/new50k.txt"
+    ],
+    "git-diff-myers": [
+     "tools/normdiff.sh",
+     "git",
+     "-c",
+     "color.ui=false",
+     "diff",
+     "--no-index",
+     "--no-ext-diff",
+     "--no-textconv",
+     "--diff-algorithm=myers",
+     "@corpus/old50k.txt",
+     "@corpus/new50k.txt"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bdiff",
+     "-u",
+     "--label",
+     "old",
+     "--label",
+     "new",
+     "@corpus/old50k.txt",
+     "@corpus/new50k.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bdiff",
+     "-u",
+     "--label",
+     "old",
+     "--label",
+     "new",
+     "@corpus/old50k.txt",
+     "@corpus/new50k.txt"
+    ],
+    "git-diff-myers": [
+     "git",
+     "-c",
+     "color.ui=false",
+     "diff",
+     "--no-index",
+     "--no-ext-diff",
+     "--no-textconv",
+     "--diff-algorithm=myers",
+     "@corpus/old50k.txt",
+     "@corpus/new50k.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli6",
+   "workload": "bdiff_unified250k",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 1,
+   "vendor_threads": "1 core (pinned, strict 1T)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/film-cli6.json",
+   "published_blood_ms": 36.92,
+   "published_rival_ms": 201.568,
+   "published_ratio": 5.46,
+   "published_rival_variant": "diff",
+   "published_other": {},
+   "notes": "film-cli6 receipt: strict 1T (`bgrep -j 1`, `rg -j 1 --no-config`, `bsort --parallel=1`, `sort --parallel=1 -S 50%`), `taskset -c 2` on the child, bbench unpinned, output drained through a pipe, LC_ALL=C. rg-16.0.0 there is a cargo build with RUSTFLAGS -C target-cpu=x86-64-v3 and ripgrep's default release profile (no LTO); rg-14.1.0 is Ubuntu's package. All commands exit 1 (files differ).",
+   "expected_stdout_sha256": "132ec304464dae3cfc5b50af345aee9b4ad77a7d8db564069076571defebbad7",
+   "commands": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bdiff",
+     "-u",
+     "--label",
+     "old",
+     "--label",
+     "new",
+     "@corpus/old250k.txt",
+     "@corpus/new250k.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bdiff",
+     "-u",
+     "--label",
+     "old",
+     "--label",
+     "new",
+     "@corpus/old250k.txt",
+     "@corpus/new250k.txt"
+    ],
+    "diff": [
+     "diff",
+     "-u",
+     "--label",
+     "old",
+     "--label",
+     "new",
+     "@corpus/old250k.txt",
+     "@corpus/new250k.txt"
+    ]
+   }
+  },
+  {
+   "suite": "cli6",
+   "workload": "bdiff_unified250k_git",
+   "env": {
+    "LC_ALL": "C",
+    "RIPGREP_CONFIG_PATH": ""
+   },
+   "cwd": ".",
+   "expect_exit_code": 1,
+   "vendor_threads": "1 core (pinned, strict 1T)",
+   "vendor_pin": "core 2",
+   "receipt": "results/v0.0.17/film-cli6.json",
+   "published_blood_ms": 24.895,
+   "published_rival_ms": 265.037,
+   "published_ratio": 10.646,
+   "published_rival_variant": "git-diff-myers",
+   "published_other": {},
+   "notes": "film-cli6 receipt: strict 1T (`bgrep -j 1`, `rg -j 1 --no-config`, `bsort --parallel=1`, `sort --parallel=1 -S 50%`), `taskset -c 2` on the child, bbench unpinned, output drained through a pipe, LC_ALL=C. rg-16.0.0 there is a cargo build with RUSTFLAGS -C target-cpu=x86-64-v3 and ripgrep's default release profile (no LTO); rg-14.1.0 is Ubuntu's package. Parity in the receipt is a SHA-256 over normalized hunks (git's header and function-name suffix stripped): `commands` here are wrapped with tools/normdiff.sh for the one-off check, timing uses the raw commands. All commands exit 1 (files differ).",
+   "commands": {
+    "blood-0.0.19": [
+     "tools/normdiff.sh",
+     "@bin/blood-0.0.19/bdiff",
+     "-u",
+     "--label",
+     "old",
+     "--label",
+     "new",
+     "@corpus/old250k.txt",
+     "@corpus/new250k.txt"
+    ],
+    "blood-0.0.22": [
+     "tools/normdiff.sh",
+     "@bin/blood-0.0.22/bdiff",
+     "-u",
+     "--label",
+     "old",
+     "--label",
+     "new",
+     "@corpus/old250k.txt",
+     "@corpus/new250k.txt"
+    ],
+    "git-diff-myers": [
+     "tools/normdiff.sh",
+     "git",
+     "-c",
+     "color.ui=false",
+     "diff",
+     "--no-index",
+     "--no-ext-diff",
+     "--no-textconv",
+     "--diff-algorithm=myers",
+     "@corpus/old250k.txt",
+     "@corpus/new250k.txt"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "bin/blood-0.0.19/bdiff",
+     "-u",
+     "--label",
+     "old",
+     "--label",
+     "new",
+     "@corpus/old250k.txt",
+     "@corpus/new250k.txt"
+    ],
+    "blood-0.0.22": [
+     "bin/blood-0.0.22/bdiff",
+     "-u",
+     "--label",
+     "old",
+     "--label",
+     "new",
+     "@corpus/old250k.txt",
+     "@corpus/new250k.txt"
+    ],
+    "git-diff-myers": [
+     "git",
+     "-c",
+     "color.ui=false",
+     "diff",
+     "--no-index",
+     "--no-ext-diff",
+     "--no-textconv",
+     "--diff-algorithm=myers",
+     "@corpus/old250k.txt",
+     "@corpus/new250k.txt"
+    ]
+   }
+  }
+ ]
+}

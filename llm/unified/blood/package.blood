@@ -1,0 +1,7 @@
+/// Llama2-architecture inference in Blood, f32 or Q8_0, 1 to 64 threads.
+Package {
+    name: "llm"
+    src: "."
+    entry: "llm.main"
+    caps: [.Env, .Fs, .Stdio, .Scheduler]
+}

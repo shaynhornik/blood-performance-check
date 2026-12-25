@@ -1,0 +1,257 @@
+{
+ "cases": [
+  {
+   "suite": "keepmem",
+   "workload": "hexyl ascii64 --color=never",
+   "cwd": ".",
+   "commands": {
+    "blood-0.0.19": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--color=never",
+     "@bhexyl/input/ascii64.txt"
+    ],
+    "blood-0.0.19-keepmem": [
+     "env",
+     "MALLOC_MMAP_THRESHOLD_=33554432",
+     "MALLOC_TRIM_THRESHOLD_=4294967296",
+     "MALLOC_TOP_PAD_=268435456",
+     "MALLOC_ARENA_MAX=1",
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--color=never",
+     "@bhexyl/input/ascii64.txt"
+    ],
+    "blood-0.0.22": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--color=never",
+     "@bhexyl/input/ascii64.txt"
+    ],
+    "blood-0.0.22-keepmem": [
+     "env",
+     "MALLOC_MMAP_THRESHOLD_=33554432",
+     "MALLOC_TRIM_THRESHOLD_=4294967296",
+     "MALLOC_TOP_PAD_=268435456",
+     "MALLOC_ARENA_MAX=1",
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--color=never",
+     "@bhexyl/input/ascii64.txt"
+    ],
+    "rust-idiomatic": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--color=never",
+     "@bhexyl/input/ascii64.txt"
+    ],
+    "rust-idiomatic-keepmem": [
+     "env",
+     "MALLOC_MMAP_THRESHOLD_=33554432",
+     "MALLOC_TRIM_THRESHOLD_=4294967296",
+     "MALLOC_TOP_PAD_=268435456",
+     "MALLOC_ARENA_MAX=1",
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--color=never",
+     "@bhexyl/input/ascii64.txt"
+    ],
+    "rust-nostd": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-nostd",
+     "--color=never",
+     "@bhexyl/input/ascii64.txt"
+    ]
+   },
+   "notes": "the C library keeps freed memory instead of giving it back, so no fresh page faults per batch"
+  },
+  {
+   "suite": "keepmem",
+   "workload": "hexyl bin64 --color=never",
+   "cwd": ".",
+   "commands": {
+    "blood-0.0.19": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--color=never",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "blood-0.0.19-keepmem": [
+     "env",
+     "MALLOC_MMAP_THRESHOLD_=33554432",
+     "MALLOC_TRIM_THRESHOLD_=4294967296",
+     "MALLOC_TOP_PAD_=268435456",
+     "MALLOC_ARENA_MAX=1",
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--color=never",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "blood-0.0.22": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--color=never",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "blood-0.0.22-keepmem": [
+     "env",
+     "MALLOC_MMAP_THRESHOLD_=33554432",
+     "MALLOC_TRIM_THRESHOLD_=4294967296",
+     "MALLOC_TOP_PAD_=268435456",
+     "MALLOC_ARENA_MAX=1",
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--color=never",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "rust-idiomatic": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--color=never",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "rust-idiomatic-keepmem": [
+     "env",
+     "MALLOC_MMAP_THRESHOLD_=33554432",
+     "MALLOC_TRIM_THRESHOLD_=4294967296",
+     "MALLOC_TOP_PAD_=268435456",
+     "MALLOC_ARENA_MAX=1",
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--color=never",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "rust-nostd": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-nostd",
+     "--color=never",
+     "@bhexyl/input/bin64.bin"
+    ]
+   },
+   "notes": "the C library keeps freed memory instead of giving it back, so no fresh page faults per batch"
+  },
+  {
+   "suite": "keepmem",
+   "workload": "hexyl bin64 --color=always",
+   "cwd": ".",
+   "commands": {
+    "blood-0.0.19": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--color=always",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "blood-0.0.19-keepmem": [
+     "env",
+     "MALLOC_MMAP_THRESHOLD_=33554432",
+     "MALLOC_TRIM_THRESHOLD_=4294967296",
+     "MALLOC_TOP_PAD_=268435456",
+     "MALLOC_ARENA_MAX=1",
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--color=always",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "blood-0.0.22": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--color=always",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "blood-0.0.22-keepmem": [
+     "env",
+     "MALLOC_MMAP_THRESHOLD_=33554432",
+     "MALLOC_TRIM_THRESHOLD_=4294967296",
+     "MALLOC_TOP_PAD_=268435456",
+     "MALLOC_ARENA_MAX=1",
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--color=always",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "rust-idiomatic": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--color=always",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "rust-idiomatic-keepmem": [
+     "env",
+     "MALLOC_MMAP_THRESHOLD_=33554432",
+     "MALLOC_TRIM_THRESHOLD_=4294967296",
+     "MALLOC_TOP_PAD_=268435456",
+     "MALLOC_ARENA_MAX=1",
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--color=always",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "rust-nostd": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-nostd",
+     "--color=always",
+     "@bhexyl/input/bin64.bin"
+    ]
+   },
+   "notes": "the C library keeps freed memory instead of giving it back, so no fresh page faults per batch"
+  },
+  {
+   "suite": "keepmem",
+   "workload": "hexyl zeros256 (squeeze, flags not stated)",
+   "cwd": ".",
+   "commands": {
+    "blood-0.0.19": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "@bhexyl/input/zeros256.bin"
+    ],
+    "blood-0.0.19-keepmem": [
+     "env",
+     "MALLOC_MMAP_THRESHOLD_=33554432",
+     "MALLOC_TRIM_THRESHOLD_=4294967296",
+     "MALLOC_TOP_PAD_=268435456",
+     "MALLOC_ARENA_MAX=1",
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "@bhexyl/input/zeros256.bin"
+    ],
+    "blood-0.0.22": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "@bhexyl/input/zeros256.bin"
+    ],
+    "blood-0.0.22-keepmem": [
+     "env",
+     "MALLOC_MMAP_THRESHOLD_=33554432",
+     "MALLOC_TRIM_THRESHOLD_=4294967296",
+     "MALLOC_TOP_PAD_=268435456",
+     "MALLOC_ARENA_MAX=1",
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "@bhexyl/input/zeros256.bin"
+    ],
+    "rust-idiomatic": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "@bhexyl/input/zeros256.bin"
+    ],
+    "rust-idiomatic-keepmem": [
+     "env",
+     "MALLOC_MMAP_THRESHOLD_=33554432",
+     "MALLOC_TRIM_THRESHOLD_=4294967296",
+     "MALLOC_TOP_PAD_=268435456",
+     "MALLOC_ARENA_MAX=1",
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "@bhexyl/input/zeros256.bin"
+    ],
+    "rust-nostd": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-nostd",
+     "@bhexyl/input/zeros256.bin"
+    ]
+   },
+   "notes": "the C library keeps freed memory instead of giving it back, so no fresh page faults per batch"
+  }
+ ]
+}

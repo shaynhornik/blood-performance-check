@@ -1,0 +1,17 @@
+Data licence
+
+The code in this repository is licensed under the MIT License (see LICENSE).
+
+The following are licensed under Creative Commons Attribution 4.0 International
+(CC BY 4.0, https://creativecommons.org/licenses/by/4.0/legalcode):
+
+  - the paper and all other documents under docs/ (including the lab notebook);
+  - the raw timings and logs: llm/results/ and suites/results/;
+  - the analysis outputs under analysis/out/.
+
+You may share and adapt this material for any purpose if you give credit (cite the paper and this
+repository; see CITATION.cff), link to the licence, and say if you made changes.
+
+Exceptions. docs/published-claims.json summarises and briefly quotes claims made by others, who keep
+their rights. No third-party source code or test data is included; the set-up scripts fetch it from its
+owners, under their licences.

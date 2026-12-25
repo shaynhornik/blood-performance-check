@@ -1,0 +1,6131 @@
+{
+ "_path_rule": "an argv element or cwd starting with '@' is relative to ./work/ (replace '@x' by <abs work>/x); cwd without '@' is also relative to ./work/. '@../tools/...' is this folder's tools/. wrap.py writes timings to stderr as internal_ns= / internal_ns_per_op= lines.",
+ "cases": [
+  {
+   "item": "pixels",
+   "workload": "pixel-restore/seed-42",
+   "requires": [
+    "pixels"
+   ],
+   "published": {
+    "unit": "ms per image (sort only)",
+    "pooled_all_3_sets_108_rounds": {
+     "rattle_3237c14": {
+      "median": 9.87,
+      "middle50": [
+       8.84,
+       10.79
+      ]
+     },
+     "blood_0.0.22": {
+      "median": 10.58,
+      "middle50": [
+       9.58,
+       12.02
+      ]
+     },
+     "rust_1.100.1": {
+      "median": 10.67,
+      "middle50": [
+       9.86,
+       11.65
+      ]
+     }
+    },
+    "first_in_round_of_108": {
+     "rattle": 62,
+     "blood": 25,
+     "rust": 21
+    },
+    "note": "published numbers are pooled over seeds 42/314/2026; hardware Ryzen 5 5625U laptop WSL2, pinned to logical CPU 3, clocks unlocked; source https://github.com/bebuu-998/rattle-vs-blood-vs-rust (README, results.json)"
+   },
+   "commands": {
+    "rust-1.100.1-gnu": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "pixel",
+     "@pixels/bin/rust-gnu",
+     "@pixels/data/input-42.bin"
+    ],
+    "rust-1.100.1-musl": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "pixel",
+     "@pixels/bin/rust-musl",
+     "@pixels/data/input-42.bin"
+    ],
+    "blood-0.0.19": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "pixel",
+     "@pixels/bin/blood-0.0.19",
+     "@pixels/data/input-42.bin"
+    ],
+    "blood-0.0.22": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "pixel",
+     "@pixels/bin/blood-0.0.22",
+     "@pixels/data/input-42.bin"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>; original used logical CPU 3",
+   "parity": "stdout = sha256 of (intermediate rows + final pixels); wrap.py exits 4 if checksum, 8 MB rows or 8 MB output differ from the reference files",
+   "timing": "internal: wrap.py prints internal_ns=<n> on stderr = last of the program's 31 cumulative clock reads (whole 2-pass sort, as the original). External wall time includes 24 MB of piping plus Python verification, so do not use it.",
+   "notes": "Rattle column not runnable here. Inputs are stand-ins (pure-Python fixtures, same layout and size, different permutation from the author's numpy PCG64 ones). Each binary sorts twice per run (untimed warm-up first), as in the original."
+  },
+  {
+   "item": "pixels",
+   "workload": "pixel-restore/seed-314",
+   "requires": [
+    "pixels"
+   ],
+   "published": {
+    "unit": "ms per image (sort only)",
+    "pooled_all_3_sets_108_rounds": {
+     "rattle_3237c14": {
+      "median": 9.87,
+      "middle50": [
+       8.84,
+       10.79
+      ]
+     },
+     "blood_0.0.22": {
+      "median": 10.58,
+      "middle50": [
+       9.58,
+       12.02
+      ]
+     },
+     "rust_1.100.1": {
+      "median": 10.67,
+      "middle50": [
+       9.86,
+       11.65
+      ]
+     }
+    },
+    "first_in_round_of_108": {
+     "rattle": 62,
+     "blood": 25,
+     "rust": 21
+    },
+    "note": "published numbers are pooled over seeds 42/314/2026; hardware Ryzen 5 5625U laptop WSL2, pinned to logical CPU 3, clocks unlocked; source https://github.com/bebuu-998/rattle-vs-blood-vs-rust (README, results.json)"
+   },
+   "commands": {
+    "rust-1.100.1-gnu": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "pixel",
+     "@pixels/bin/rust-gnu",
+     "@pixels/data/input-314.bin"
+    ],
+    "rust-1.100.1-musl": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "pixel",
+     "@pixels/bin/rust-musl",
+     "@pixels/data/input-314.bin"
+    ],
+    "blood-0.0.19": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "pixel",
+     "@pixels/bin/blood-0.0.19",
+     "@pixels/data/input-314.bin"
+    ],
+    "blood-0.0.22": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "pixel",
+     "@pixels/bin/blood-0.0.22",
+     "@pixels/data/input-314.bin"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>; original used logical CPU 3",
+   "parity": "stdout = sha256 of (intermediate rows + final pixels); wrap.py exits 4 if checksum, 8 MB rows or 8 MB output differ from the reference files",
+   "timing": "internal: wrap.py prints internal_ns=<n> on stderr = last of the program's 31 cumulative clock reads (whole 2-pass sort, as the original). External wall time includes 24 MB of piping plus Python verification, so do not use it.",
+   "notes": "Rattle column not runnable here. Inputs are stand-ins (pure-Python fixtures, same layout and size, different permutation from the author's numpy PCG64 ones). Each binary sorts twice per run (untimed warm-up first), as in the original."
+  },
+  {
+   "item": "pixels",
+   "workload": "pixel-restore/seed-2026",
+   "requires": [
+    "pixels"
+   ],
+   "published": {
+    "unit": "ms per image (sort only)",
+    "pooled_all_3_sets_108_rounds": {
+     "rattle_3237c14": {
+      "median": 9.87,
+      "middle50": [
+       8.84,
+       10.79
+      ]
+     },
+     "blood_0.0.22": {
+      "median": 10.58,
+      "middle50": [
+       9.58,
+       12.02
+      ]
+     },
+     "rust_1.100.1": {
+      "median": 10.67,
+      "middle50": [
+       9.86,
+       11.65
+      ]
+     }
+    },
+    "first_in_round_of_108": {
+     "rattle": 62,
+     "blood": 25,
+     "rust": 21
+    },
+    "note": "published numbers are pooled over seeds 42/314/2026; hardware Ryzen 5 5625U laptop WSL2, pinned to logical CPU 3, clocks unlocked; source https://github.com/bebuu-998/rattle-vs-blood-vs-rust (README, results.json)"
+   },
+   "commands": {
+    "rust-1.100.1-gnu": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "pixel",
+     "@pixels/bin/rust-gnu",
+     "@pixels/data/input-2026.bin"
+    ],
+    "rust-1.100.1-musl": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "pixel",
+     "@pixels/bin/rust-musl",
+     "@pixels/data/input-2026.bin"
+    ],
+    "blood-0.0.19": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "pixel",
+     "@pixels/bin/blood-0.0.19",
+     "@pixels/data/input-2026.bin"
+    ],
+    "blood-0.0.22": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "pixel",
+     "@pixels/bin/blood-0.0.22",
+     "@pixels/data/input-2026.bin"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>; original used logical CPU 3",
+   "parity": "stdout = sha256 of (intermediate rows + final pixels); wrap.py exits 4 if checksum, 8 MB rows or 8 MB output differ from the reference files",
+   "timing": "internal: wrap.py prints internal_ns=<n> on stderr = last of the program's 31 cumulative clock reads (whole 2-pass sort, as the original). External wall time includes 24 MB of piping plus Python verification, so do not use it.",
+   "notes": "Rattle column not runnable here. Inputs are stand-ins (pure-Python fixtures, same layout and size, different permutation from the author's numpy PCG64 ones). Each binary sorts twice per run (untimed warm-up first), as in the original."
+  },
+  {
+   "item": "langbench",
+   "workload": "raster2d/tiger",
+   "requires": [
+    "langbench"
+   ],
+   "published": {
+    "unit": "ms, median of 25 rounds (file command: launch+input+compute+output+exit)",
+    "blood_0.0.21_safe": 28.98,
+    "cpp_clang21_unchecked": 22.18,
+    "rust_1.94.1_safe": 24.69,
+    "zig_safe": 29.98,
+    "zig_fast": 22.44,
+    "ratio_vs_cpp_blood/cpp/rust": "0.76x / 1.00 / 0.89",
+    "hardware": "EPYC 8 vCPU guest, Ubuntu 24.04.5, Linux 6.18.59, x86-64-v3, CPU 2 pinned, Clang/LLD 21.1.8",
+    "source": "https://github.com/Shomvel/lang-speed-bench README 'Per-case measurements', results/20261224-linux-x86_64-v3-paired-v2/"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.19/bench.exe",
+     "raster2d",
+     "fill",
+     "tiger.bin"
+    ],
+    "blood-0.0.21": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.21/bench.exe",
+     "raster2d",
+     "fill",
+     "tiger.bin"
+    ],
+    "blood-0.0.22": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.22/bench.exe",
+     "raster2d",
+     "fill",
+     "tiger.bin"
+    ],
+    "cpp-clang18": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/cpp/bench.exe",
+     "raster2d",
+     "fill",
+     "tiger.bin"
+    ],
+    "rust-1.100.1": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/rust/bench.exe",
+     "raster2d",
+     "fill",
+     "tiger.bin"
+    ]
+   },
+   "cwd": "lang-speed-bench/data/raster2d",
+   "pin_hint": "taskset -c 2 (original: serial commands on CPU 2)",
+   "parity": "stdout sha256 identical across all engines (the original also checked it against an independent oracle: Python gzip / SQLite / RUP proof / integer reference rasteriser; those oracles are not run here)",
+   "timing": "external wall clock of the whole process (that is how the original measured file commands)",
+   "notes": "Rust is 1.100.1 not 1.94.1 (set LB_RUST_PIN=1 for the pinned one); C++ is Clang 18 not 21 and may lack ld.lld/thin LTO (see work/lang-speed-bench/build/cpp/NO_LTO_NO_LLD); original built ONE binary containing all ten workloads, here one with only the slugs in LB_SLUGS. Blood 0.0.21 is the version the author pinned."
+  },
+  {
+   "item": "langbench",
+   "workload": "mini-wasm/coremark",
+   "requires": [
+    "langbench"
+   ],
+   "published": {
+    "unit": "ms, median of 25 rounds (file command: launch+input+compute+output+exit)",
+    "blood_0.0.21_safe": 100.9,
+    "cpp_clang21_unchecked": 75.01,
+    "rust_1.94.1_safe": 87.47,
+    "zig_safe": 92.12,
+    "zig_fast": 84.46,
+    "ratio_vs_cpp_blood/cpp/rust": "0.74x / 1.00 / 0.86",
+    "hardware": "EPYC 8 vCPU guest, Ubuntu 24.04.5, Linux 6.18.59, x86-64-v3, CPU 2 pinned, Clang/LLD 21.1.8",
+    "source": "https://github.com/Shomvel/lang-speed-bench README 'Per-case measurements', results/20261224-linux-x86_64-v3-paired-v2/"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.19/bench.exe",
+     "mini-wasm",
+     "run",
+     "coremark.mw"
+    ],
+    "blood-0.0.21": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.21/bench.exe",
+     "mini-wasm",
+     "run",
+     "coremark.mw"
+    ],
+    "blood-0.0.22": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.22/bench.exe",
+     "mini-wasm",
+     "run",
+     "coremark.mw"
+    ],
+    "cpp-clang18": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/cpp/bench.exe",
+     "mini-wasm",
+     "run",
+     "coremark.mw"
+    ],
+    "rust-1.100.1": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/rust/bench.exe",
+     "mini-wasm",
+     "run",
+     "coremark.mw"
+    ]
+   },
+   "cwd": "lang-speed-bench/data/mini-wasm",
+   "pin_hint": "taskset -c 2 (original: serial commands on CPU 2)",
+   "parity": "stdout sha256 identical across all engines (the original also checked it against an independent oracle: Python gzip / SQLite / RUP proof / integer reference rasteriser; those oracles are not run here)",
+   "timing": "external wall clock of the whole process (that is how the original measured file commands)",
+   "notes": "Rust is 1.100.1 not 1.94.1 (set LB_RUST_PIN=1 for the pinned one); C++ is Clang 18 not 21 and may lack ld.lld/thin LTO (see work/lang-speed-bench/build/cpp/NO_LTO_NO_LLD); original built ONE binary containing all ten workloads, here one with only the slugs in LB_SLUGS. Blood 0.0.21 is the version the author pinned."
+  },
+  {
+   "item": "langbench",
+   "workload": "mini-sql/tpch",
+   "requires": [
+    "langbench"
+   ],
+   "published": {
+    "unit": "ms, median of 25 rounds (file command: launch+input+compute+output+exit)",
+    "blood_0.0.21_safe": 111.38,
+    "cpp_clang21_unchecked": 92.54,
+    "rust_1.94.1_safe": 104.99,
+    "zig_safe": 114.05,
+    "zig_fast": 99.13,
+    "ratio_vs_cpp_blood/cpp/rust": "0.84x / 1.00 / 0.89",
+    "hardware": "EPYC 8 vCPU guest, Ubuntu 24.04.5, Linux 6.18.59, x86-64-v3, CPU 2 pinned, Clang/LLD 21.1.8",
+    "source": "https://github.com/Shomvel/lang-speed-bench README 'Per-case measurements', results/20261224-linux-x86_64-v3-paired-v2/"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.19/bench.exe",
+     "mini-sql",
+     "query",
+     "tpch.sql1"
+    ],
+    "blood-0.0.21": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.21/bench.exe",
+     "mini-sql",
+     "query",
+     "tpch.sql1"
+    ],
+    "blood-0.0.22": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.22/bench.exe",
+     "mini-sql",
+     "query",
+     "tpch.sql1"
+    ],
+    "cpp-clang18": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/cpp/bench.exe",
+     "mini-sql",
+     "query",
+     "tpch.sql1"
+    ],
+    "rust-1.100.1": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/rust/bench.exe",
+     "mini-sql",
+     "query",
+     "tpch.sql1"
+    ]
+   },
+   "cwd": "lang-speed-bench/data/mini-sql",
+   "pin_hint": "taskset -c 2 (original: serial commands on CPU 2)",
+   "parity": "stdout sha256 identical across all engines (the original also checked it against an independent oracle: Python gzip / SQLite / RUP proof / integer reference rasteriser; those oracles are not run here)",
+   "timing": "external wall clock of the whole process (that is how the original measured file commands)",
+   "notes": "Rust is 1.100.1 not 1.94.1 (set LB_RUST_PIN=1 for the pinned one); C++ is Clang 18 not 21 and may lack ld.lld/thin LTO (see work/lang-speed-bench/build/cpp/NO_LTO_NO_LLD); original built ONE binary containing all ten workloads, here one with only the slugs in LB_SLUGS. Blood 0.0.21 is the version the author pinned."
+  },
+  {
+   "item": "langbench",
+   "workload": "mini-uv/crates-10k",
+   "requires": [
+    "langbench"
+   ],
+   "published": {
+    "unit": "ms, median of 25 rounds (file command: launch+input+compute+output+exit)",
+    "blood_0.0.21_safe": 61.99,
+    "cpp_clang21_unchecked": 67.76,
+    "rust_1.94.1_safe": 61.31,
+    "zig_safe": 67.25,
+    "zig_fast": 62.04,
+    "ratio_vs_cpp_blood/cpp/rust": "1.09x / 1.00 / 1.11",
+    "hardware": "EPYC 8 vCPU guest, Ubuntu 24.04.5, Linux 6.18.59, x86-64-v3, CPU 2 pinned, Clang/LLD 21.1.8",
+    "source": "https://github.com/Shomvel/lang-speed-bench README 'Per-case measurements', results/20261224-linux-x86_64-v3-paired-v2/"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.19/bench.exe",
+     "mini-uv",
+     "resolve",
+     "index.json"
+    ],
+    "blood-0.0.21": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.21/bench.exe",
+     "mini-uv",
+     "resolve",
+     "index.json"
+    ],
+    "blood-0.0.22": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.22/bench.exe",
+     "mini-uv",
+     "resolve",
+     "index.json"
+    ],
+    "cpp-clang18": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/cpp/bench.exe",
+     "mini-uv",
+     "resolve",
+     "index.json"
+    ],
+    "rust-1.100.1": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/rust/bench.exe",
+     "mini-uv",
+     "resolve",
+     "index.json"
+    ]
+   },
+   "cwd": "lang-speed-bench/data/mini-uv",
+   "pin_hint": "taskset -c 2 (original: serial commands on CPU 2)",
+   "parity": "stdout sha256 identical across all engines (the original also checked it against an independent oracle: Python gzip / SQLite / RUP proof / integer reference rasteriser; those oracles are not run here)",
+   "timing": "external wall clock of the whole process (that is how the original measured file commands)",
+   "notes": "Rust is 1.100.1 not 1.94.1 (set LB_RUST_PIN=1 for the pinned one); C++ is Clang 18 not 21 and may lack ld.lld/thin LTO (see work/lang-speed-bench/build/cpp/NO_LTO_NO_LLD); original built ONE binary containing all ten workloads, here one with only the slugs in LB_SLUGS. Blood 0.0.21 is the version the author pinned."
+  },
+  {
+   "item": "langbench",
+   "workload": "cdcl-sat/3col120_5_2",
+   "requires": [
+    "langbench"
+   ],
+   "published": {
+    "unit": "ms, median of 25 rounds (file command: launch+input+compute+output+exit)",
+    "blood_0.0.21_safe": 238.77,
+    "cpp_clang21_unchecked": 227.7,
+    "rust_1.94.1_safe": 242.99,
+    "zig_safe": 245.14,
+    "zig_fast": 230.75,
+    "ratio_vs_cpp_blood/cpp/rust": "0.96x / 1.00 / 0.94",
+    "hardware": "EPYC 8 vCPU guest, Ubuntu 24.04.5, Linux 6.18.59, x86-64-v3, CPU 2 pinned, Clang/LLD 21.1.8",
+    "source": "https://github.com/Shomvel/lang-speed-bench README 'Per-case measurements', results/20261224-linux-x86_64-v3-paired-v2/"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.19/bench.exe",
+     "cdcl-sat",
+     "solve",
+     "3col120_5_2.cnf"
+    ],
+    "blood-0.0.21": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.21/bench.exe",
+     "cdcl-sat",
+     "solve",
+     "3col120_5_2.cnf"
+    ],
+    "blood-0.0.22": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.22/bench.exe",
+     "cdcl-sat",
+     "solve",
+     "3col120_5_2.cnf"
+    ],
+    "cpp-clang18": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/cpp/bench.exe",
+     "cdcl-sat",
+     "solve",
+     "3col120_5_2.cnf"
+    ],
+    "rust-1.100.1": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/rust/bench.exe",
+     "cdcl-sat",
+     "solve",
+     "3col120_5_2.cnf"
+    ]
+   },
+   "cwd": "lang-speed-bench/data/cdcl-sat",
+   "pin_hint": "taskset -c 2 (original: serial commands on CPU 2)",
+   "parity": "stdout sha256 identical across all engines (the original also checked it against an independent oracle: Python gzip / SQLite / RUP proof / integer reference rasteriser; those oracles are not run here)",
+   "timing": "external wall clock of the whole process (that is how the original measured file commands)",
+   "notes": "Rust is 1.100.1 not 1.94.1 (set LB_RUST_PIN=1 for the pinned one); C++ is Clang 18 not 21 and may lack ld.lld/thin LTO (see work/lang-speed-bench/build/cpp/NO_LTO_NO_LLD); original built ONE binary containing all ten workloads, here one with only the slugs in LB_SLUGS. Blood 0.0.21 is the version the author pinned."
+  },
+  {
+   "item": "langbench",
+   "workload": "cdcl-sat/3col160_5_6",
+   "requires": [
+    "langbench"
+   ],
+   "published": {
+    "unit": "ms, median of 25 rounds (file command: launch+input+compute+output+exit)",
+    "blood_0.0.21_safe": 126.37,
+    "cpp_clang21_unchecked": 119.03,
+    "rust_1.94.1_safe": 128.05,
+    "zig_safe": 130.42,
+    "zig_fast": 122.13,
+    "ratio_vs_cpp_blood/cpp/rust": "flagged 'split' by the author: ratio withheld",
+    "hardware": "EPYC 8 vCPU guest, Ubuntu 24.04.5, Linux 6.18.59, x86-64-v3, CPU 2 pinned, Clang/LLD 21.1.8",
+    "source": "https://github.com/Shomvel/lang-speed-bench README 'Per-case measurements', results/20261224-linux-x86_64-v3-paired-v2/"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.19/bench.exe",
+     "cdcl-sat",
+     "solve",
+     "3col160_5_6.cnf"
+    ],
+    "blood-0.0.21": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.21/bench.exe",
+     "cdcl-sat",
+     "solve",
+     "3col160_5_6.cnf"
+    ],
+    "blood-0.0.22": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.22/bench.exe",
+     "cdcl-sat",
+     "solve",
+     "3col160_5_6.cnf"
+    ],
+    "cpp-clang18": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/cpp/bench.exe",
+     "cdcl-sat",
+     "solve",
+     "3col160_5_6.cnf"
+    ],
+    "rust-1.100.1": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/rust/bench.exe",
+     "cdcl-sat",
+     "solve",
+     "3col160_5_6.cnf"
+    ]
+   },
+   "cwd": "lang-speed-bench/data/cdcl-sat",
+   "pin_hint": "taskset -c 2 (original: serial commands on CPU 2)",
+   "parity": "stdout sha256 identical across all engines (the original also checked it against an independent oracle: Python gzip / SQLite / RUP proof / integer reference rasteriser; those oracles are not run here)",
+   "timing": "external wall clock of the whole process (that is how the original measured file commands)",
+   "notes": "Rust is 1.100.1 not 1.94.1 (set LB_RUST_PIN=1 for the pinned one); C++ is Clang 18 not 21 and may lack ld.lld/thin LTO (see work/lang-speed-bench/build/cpp/NO_LTO_NO_LLD); original built ONE binary containing all ten workloads, here one with only the slugs in LB_SLUGS. Blood 0.0.21 is the version the author pinned."
+  },
+  {
+   "item": "langbench",
+   "workload": "zlib/silesia",
+   "requires": [
+    "langbench"
+   ],
+   "published": {
+    "unit": "ms, median of 25 rounds (file command: launch+input+compute+output+exit)",
+    "blood_0.0.21_safe": 1294.2,
+    "cpp_clang21_unchecked": 1277.82,
+    "rust_1.94.1_safe": 1275.24,
+    "zig_safe": 1326.29,
+    "zig_fast": 1284.69,
+    "ratio_vs_cpp_blood/cpp/rust": "0.99x / 1.00 / 1.00",
+    "hardware": "EPYC 8 vCPU guest, Ubuntu 24.04.5, Linux 6.18.59, x86-64-v3, CPU 2 pinned, Clang/LLD 21.1.8",
+    "source": "https://github.com/Shomvel/lang-speed-bench README 'Per-case measurements', results/20261224-linux-x86_64-v3-paired-v2/"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.19/bench.exe",
+     "zlib",
+     "inflate",
+     "dickens.gz",
+     "mozilla.gz",
+     "mr.gz",
+     "nci.gz",
+     "ooffice.gz",
+     "osdb.gz",
+     "reymont.gz",
+     "samba.gz",
+     "sao.gz",
+     "webster.gz",
+     "x-ray.gz",
+     "xml.gz"
+    ],
+    "blood-0.0.21": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.21/bench.exe",
+     "zlib",
+     "inflate",
+     "dickens.gz",
+     "mozilla.gz",
+     "mr.gz",
+     "nci.gz",
+     "ooffice.gz",
+     "osdb.gz",
+     "reymont.gz",
+     "samba.gz",
+     "sao.gz",
+     "webster.gz",
+     "x-ray.gz",
+     "xml.gz"
+    ],
+    "blood-0.0.22": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.22/bench.exe",
+     "zlib",
+     "inflate",
+     "dickens.gz",
+     "mozilla.gz",
+     "mr.gz",
+     "nci.gz",
+     "ooffice.gz",
+     "osdb.gz",
+     "reymont.gz",
+     "samba.gz",
+     "sao.gz",
+     "webster.gz",
+     "x-ray.gz",
+     "xml.gz"
+    ],
+    "cpp-clang18": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/cpp/bench.exe",
+     "zlib",
+     "inflate",
+     "dickens.gz",
+     "mozilla.gz",
+     "mr.gz",
+     "nci.gz",
+     "ooffice.gz",
+     "osdb.gz",
+     "reymont.gz",
+     "samba.gz",
+     "sao.gz",
+     "webster.gz",
+     "x-ray.gz",
+     "xml.gz"
+    ],
+    "rust-1.100.1": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/rust/bench.exe",
+     "zlib",
+     "inflate",
+     "dickens.gz",
+     "mozilla.gz",
+     "mr.gz",
+     "nci.gz",
+     "ooffice.gz",
+     "osdb.gz",
+     "reymont.gz",
+     "samba.gz",
+     "sao.gz",
+     "webster.gz",
+     "x-ray.gz",
+     "xml.gz"
+    ]
+   },
+   "cwd": "lang-speed-bench/data/zlib",
+   "pin_hint": "taskset -c 2 (original: serial commands on CPU 2)",
+   "parity": "stdout sha256 identical across all engines (the original also checked it against an independent oracle: Python gzip / SQLite / RUP proof / integer reference rasteriser; those oracles are not run here)",
+   "timing": "external wall clock of the whole process (that is how the original measured file commands)",
+   "notes": "Rust is 1.100.1 not 1.94.1 (set LB_RUST_PIN=1 for the pinned one); C++ is Clang 18 not 21 and may lack ld.lld/thin LTO (see work/lang-speed-bench/build/cpp/NO_LTO_NO_LLD); original built ONE binary containing all ten workloads, here one with only the slugs in LB_SLUGS. Blood 0.0.21 is the version the author pinned."
+  },
+  {
+   "item": "langbench",
+   "workload": "zlib/synthetic",
+   "requires": [
+    "langbench"
+   ],
+   "published": {
+    "unit": "ms, median of 25 rounds (file command: launch+input+compute+output+exit)",
+    "blood_0.0.21_safe": 22.41,
+    "cpp_clang21_unchecked": 22.99,
+    "rust_1.94.1_safe": 23.03,
+    "zig_safe": 23.44,
+    "zig_fast": 22.64,
+    "ratio_vs_cpp_blood/cpp/rust": "1.02x / 1.00 / 1.00",
+    "hardware": "EPYC 8 vCPU guest, Ubuntu 24.04.5, Linux 6.18.59, x86-64-v3, CPU 2 pinned, Clang/LLD 21.1.8",
+    "source": "https://github.com/Shomvel/lang-speed-bench README 'Per-case measurements', results/20261224-linux-x86_64-v3-paired-v2/"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.19/bench.exe",
+     "zlib",
+     "inflate",
+     "source.gz",
+     "records.gz",
+     "entropy.gz",
+     "runs.gz"
+    ],
+    "blood-0.0.21": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.21/bench.exe",
+     "zlib",
+     "inflate",
+     "source.gz",
+     "records.gz",
+     "entropy.gz",
+     "runs.gz"
+    ],
+    "blood-0.0.22": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/blood-0.0.22/bench.exe",
+     "zlib",
+     "inflate",
+     "source.gz",
+     "records.gz",
+     "entropy.gz",
+     "runs.gz"
+    ],
+    "cpp-clang18": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/cpp/bench.exe",
+     "zlib",
+     "inflate",
+     "source.gz",
+     "records.gz",
+     "entropy.gz",
+     "runs.gz"
+    ],
+    "rust-1.100.1": [
+     "env",
+     "BLOOD_THREADS=1",
+     "@lang-speed-bench/build/rust/bench.exe",
+     "zlib",
+     "inflate",
+     "source.gz",
+     "records.gz",
+     "entropy.gz",
+     "runs.gz"
+    ]
+   },
+   "cwd": "lang-speed-bench/data/zlib",
+   "pin_hint": "taskset -c 2 (original: serial commands on CPU 2)",
+   "parity": "stdout sha256 identical across all engines (the original also checked it against an independent oracle: Python gzip / SQLite / RUP proof / integer reference rasteriser; those oracles are not run here)",
+   "timing": "external wall clock of the whole process (that is how the original measured file commands)",
+   "notes": "Rust is 1.100.1 not 1.94.1 (set LB_RUST_PIN=1 for the pinned one); C++ is Clang 18 not 21 and may lack ld.lld/thin LTO (see work/lang-speed-bench/build/cpp/NO_LTO_NO_LLD); original built ONE binary containing all ten workloads, here one with only the slugs in LB_SLUGS. Blood 0.0.21 is the version the author pinned."
+  },
+  {
+   "item": "bhexyl",
+   "workload": "hexyl ascii64 --color=never",
+   "requires": [
+    "bhexyl"
+   ],
+   "published": {
+    "unit": "ms, median, stdout to /dev/null",
+    "blood_ms": 23.8,
+    "rust_ms": 15.7,
+    "nostd_ms": 11.8,
+    "upstream_ms": 971.5,
+    "hardware": "Ryzen 5 5600X (Zen 3, 6C/12T), Linux, Blood 0.0.19 --opt 3 --lto thin",
+    "source": "https://github.com/sharifhsn/bhexyl README sections 2-4",
+    "input": "not published; seeded stand-in of the stated size"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--color=never",
+     "@bhexyl/input/ascii64.txt"
+    ],
+    "blood-0.0.22": [
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--color=never",
+     "@bhexyl/input/ascii64.txt"
+    ],
+    "rust-idiomatic": [
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--color=never",
+     "@bhexyl/input/ascii64.txt"
+    ],
+    "rust-nostd": [
+     "@bhexyl/bin/hexyl-nostd",
+     "--color=never",
+     "@bhexyl/input/ascii64.txt"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--color=never",
+     "@bhexyl/input/ascii64.txt"
+    ],
+    "blood-0.0.22": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--color=never",
+     "@bhexyl/input/ascii64.txt"
+    ],
+    "rust-idiomatic": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--color=never",
+     "@bhexyl/input/ascii64.txt"
+    ],
+    "rust-nostd": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-nostd",
+     "--color=never",
+     "@bhexyl/input/ascii64.txt"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c 2",
+   "parity": "stdout sha256 of `commands` identical across the four engines (the README claims 35/35 SHA matches Blood vs idiomatic Rust)",
+   "timing": "external wall clock using `commands_timing` (stdout discarded, as the original wrote to /dev/null); `commands` only for the hash check",
+   "notes": "The README does not name its timer; threads: idiomatic Rust and Blood both go parallel above 1 MiB."
+  },
+  {
+   "item": "bhexyl",
+   "workload": "hexyl bin64 --color=never",
+   "requires": [
+    "bhexyl"
+   ],
+   "published": {
+    "unit": "ms, median, stdout to /dev/null",
+    "blood_ms": 46.9,
+    "rust_ms": 20.7,
+    "nostd_ms": 17.1,
+    "upstream_ms": 1233.0,
+    "hardware": "Ryzen 5 5600X (Zen 3, 6C/12T), Linux, Blood 0.0.19 --opt 3 --lto thin",
+    "source": "https://github.com/sharifhsn/bhexyl README sections 2-4",
+    "input": "not published; seeded stand-in of the stated size"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--color=never",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "blood-0.0.22": [
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--color=never",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "rust-idiomatic": [
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--color=never",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "rust-nostd": [
+     "@bhexyl/bin/hexyl-nostd",
+     "--color=never",
+     "@bhexyl/input/bin64.bin"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--color=never",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "blood-0.0.22": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--color=never",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "rust-idiomatic": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--color=never",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "rust-nostd": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-nostd",
+     "--color=never",
+     "@bhexyl/input/bin64.bin"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c 2",
+   "parity": "stdout sha256 of `commands` identical across the four engines (the README claims 35/35 SHA matches Blood vs idiomatic Rust)",
+   "timing": "external wall clock using `commands_timing` (stdout discarded, as the original wrote to /dev/null); `commands` only for the hash check",
+   "notes": "The README does not name its timer; threads: idiomatic Rust and Blood both go parallel above 1 MiB."
+  },
+  {
+   "item": "bhexyl",
+   "workload": "hexyl bin64 --color=always",
+   "requires": [
+    "bhexyl"
+   ],
+   "published": {
+    "unit": "ms, median, stdout to /dev/null",
+    "blood_ms": 116.5,
+    "rust_ms": 39.7,
+    "nostd_ms": 47.7,
+    "upstream_ms": 1909.2,
+    "hardware": "Ryzen 5 5600X (Zen 3, 6C/12T), Linux, Blood 0.0.19 --opt 3 --lto thin",
+    "source": "https://github.com/sharifhsn/bhexyl README sections 2-4",
+    "input": "not published; seeded stand-in of the stated size"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--color=always",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "blood-0.0.22": [
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--color=always",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "rust-idiomatic": [
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--color=always",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "rust-nostd": [
+     "@bhexyl/bin/hexyl-nostd",
+     "--color=always",
+     "@bhexyl/input/bin64.bin"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--color=always",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "blood-0.0.22": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--color=always",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "rust-idiomatic": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--color=always",
+     "@bhexyl/input/bin64.bin"
+    ],
+    "rust-nostd": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-nostd",
+     "--color=always",
+     "@bhexyl/input/bin64.bin"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c 2",
+   "parity": "stdout sha256 of `commands` identical across the four engines (the README claims 35/35 SHA matches Blood vs idiomatic Rust)",
+   "timing": "external wall clock using `commands_timing` (stdout discarded, as the original wrote to /dev/null); `commands` only for the hash check",
+   "notes": "The README does not name its timer; threads: idiomatic Rust and Blood both go parallel above 1 MiB."
+  },
+  {
+   "item": "bhexyl",
+   "workload": "hexyl ascii64 --color=always",
+   "requires": [
+    "bhexyl"
+   ],
+   "published": {
+    "unit": "ms, median, stdout to /dev/null",
+    "blood_ms": 87.5,
+    "rust_ms": 34.3,
+    "nostd_ms": 52.8,
+    "upstream_ms": 1401.6,
+    "hardware": "Ryzen 5 5600X (Zen 3, 6C/12T), Linux, Blood 0.0.19 --opt 3 --lto thin",
+    "source": "https://github.com/sharifhsn/bhexyl README sections 2-4",
+    "input": "not published; seeded stand-in of the stated size"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--color=always",
+     "@bhexyl/input/ascii64.txt"
+    ],
+    "blood-0.0.22": [
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--color=always",
+     "@bhexyl/input/ascii64.txt"
+    ],
+    "rust-idiomatic": [
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--color=always",
+     "@bhexyl/input/ascii64.txt"
+    ],
+    "rust-nostd": [
+     "@bhexyl/bin/hexyl-nostd",
+     "--color=always",
+     "@bhexyl/input/ascii64.txt"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--color=always",
+     "@bhexyl/input/ascii64.txt"
+    ],
+    "blood-0.0.22": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--color=always",
+     "@bhexyl/input/ascii64.txt"
+    ],
+    "rust-idiomatic": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--color=always",
+     "@bhexyl/input/ascii64.txt"
+    ],
+    "rust-nostd": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-nostd",
+     "--color=always",
+     "@bhexyl/input/ascii64.txt"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c 2",
+   "parity": "stdout sha256 of `commands` identical across the four engines (the README claims 35/35 SHA matches Blood vs idiomatic Rust)",
+   "timing": "external wall clock using `commands_timing` (stdout discarded, as the original wrote to /dev/null); `commands` only for the hash check",
+   "notes": "The README does not name its timer; threads: idiomatic Rust and Blood both go parallel above 1 MiB."
+  },
+  {
+   "item": "bhexyl",
+   "workload": "hexyl zeros256 (squeeze, flags not stated)",
+   "requires": [
+    "bhexyl"
+   ],
+   "published": {
+    "unit": "ms, median, stdout to /dev/null",
+    "blood_ms": 24.6,
+    "rust_ms": 7.5,
+    "nostd_ms": 16.8,
+    "upstream_ms": 125.7,
+    "hardware": "Ryzen 5 5600X (Zen 3, 6C/12T), Linux, Blood 0.0.19 --opt 3 --lto thin",
+    "source": "https://github.com/sharifhsn/bhexyl README sections 2-4",
+    "input": "not published; seeded stand-in of the stated size"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "@bhexyl/input/zeros256.bin"
+    ],
+    "blood-0.0.22": [
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "@bhexyl/input/zeros256.bin"
+    ],
+    "rust-idiomatic": [
+     "@bhexyl/bin/hexyl-idiomatic",
+     "@bhexyl/input/zeros256.bin"
+    ],
+    "rust-nostd": [
+     "@bhexyl/bin/hexyl-nostd",
+     "@bhexyl/input/zeros256.bin"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "@bhexyl/input/zeros256.bin"
+    ],
+    "blood-0.0.22": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "@bhexyl/input/zeros256.bin"
+    ],
+    "rust-idiomatic": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "@bhexyl/input/zeros256.bin"
+    ],
+    "rust-nostd": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-nostd",
+     "@bhexyl/input/zeros256.bin"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c 2",
+   "parity": "stdout sha256 of `commands` identical across the four engines (the README claims 35/35 SHA matches Blood vs idiomatic Rust)",
+   "timing": "external wall clock using `commands_timing` (stdout discarded, as the original wrote to /dev/null); `commands` only for the hash check",
+   "notes": "The README does not name its timer; threads: idiomatic Rust and Blood both go parallel above 1 MiB."
+  },
+  {
+   "item": "bhexyl",
+   "workload": "hexyl bin16 -g 4 -e --color=always",
+   "requires": [
+    "bhexyl"
+   ],
+   "published": {
+    "unit": "ms, median, stdout to /dev/null",
+    "blood_ms": 60.6,
+    "rust_ms": 54.2,
+    "hardware": "Ryzen 5 5600X (Zen 3, 6C/12T), Linux, Blood 0.0.19 --opt 3 --lto thin",
+    "source": "https://github.com/sharifhsn/bhexyl README sections 2-4",
+    "input": "not published; seeded stand-in of the stated size"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "-g",
+     "4",
+     "-e",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "blood-0.0.22": [
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "-g",
+     "4",
+     "-e",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-idiomatic": [
+     "@bhexyl/bin/hexyl-idiomatic",
+     "-g",
+     "4",
+     "-e",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-nostd": [
+     "@bhexyl/bin/hexyl-nostd",
+     "-g",
+     "4",
+     "-e",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "-g",
+     "4",
+     "-e",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "blood-0.0.22": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "-g",
+     "4",
+     "-e",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-idiomatic": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "-g",
+     "4",
+     "-e",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-nostd": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-nostd",
+     "-g",
+     "4",
+     "-e",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c 2",
+   "parity": "stdout sha256 of `commands` identical across the four engines (the README claims 35/35 SHA matches Blood vs idiomatic Rust)",
+   "timing": "external wall clock using `commands_timing` (stdout discarded, as the original wrote to /dev/null); `commands` only for the hash check",
+   "notes": "The README does not name its timer; threads: idiomatic Rust and Blood both go parallel above 1 MiB."
+  },
+  {
+   "item": "bhexyl",
+   "workload": "hexyl bin16 -b binary --color=always",
+   "requires": [
+    "bhexyl"
+   ],
+   "published": {
+    "unit": "ms, median, stdout to /dev/null",
+    "blood_ms": 59.8,
+    "rust_ms": 63.3,
+    "hardware": "Ryzen 5 5600X (Zen 3, 6C/12T), Linux, Blood 0.0.19 --opt 3 --lto thin",
+    "source": "https://github.com/sharifhsn/bhexyl README sections 2-4",
+    "input": "not published; seeded stand-in of the stated size"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "-b",
+     "binary",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "blood-0.0.22": [
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "-b",
+     "binary",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-idiomatic": [
+     "@bhexyl/bin/hexyl-idiomatic",
+     "-b",
+     "binary",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-nostd": [
+     "@bhexyl/bin/hexyl-nostd",
+     "-b",
+     "binary",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "-b",
+     "binary",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "blood-0.0.22": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "-b",
+     "binary",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-idiomatic": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "-b",
+     "binary",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-nostd": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-nostd",
+     "-b",
+     "binary",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c 2",
+   "parity": "stdout sha256 of `commands` identical across the four engines (the README claims 35/35 SHA matches Blood vs idiomatic Rust)",
+   "timing": "external wall clock using `commands_timing` (stdout discarded, as the original wrote to /dev/null); `commands` only for the hash check",
+   "notes": "The README does not name its timer; threads: idiomatic Rust and Blood both go parallel above 1 MiB."
+  },
+  {
+   "item": "bhexyl",
+   "workload": "hexyl bin16 --panels=4 --color=always",
+   "requires": [
+    "bhexyl"
+   ],
+   "published": {
+    "unit": "ms, median, stdout to /dev/null",
+    "blood_ms": 67.8,
+    "rust_ms": 54.0,
+    "hardware": "Ryzen 5 5600X (Zen 3, 6C/12T), Linux, Blood 0.0.19 --opt 3 --lto thin",
+    "source": "https://github.com/sharifhsn/bhexyl README sections 2-4",
+    "input": "not published; seeded stand-in of the stated size"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--panels=4",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "blood-0.0.22": [
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--panels=4",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-idiomatic": [
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--panels=4",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-nostd": [
+     "@bhexyl/bin/hexyl-nostd",
+     "--panels=4",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--panels=4",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "blood-0.0.22": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--panels=4",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-idiomatic": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--panels=4",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-nostd": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-nostd",
+     "--panels=4",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c 2",
+   "parity": "stdout sha256 of `commands` identical across the four engines (the README claims 35/35 SHA matches Blood vs idiomatic Rust)",
+   "timing": "external wall clock using `commands_timing` (stdout discarded, as the original wrote to /dev/null); `commands` only for the hash check",
+   "notes": "The README does not name its timer; threads: idiomatic Rust and Blood both go parallel above 1 MiB."
+  },
+  {
+   "item": "bhexyl",
+   "workload": "hexyl bin16 --border=ascii --color=always",
+   "requires": [
+    "bhexyl"
+   ],
+   "published": {
+    "unit": "ms, median, stdout to /dev/null",
+    "blood_ms": 50.9,
+    "rust_ms": 55.4,
+    "hardware": "Ryzen 5 5600X (Zen 3, 6C/12T), Linux, Blood 0.0.19 --opt 3 --lto thin",
+    "source": "https://github.com/sharifhsn/bhexyl README sections 2-4",
+    "input": "not published; seeded stand-in of the stated size"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--border=ascii",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "blood-0.0.22": [
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--border=ascii",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-idiomatic": [
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--border=ascii",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-nostd": [
+     "@bhexyl/bin/hexyl-nostd",
+     "--border=ascii",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--border=ascii",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "blood-0.0.22": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--border=ascii",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-idiomatic": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--border=ascii",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-nostd": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-nostd",
+     "--border=ascii",
+     "--color=always",
+     "@bhexyl/input/bin16.bin"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c 2",
+   "parity": "stdout sha256 of `commands` identical across the four engines (the README claims 35/35 SHA matches Blood vs idiomatic Rust)",
+   "timing": "external wall clock using `commands_timing` (stdout discarded, as the original wrote to /dev/null); `commands` only for the hash check",
+   "notes": "The README does not name its timer; threads: idiomatic Rust and Blood both go parallel above 1 MiB."
+  },
+  {
+   "item": "bhexyl",
+   "workload": "hexyl bin16 --color-scheme=gradient",
+   "requires": [
+    "bhexyl"
+   ],
+   "published": {
+    "unit": "ms, median, stdout to /dev/null",
+    "blood_ms": 56.1,
+    "rust_ms": 60.9,
+    "hardware": "Ryzen 5 5600X (Zen 3, 6C/12T), Linux, Blood 0.0.19 --opt 3 --lto thin",
+    "source": "https://github.com/sharifhsn/bhexyl README sections 2-4",
+    "input": "not published; seeded stand-in of the stated size"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--color-scheme=gradient",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "blood-0.0.22": [
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--color-scheme=gradient",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-idiomatic": [
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--color-scheme=gradient",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-nostd": [
+     "@bhexyl/bin/hexyl-nostd",
+     "--color-scheme=gradient",
+     "@bhexyl/input/bin16.bin"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--color-scheme=gradient",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "blood-0.0.22": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--color-scheme=gradient",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-idiomatic": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--color-scheme=gradient",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-nostd": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-nostd",
+     "--color-scheme=gradient",
+     "@bhexyl/input/bin16.bin"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c 2",
+   "parity": "stdout sha256 of `commands` identical across the four engines (the README claims 35/35 SHA matches Blood vs idiomatic Rust)",
+   "timing": "external wall clock using `commands_timing` (stdout discarded, as the original wrote to /dev/null); `commands` only for the hash check",
+   "notes": "The README does not name its timer; threads: idiomatic Rust and Blood both go parallel above 1 MiB."
+  },
+  {
+   "item": "bhexyl",
+   "workload": "hexyl bin16 --character-table=braille --color=never",
+   "requires": [
+    "bhexyl"
+   ],
+   "published": {
+    "unit": "ms, median, stdout to /dev/null",
+    "blood_ms": 12.4,
+    "rust_ms": 25.1,
+    "hardware": "Ryzen 5 5600X (Zen 3, 6C/12T), Linux, Blood 0.0.19 --opt 3 --lto thin",
+    "source": "https://github.com/sharifhsn/bhexyl README sections 2-4",
+    "input": "not published; seeded stand-in of the stated size"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--character-table=braille",
+     "--color=never",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "blood-0.0.22": [
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--character-table=braille",
+     "--color=never",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-idiomatic": [
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--character-table=braille",
+     "--color=never",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-nostd": [
+     "@bhexyl/bin/hexyl-nostd",
+     "--character-table=braille",
+     "--color=never",
+     "@bhexyl/input/bin16.bin"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--character-table=braille",
+     "--color=never",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "blood-0.0.22": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--character-table=braille",
+     "--color=never",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-idiomatic": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--character-table=braille",
+     "--color=never",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-nostd": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-nostd",
+     "--character-table=braille",
+     "--color=never",
+     "@bhexyl/input/bin16.bin"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c 2",
+   "parity": "stdout sha256 of `commands` identical across the four engines (the README claims 35/35 SHA matches Blood vs idiomatic Rust)",
+   "timing": "external wall clock using `commands_timing` (stdout discarded, as the original wrote to /dev/null); `commands` only for the hash check",
+   "notes": "The README does not name its timer; threads: idiomatic Rust and Blood both go parallel above 1 MiB."
+  },
+  {
+   "item": "bhexyl",
+   "workload": "hexyl bin16 --panels=8 -b binary",
+   "requires": [
+    "bhexyl"
+   ],
+   "published": {
+    "unit": "ms, median, stdout to /dev/null",
+    "blood_ms": 47.8,
+    "rust_ms": 58.6,
+    "hardware": "Ryzen 5 5600X (Zen 3, 6C/12T), Linux, Blood 0.0.19 --opt 3 --lto thin",
+    "source": "https://github.com/sharifhsn/bhexyl README sections 2-4",
+    "input": "not published; seeded stand-in of the stated size"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--panels=8",
+     "-b",
+     "binary",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "blood-0.0.22": [
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--panels=8",
+     "-b",
+     "binary",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-idiomatic": [
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--panels=8",
+     "-b",
+     "binary",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-nostd": [
+     "@bhexyl/bin/hexyl-nostd",
+     "--panels=8",
+     "-b",
+     "binary",
+     "@bhexyl/input/bin16.bin"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--panels=8",
+     "-b",
+     "binary",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "blood-0.0.22": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--panels=8",
+     "-b",
+     "binary",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-idiomatic": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--panels=8",
+     "-b",
+     "binary",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-nostd": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-nostd",
+     "--panels=8",
+     "-b",
+     "binary",
+     "@bhexyl/input/bin16.bin"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c 2",
+   "parity": "stdout sha256 of `commands` identical across the four engines (the README claims 35/35 SHA matches Blood vs idiomatic Rust)",
+   "timing": "external wall clock using `commands_timing` (stdout discarded, as the original wrote to /dev/null); `commands` only for the hash check",
+   "notes": "The README does not name its timer; threads: idiomatic Rust and Blood both go parallel above 1 MiB."
+  },
+  {
+   "item": "bhexyl",
+   "workload": "hexyl startup 0 B --color=always",
+   "requires": [
+    "bhexyl"
+   ],
+   "published": {
+    "unit": "ms, median, stdout to /dev/null",
+    "blood_ms": 0.58,
+    "rust_ms": 0.69,
+    "nostd_ms": 0.43,
+    "upstream_ms": 0.74,
+    "hardware": "Ryzen 5 5600X (Zen 3, 6C/12T), Linux, Blood 0.0.19 --opt 3 --lto thin",
+    "source": "https://github.com/sharifhsn/bhexyl README sections 2-4",
+    "input": "not published; seeded stand-in of the stated size"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--color=always",
+     "@bhexyl/input/empty.bin"
+    ],
+    "blood-0.0.22": [
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--color=always",
+     "@bhexyl/input/empty.bin"
+    ],
+    "rust-idiomatic": [
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--color=always",
+     "@bhexyl/input/empty.bin"
+    ],
+    "rust-nostd": [
+     "@bhexyl/bin/hexyl-nostd",
+     "--color=always",
+     "@bhexyl/input/empty.bin"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--color=always",
+     "@bhexyl/input/empty.bin"
+    ],
+    "blood-0.0.22": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--color=always",
+     "@bhexyl/input/empty.bin"
+    ],
+    "rust-idiomatic": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--color=always",
+     "@bhexyl/input/empty.bin"
+    ],
+    "rust-nostd": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-nostd",
+     "--color=always",
+     "@bhexyl/input/empty.bin"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c 2",
+   "parity": "stdout sha256 of `commands` identical across the four engines (the README claims 35/35 SHA matches Blood vs idiomatic Rust)",
+   "timing": "external wall clock using `commands_timing` (stdout discarded, as the original wrote to /dev/null); `commands` only for the hash check",
+   "notes": "The README does not name its timer; threads: idiomatic Rust and Blood both go parallel above 1 MiB."
+  },
+  {
+   "item": "bhexyl",
+   "workload": "hexyl startup 1 MiB --color=always",
+   "requires": [
+    "bhexyl"
+   ],
+   "published": {
+    "unit": "ms, median, stdout to /dev/null",
+    "blood_ms": 3.87,
+    "rust_ms": 3.52,
+    "nostd_ms": 3.52,
+    "upstream_ms": 30.7,
+    "hardware": "Ryzen 5 5600X (Zen 3, 6C/12T), Linux, Blood 0.0.19 --opt 3 --lto thin",
+    "source": "https://github.com/sharifhsn/bhexyl README sections 2-4",
+    "input": "not published; seeded stand-in of the stated size"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--color=always",
+     "@bhexyl/input/bin1m.bin"
+    ],
+    "blood-0.0.22": [
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--color=always",
+     "@bhexyl/input/bin1m.bin"
+    ],
+    "rust-idiomatic": [
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--color=always",
+     "@bhexyl/input/bin1m.bin"
+    ],
+    "rust-nostd": [
+     "@bhexyl/bin/hexyl-nostd",
+     "--color=always",
+     "@bhexyl/input/bin1m.bin"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "--color=always",
+     "@bhexyl/input/bin1m.bin"
+    ],
+    "blood-0.0.22": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "--color=always",
+     "@bhexyl/input/bin1m.bin"
+    ],
+    "rust-idiomatic": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "--color=always",
+     "@bhexyl/input/bin1m.bin"
+    ],
+    "rust-nostd": [
+     "@../tools/tonull.sh",
+     "@bhexyl/bin/hexyl-nostd",
+     "--color=always",
+     "@bhexyl/input/bin1m.bin"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c 2",
+   "parity": "stdout sha256 of `commands` identical across the four engines (the README claims 35/35 SHA matches Blood vs idiomatic Rust)",
+   "timing": "external wall clock using `commands_timing` (stdout discarded, as the original wrote to /dev/null); `commands` only for the hash check",
+   "notes": "The README does not name its timer; threads: idiomatic Rust and Blood both go parallel above 1 MiB."
+  },
+  {
+   "item": "bhexyl",
+   "workload": "hexyl stdin pipe 16 MiB --color=always",
+   "requires": [
+    "bhexyl"
+   ],
+   "published": {
+    "unit": "ms",
+    "blood_ms": 134.9,
+    "rust_idiomatic_ms": 43.4,
+    "source": "https://github.com/sharifhsn/bhexyl README section 3"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "sh",
+     "-c",
+     "cat \"$1\" | exec \"$0\" --color=always",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "blood-0.0.22": [
+     "sh",
+     "-c",
+     "cat \"$1\" | exec \"$0\" --color=always",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-idiomatic": [
+     "sh",
+     "-c",
+     "cat \"$1\" | exec \"$0\" --color=always",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-nostd": [
+     "sh",
+     "-c",
+     "cat \"$1\" | exec \"$0\" --color=always",
+     "@bhexyl/bin/hexyl-nostd",
+     "@bhexyl/input/bin16.bin"
+    ]
+   },
+   "commands_timing": {
+    "blood-0.0.19": [
+     "sh",
+     "-c",
+     "cat \"$1\" | exec \"$0\" --color=always >/dev/null",
+     "@bhexyl/bin/bhexyl-fast-0.0.19",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "blood-0.0.22": [
+     "sh",
+     "-c",
+     "cat \"$1\" | exec \"$0\" --color=always >/dev/null",
+     "@bhexyl/bin/bhexyl-fast-0.0.22",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-idiomatic": [
+     "sh",
+     "-c",
+     "cat \"$1\" | exec \"$0\" --color=always >/dev/null",
+     "@bhexyl/bin/hexyl-idiomatic",
+     "@bhexyl/input/bin16.bin"
+    ],
+    "rust-nostd": [
+     "sh",
+     "-c",
+     "cat \"$1\" | exec \"$0\" --color=always >/dev/null",
+     "@bhexyl/bin/hexyl-nostd",
+     "@bhexyl/input/bin16.bin"
+    ]
+   },
+   "cwd": ".",
+   "parity": "stdout sha256 identical across engines",
+   "timing": "external wall clock, commands_timing",
+   "notes": "Pipe writer is cat; original's writer not stated."
+  },
+  {
+   "item": "bhexyl",
+   "workload": "compiler iteration: 1-line edit check",
+   "requires": [
+    "bhexyl"
+   ],
+   "published": {
+    "unit": "ms",
+    "blood_ms": 123.4,
+    "cargo_ms": 732.0,
+    "source": "https://github.com/sharifhsn/bhexyl README section 6 (edit made in the 'formatting engine'; which line is not stated)"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "python3",
+     "-I",
+     "@../tools/edit_cycle.py",
+     "--src",
+     "@bhexyl/src",
+     "--file",
+     "render.blood",
+     "--lang",
+     "blood",
+     "--reps",
+     "15",
+     "--",
+     "@../tools/with_blood.sh",
+     "0.0.19",
+     "blood",
+     "check"
+    ],
+    "blood-0.0.22": [
+     "python3",
+     "-I",
+     "@../tools/edit_cycle.py",
+     "--src",
+     "@bhexyl/src",
+     "--file",
+     "render.blood",
+     "--lang",
+     "blood",
+     "--reps",
+     "15",
+     "--",
+     "@../tools/with_blood.sh",
+     "0.0.22",
+     "blood",
+     "check"
+    ],
+    "cargo-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/edit_cycle.py",
+     "--src",
+     "@bhexyl/src/rust-idiomatic",
+     "--file",
+     "src/engine.rs",
+     "--lang",
+     "rust",
+     "--reps",
+     "15",
+     "--",
+     "@../tools/with_blood.sh",
+     "0.0.22",
+     "cargo",
+     "check"
+    ]
+   },
+   "cwd": ".",
+   "parity": "exit code 0 only (stdout is the timing JSON)",
+   "timing": "internal: stdout JSON {median_s, reps_s}; one run of each command is one 'measurement' of 15 edits. Run each command once per round, 30+ rounds.",
+   "notes": "Edit = change the literal in a freshly appended one-line function (zz_edit) on a COPY of the tree; warm state kept; first call untimed. Not the author's edit (unknown)."
+  },
+  {
+   "item": "bhexyl",
+   "workload": "compiler iteration: 1-line edit build --release",
+   "requires": [
+    "bhexyl"
+   ],
+   "published": {
+    "unit": "ms",
+    "blood_ms": 480.6,
+    "cargo_ms": 6724.3,
+    "source": "https://github.com/sharifhsn/bhexyl README section 6 (edit made in the 'formatting engine'; which line is not stated)"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "python3",
+     "-I",
+     "@../tools/edit_cycle.py",
+     "--src",
+     "@bhexyl/src",
+     "--file",
+     "render.blood",
+     "--lang",
+     "blood",
+     "--reps",
+     "15",
+     "--",
+     "@../tools/with_blood.sh",
+     "0.0.19",
+     "blood",
+     "build",
+     "bhexyl.main",
+     "--opt",
+     "3",
+     "--lto",
+     "thin",
+     "-o",
+     "zz.out"
+    ],
+    "blood-0.0.22": [
+     "python3",
+     "-I",
+     "@../tools/edit_cycle.py",
+     "--src",
+     "@bhexyl/src",
+     "--file",
+     "render.blood",
+     "--lang",
+     "blood",
+     "--reps",
+     "15",
+     "--",
+     "@../tools/with_blood.sh",
+     "0.0.22",
+     "blood",
+     "build",
+     "bhexyl.main",
+     "--opt",
+     "3",
+     "--lto",
+     "thin",
+     "-o",
+     "zz.out"
+    ],
+    "cargo-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/edit_cycle.py",
+     "--src",
+     "@bhexyl/src/rust-idiomatic",
+     "--file",
+     "src/engine.rs",
+     "--lang",
+     "rust",
+     "--reps",
+     "15",
+     "--",
+     "@../tools/with_blood.sh",
+     "0.0.22",
+     "cargo",
+     "build",
+     "--release"
+    ]
+   },
+   "cwd": ".",
+   "parity": "exit code 0 only (stdout is the timing JSON)",
+   "timing": "internal: stdout JSON {median_s, reps_s}; one run of each command is one 'measurement' of 15 edits. Run each command once per round, 30+ rounds.",
+   "notes": "Edit = change the literal in a freshly appended one-line function (zz_edit) on a COPY of the tree; warm state kept; first call untimed. Not the author's edit (unknown)."
+  },
+  {
+   "item": "bhexyl",
+   "workload": "compiler iteration: 1-line edit build --dev",
+   "requires": [
+    "bhexyl"
+   ],
+   "published": {
+    "unit": "ms",
+    "blood_ms": 1283.7,
+    "cargo_ms": 1083.3,
+    "source": "https://github.com/sharifhsn/bhexyl README section 6 (edit made in the 'formatting engine'; which line is not stated)"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "python3",
+     "-I",
+     "@../tools/edit_cycle.py",
+     "--src",
+     "@bhexyl/src",
+     "--file",
+     "render.blood",
+     "--lang",
+     "blood",
+     "--reps",
+     "15",
+     "--",
+     "@../tools/with_blood.sh",
+     "0.0.19",
+     "blood",
+     "build",
+     "bhexyl.main",
+     "-o",
+     "zz.out"
+    ],
+    "blood-0.0.22": [
+     "python3",
+     "-I",
+     "@../tools/edit_cycle.py",
+     "--src",
+     "@bhexyl/src",
+     "--file",
+     "render.blood",
+     "--lang",
+     "blood",
+     "--reps",
+     "15",
+     "--",
+     "@../tools/with_blood.sh",
+     "0.0.22",
+     "blood",
+     "build",
+     "bhexyl.main",
+     "-o",
+     "zz.out"
+    ],
+    "cargo-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/edit_cycle.py",
+     "--src",
+     "@bhexyl/src/rust-idiomatic",
+     "--file",
+     "src/engine.rs",
+     "--lang",
+     "rust",
+     "--reps",
+     "15",
+     "--",
+     "@../tools/with_blood.sh",
+     "0.0.22",
+     "cargo",
+     "build"
+    ]
+   },
+   "cwd": ".",
+   "parity": "exit code 0 only (stdout is the timing JSON)",
+   "timing": "internal: stdout JSON {median_s, reps_s}; one run of each command is one 'measurement' of 15 edits. Run each command once per round, 30+ rounds.",
+   "notes": "Edit = change the literal in a freshly appended one-line function (zz_edit) on a COPY of the tree; warm state kept; first call untimed. Not the author's edit (unknown)."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/benchmark-keys/uint64/insert",
+   "requires": [
+    "btree"
+   ],
+   "published": {
+    "unit": "ns/op, median of 7 rounds (5 for web-address keys)",
+    "rust": 215.7,
+    "astra": 206.6,
+    "opus": 237.8,
+    "neon": 366.3,
+    "kimi": 590.6,
+    "deepseek": 575.3,
+    "m4(MiniMax)": 342.2,
+    "go": 219.8,
+    "hardware": "cloud VM 4 cores 16 GB Ubuntu 24 (CPU not stated); Blood 0.0.19",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Every B-tree result, test by test')"
+   },
+   "commands": {
+    "rust-original-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-ref-tenant",
+     "-kind",
+     "uint64",
+     "-op",
+     "insert"
+    ],
+    "rust-twin-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-astra",
+     "-kind",
+     "uint64",
+     "-op",
+     "insert"
+    ],
+    "rust-twin-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-opus",
+     "-kind",
+     "uint64",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.19-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-astra",
+     "-kind",
+     "uint64",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.19-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-opus",
+     "-kind",
+     "uint64",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.19-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-neon",
+     "-kind",
+     "uint64",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.19-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-m4",
+     "-kind",
+     "uint64",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.19-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-kimi",
+     "-kind",
+     "uint64",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.19-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-deepseek",
+     "-kind",
+     "uint64",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.22-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-astra",
+     "-kind",
+     "uint64",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.22-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-opus",
+     "-kind",
+     "uint64",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.22-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-neon",
+     "-kind",
+     "uint64",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.22-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-m4",
+     "-kind",
+     "uint64",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.22-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-kimi",
+     "-kind",
+     "uint64",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.22-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-deepseek",
+     "-kind",
+     "uint64",
+     "-op",
+     "insert"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>",
+   "parity": "stdout from wrap.py = kind,mode,op,threads,n,ops,CHECKSUM,NA (language and ns/op removed); all engines must print the same checksum (kimi and deepseek are KNOWN to differ on web-address keys: the article's finding)",
+   "timing": "internal: wrap.py prints internal_ns_per_op=<x> on stderr (the program times only the operation, 1,048,576 ops, setup excluded). Do not use external time: it includes building the 1M-key tree.",
+   "notes": "'rust-original' is the bbtree crate (pinned commit 6b74e04) behind the zip's messy-keys driver, NOT the article's bench/reference.rs (absent from the zip). Ports are single AI attempts; opus port uses mmap via FFI and its Rust twin uses unsafe/asm."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/benchmark-keys/uint64/hit",
+   "requires": [
+    "btree"
+   ],
+   "published": {
+    "unit": "ns/op, median of 7 rounds (5 for web-address keys)",
+    "rust": 131.7,
+    "astra": 37.0,
+    "opus": 126.4,
+    "neon": 296.0,
+    "kimi": 338.9,
+    "deepseek": 351.5,
+    "m4(MiniMax)": 278.3,
+    "go": 93.2,
+    "hardware": "cloud VM 4 cores 16 GB Ubuntu 24 (CPU not stated); Blood 0.0.19",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Every B-tree result, test by test')"
+   },
+   "commands": {
+    "rust-original-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-ref-tenant",
+     "-kind",
+     "uint64",
+     "-op",
+     "hit"
+    ],
+    "rust-twin-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-astra",
+     "-kind",
+     "uint64",
+     "-op",
+     "hit"
+    ],
+    "rust-twin-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-opus",
+     "-kind",
+     "uint64",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.19-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-astra",
+     "-kind",
+     "uint64",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.19-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-opus",
+     "-kind",
+     "uint64",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.19-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-neon",
+     "-kind",
+     "uint64",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.19-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-m4",
+     "-kind",
+     "uint64",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.19-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-kimi",
+     "-kind",
+     "uint64",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.19-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-deepseek",
+     "-kind",
+     "uint64",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.22-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-astra",
+     "-kind",
+     "uint64",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.22-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-opus",
+     "-kind",
+     "uint64",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.22-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-neon",
+     "-kind",
+     "uint64",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.22-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-m4",
+     "-kind",
+     "uint64",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.22-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-kimi",
+     "-kind",
+     "uint64",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.22-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-deepseek",
+     "-kind",
+     "uint64",
+     "-op",
+     "hit"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>",
+   "parity": "stdout from wrap.py = kind,mode,op,threads,n,ops,CHECKSUM,NA (language and ns/op removed); all engines must print the same checksum (kimi and deepseek are KNOWN to differ on web-address keys: the article's finding)",
+   "timing": "internal: wrap.py prints internal_ns_per_op=<x> on stderr (the program times only the operation, 1,048,576 ops, setup excluded). Do not use external time: it includes building the 1M-key tree.",
+   "notes": "'rust-original' is the bbtree crate (pinned commit 6b74e04) behind the zip's messy-keys driver, NOT the article's bench/reference.rs (absent from the zip). Ports are single AI attempts; opus port uses mmap via FFI and its Rust twin uses unsafe/asm."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/benchmark-keys/uint64/miss",
+   "requires": [
+    "btree"
+   ],
+   "published": {
+    "unit": "ns/op, median of 7 rounds (5 for web-address keys)",
+    "rust": 66.2,
+    "astra": 24.5,
+    "opus": 85.5,
+    "neon": 369.8,
+    "kimi": 360.5,
+    "deepseek": 303.1,
+    "m4(MiniMax)": 244.3,
+    "go": 78.9,
+    "hardware": "cloud VM 4 cores 16 GB Ubuntu 24 (CPU not stated); Blood 0.0.19",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Every B-tree result, test by test')"
+   },
+   "commands": {
+    "rust-original-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-ref-tenant",
+     "-kind",
+     "uint64",
+     "-op",
+     "miss"
+    ],
+    "rust-twin-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-astra",
+     "-kind",
+     "uint64",
+     "-op",
+     "miss"
+    ],
+    "rust-twin-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-opus",
+     "-kind",
+     "uint64",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.19-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-astra",
+     "-kind",
+     "uint64",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.19-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-opus",
+     "-kind",
+     "uint64",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.19-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-neon",
+     "-kind",
+     "uint64",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.19-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-m4",
+     "-kind",
+     "uint64",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.19-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-kimi",
+     "-kind",
+     "uint64",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.19-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-deepseek",
+     "-kind",
+     "uint64",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.22-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-astra",
+     "-kind",
+     "uint64",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.22-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-opus",
+     "-kind",
+     "uint64",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.22-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-neon",
+     "-kind",
+     "uint64",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.22-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-m4",
+     "-kind",
+     "uint64",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.22-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-kimi",
+     "-kind",
+     "uint64",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.22-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-deepseek",
+     "-kind",
+     "uint64",
+     "-op",
+     "miss"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>",
+   "parity": "stdout from wrap.py = kind,mode,op,threads,n,ops,CHECKSUM,NA (language and ns/op removed); all engines must print the same checksum (kimi and deepseek are KNOWN to differ on web-address keys: the article's finding)",
+   "timing": "internal: wrap.py prints internal_ns_per_op=<x> on stderr (the program times only the operation, 1,048,576 ops, setup excluded). Do not use external time: it includes building the 1M-key tree.",
+   "notes": "'rust-original' is the bbtree crate (pinned commit 6b74e04) behind the zip's messy-keys driver, NOT the article's bench/reference.rs (absent from the zip). Ports are single AI attempts; opus port uses mmap via FFI and its Rust twin uses unsafe/asm."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/benchmark-keys/uint64/batch",
+   "requires": [
+    "btree"
+   ],
+   "published": {
+    "unit": "ns/op, median of 7 rounds (5 for web-address keys)",
+    "rust": 78.9,
+    "astra": 29.8,
+    "opus": 68.1,
+    "neon": 226.6,
+    "kimi": 401.1,
+    "deepseek": 375.9,
+    "m4(MiniMax)": 296.7,
+    "go": 59.4,
+    "hardware": "cloud VM 4 cores 16 GB Ubuntu 24 (CPU not stated); Blood 0.0.19",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Every B-tree result, test by test')"
+   },
+   "commands": {
+    "rust-original-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-ref-tenant",
+     "-kind",
+     "uint64",
+     "-op",
+     "batch"
+    ],
+    "rust-twin-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-astra",
+     "-kind",
+     "uint64",
+     "-op",
+     "batch"
+    ],
+    "rust-twin-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-opus",
+     "-kind",
+     "uint64",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.19-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-astra",
+     "-kind",
+     "uint64",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.19-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-opus",
+     "-kind",
+     "uint64",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.19-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-neon",
+     "-kind",
+     "uint64",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.19-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-m4",
+     "-kind",
+     "uint64",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.19-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-kimi",
+     "-kind",
+     "uint64",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.19-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-deepseek",
+     "-kind",
+     "uint64",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.22-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-astra",
+     "-kind",
+     "uint64",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.22-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-opus",
+     "-kind",
+     "uint64",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.22-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-neon",
+     "-kind",
+     "uint64",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.22-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-m4",
+     "-kind",
+     "uint64",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.22-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-kimi",
+     "-kind",
+     "uint64",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.22-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-deepseek",
+     "-kind",
+     "uint64",
+     "-op",
+     "batch"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>",
+   "parity": "stdout from wrap.py = kind,mode,op,threads,n,ops,CHECKSUM,NA (language and ns/op removed); all engines must print the same checksum (kimi and deepseek are KNOWN to differ on web-address keys: the article's finding)",
+   "timing": "internal: wrap.py prints internal_ns_per_op=<x> on stderr (the program times only the operation, 1,048,576 ops, setup excluded). Do not use external time: it includes building the 1M-key tree.",
+   "notes": "'rust-original' is the bbtree crate (pinned commit 6b74e04) behind the zip's messy-keys driver, NOT the article's bench/reference.rs (absent from the zip). Ports are single AI attempts; opus port uses mmap via FFI and its Rust twin uses unsafe/asm."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/benchmark-keys/uint64/delete",
+   "requires": [
+    "btree"
+   ],
+   "published": {
+    "unit": "ns/op, median of 7 rounds (5 for web-address keys)",
+    "rust": 225.2,
+    "astra": 198.6,
+    "opus": 228.5,
+    "neon": 409.7,
+    "kimi": 436.5,
+    "deepseek": 760.6,
+    "m4(MiniMax)": 298.3,
+    "go": 235.7,
+    "hardware": "cloud VM 4 cores 16 GB Ubuntu 24 (CPU not stated); Blood 0.0.19",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Every B-tree result, test by test')"
+   },
+   "commands": {
+    "rust-original-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-ref-tenant",
+     "-kind",
+     "uint64",
+     "-op",
+     "delete"
+    ],
+    "rust-twin-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-astra",
+     "-kind",
+     "uint64",
+     "-op",
+     "delete"
+    ],
+    "rust-twin-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-opus",
+     "-kind",
+     "uint64",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.19-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-astra",
+     "-kind",
+     "uint64",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.19-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-opus",
+     "-kind",
+     "uint64",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.19-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-neon",
+     "-kind",
+     "uint64",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.19-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-m4",
+     "-kind",
+     "uint64",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.19-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-kimi",
+     "-kind",
+     "uint64",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.19-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-deepseek",
+     "-kind",
+     "uint64",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.22-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-astra",
+     "-kind",
+     "uint64",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.22-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-opus",
+     "-kind",
+     "uint64",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.22-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-neon",
+     "-kind",
+     "uint64",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.22-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-m4",
+     "-kind",
+     "uint64",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.22-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-kimi",
+     "-kind",
+     "uint64",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.22-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-deepseek",
+     "-kind",
+     "uint64",
+     "-op",
+     "delete"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>",
+   "parity": "stdout from wrap.py = kind,mode,op,threads,n,ops,CHECKSUM,NA (language and ns/op removed); all engines must print the same checksum (kimi and deepseek are KNOWN to differ on web-address keys: the article's finding)",
+   "timing": "internal: wrap.py prints internal_ns_per_op=<x> on stderr (the program times only the operation, 1,048,576 ops, setup excluded). Do not use external time: it includes building the 1M-key tree.",
+   "notes": "'rust-original' is the bbtree crate (pinned commit 6b74e04) behind the zip's messy-keys driver, NOT the article's bench/reference.rs (absent from the zip). Ports are single AI attempts; opus port uses mmap via FFI and its Rust twin uses unsafe/asm."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/benchmark-keys/uint64/scan64",
+   "requires": [
+    "btree"
+   ],
+   "published": {
+    "unit": "ns/op, median of 7 rounds (5 for web-address keys)",
+    "rust": 849.0,
+    "astra": 423.8,
+    "opus": 490.6,
+    "neon": 754.3,
+    "kimi": 456.8,
+    "deepseek": 1029.7,
+    "m4(MiniMax)": 523.4,
+    "go": 641.5,
+    "hardware": "cloud VM 4 cores 16 GB Ubuntu 24 (CPU not stated); Blood 0.0.19",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Every B-tree result, test by test')"
+   },
+   "commands": {
+    "rust-original-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-ref-tenant",
+     "-kind",
+     "uint64",
+     "-op",
+     "scan64"
+    ],
+    "rust-twin-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-astra",
+     "-kind",
+     "uint64",
+     "-op",
+     "scan64"
+    ],
+    "rust-twin-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-opus",
+     "-kind",
+     "uint64",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.19-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-astra",
+     "-kind",
+     "uint64",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.19-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-opus",
+     "-kind",
+     "uint64",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.19-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-neon",
+     "-kind",
+     "uint64",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.19-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-m4",
+     "-kind",
+     "uint64",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.19-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-kimi",
+     "-kind",
+     "uint64",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.19-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-deepseek",
+     "-kind",
+     "uint64",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.22-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-astra",
+     "-kind",
+     "uint64",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.22-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-opus",
+     "-kind",
+     "uint64",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.22-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-neon",
+     "-kind",
+     "uint64",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.22-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-m4",
+     "-kind",
+     "uint64",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.22-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-kimi",
+     "-kind",
+     "uint64",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.22-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-deepseek",
+     "-kind",
+     "uint64",
+     "-op",
+     "scan64"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>",
+   "parity": "stdout from wrap.py = kind,mode,op,threads,n,ops,CHECKSUM,NA (language and ns/op removed); all engines must print the same checksum (kimi and deepseek are KNOWN to differ on web-address keys: the article's finding)",
+   "timing": "internal: wrap.py prints internal_ns_per_op=<x> on stderr (the program times only the operation, 1,048,576 ops, setup excluded). Do not use external time: it includes building the 1M-key tree.",
+   "notes": "'rust-original' is the bbtree crate (pinned commit 6b74e04) behind the zip's messy-keys driver, NOT the article's bench/reference.rs (absent from the zip). Ports are single AI attempts; opus port uses mmap via FFI and its Rust twin uses unsafe/asm."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/benchmark-keys/string/insert",
+   "requires": [
+    "btree"
+   ],
+   "published": {
+    "unit": "ns/op, median of 7 rounds (5 for web-address keys)",
+    "rust": 610.6,
+    "astra": 264.2,
+    "opus": 411.1,
+    "neon": 875.1,
+    "kimi": 981.5,
+    "deepseek": 534.5,
+    "m4(MiniMax)": 1648.7,
+    "go": 462.7,
+    "hardware": "cloud VM 4 cores 16 GB Ubuntu 24 (CPU not stated); Blood 0.0.19",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Every B-tree result, test by test')"
+   },
+   "commands": {
+    "rust-original-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-ref-tenant",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "rust-twin-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-astra",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "rust-twin-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-opus",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.19-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-astra",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.19-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-opus",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.19-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-neon",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.19-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-m4",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.19-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-kimi",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.19-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-deepseek",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.22-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-astra",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.22-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-opus",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.22-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-neon",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.22-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-m4",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.22-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-kimi",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.22-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-deepseek",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>",
+   "parity": "stdout from wrap.py = kind,mode,op,threads,n,ops,CHECKSUM,NA (language and ns/op removed); all engines must print the same checksum (kimi and deepseek are KNOWN to differ on web-address keys: the article's finding)",
+   "timing": "internal: wrap.py prints internal_ns_per_op=<x> on stderr (the program times only the operation, 1,048,576 ops, setup excluded). Do not use external time: it includes building the 1M-key tree.",
+   "notes": "'rust-original' is the bbtree crate (pinned commit 6b74e04) behind the zip's messy-keys driver, NOT the article's bench/reference.rs (absent from the zip). Ports are single AI attempts; opus port uses mmap via FFI and its Rust twin uses unsafe/asm."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/benchmark-keys/string/hit",
+   "requires": [
+    "btree"
+   ],
+   "published": {
+    "unit": "ns/op, median of 7 rounds (5 for web-address keys)",
+    "rust": 650.9,
+    "astra": 167.4,
+    "opus": 362.7,
+    "neon": 1166.2,
+    "kimi": 702.8,
+    "deepseek": 356.7,
+    "m4(MiniMax)": 1217.7,
+    "go": 598.5,
+    "hardware": "cloud VM 4 cores 16 GB Ubuntu 24 (CPU not stated); Blood 0.0.19",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Every B-tree result, test by test')"
+   },
+   "commands": {
+    "rust-original-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-ref-tenant",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "rust-twin-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-astra",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "rust-twin-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-opus",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.19-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-astra",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.19-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-opus",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.19-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-neon",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.19-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-m4",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.19-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-kimi",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.19-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-deepseek",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.22-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-astra",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.22-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-opus",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.22-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-neon",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.22-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-m4",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.22-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-kimi",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.22-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-deepseek",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>",
+   "parity": "stdout from wrap.py = kind,mode,op,threads,n,ops,CHECKSUM,NA (language and ns/op removed); all engines must print the same checksum (kimi and deepseek are KNOWN to differ on web-address keys: the article's finding)",
+   "timing": "internal: wrap.py prints internal_ns_per_op=<x> on stderr (the program times only the operation, 1,048,576 ops, setup excluded). Do not use external time: it includes building the 1M-key tree.",
+   "notes": "'rust-original' is the bbtree crate (pinned commit 6b74e04) behind the zip's messy-keys driver, NOT the article's bench/reference.rs (absent from the zip). Ports are single AI attempts; opus port uses mmap via FFI and its Rust twin uses unsafe/asm."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/benchmark-keys/string/miss",
+   "requires": [
+    "btree"
+   ],
+   "published": {
+    "unit": "ns/op, median of 7 rounds (5 for web-address keys)",
+    "rust": 249.2,
+    "astra": 145.5,
+    "opus": 196.5,
+    "neon": 664.7,
+    "kimi": 708.3,
+    "deepseek": 348.9,
+    "m4(MiniMax)": 1003.2,
+    "go": 180.3,
+    "hardware": "cloud VM 4 cores 16 GB Ubuntu 24 (CPU not stated); Blood 0.0.19",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Every B-tree result, test by test')"
+   },
+   "commands": {
+    "rust-original-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-ref-tenant",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "rust-twin-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-astra",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "rust-twin-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-opus",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.19-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-astra",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.19-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-opus",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.19-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-neon",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.19-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-m4",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.19-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-kimi",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.19-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-deepseek",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.22-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-astra",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.22-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-opus",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.22-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-neon",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.22-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-m4",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.22-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-kimi",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.22-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-deepseek",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>",
+   "parity": "stdout from wrap.py = kind,mode,op,threads,n,ops,CHECKSUM,NA (language and ns/op removed); all engines must print the same checksum (kimi and deepseek are KNOWN to differ on web-address keys: the article's finding)",
+   "timing": "internal: wrap.py prints internal_ns_per_op=<x> on stderr (the program times only the operation, 1,048,576 ops, setup excluded). Do not use external time: it includes building the 1M-key tree.",
+   "notes": "'rust-original' is the bbtree crate (pinned commit 6b74e04) behind the zip's messy-keys driver, NOT the article's bench/reference.rs (absent from the zip). Ports are single AI attempts; opus port uses mmap via FFI and its Rust twin uses unsafe/asm."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/benchmark-keys/string/batch",
+   "requires": [
+    "btree"
+   ],
+   "published": {
+    "unit": "ns/op, median of 7 rounds (5 for web-address keys)",
+    "rust": 217.1,
+    "astra": 107.8,
+    "opus": 152.4,
+    "neon": 904.5,
+    "kimi": 746.7,
+    "deepseek": 388.4,
+    "m4(MiniMax)": 1111.5,
+    "go": 161.0,
+    "hardware": "cloud VM 4 cores 16 GB Ubuntu 24 (CPU not stated); Blood 0.0.19",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Every B-tree result, test by test')"
+   },
+   "commands": {
+    "rust-original-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-ref-tenant",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "rust-twin-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-astra",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "rust-twin-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-opus",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.19-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-astra",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.19-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-opus",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.19-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-neon",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.19-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-m4",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.19-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-kimi",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.19-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-deepseek",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.22-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-astra",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.22-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-opus",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.22-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-neon",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.22-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-m4",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.22-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-kimi",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.22-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-deepseek",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>",
+   "parity": "stdout from wrap.py = kind,mode,op,threads,n,ops,CHECKSUM,NA (language and ns/op removed); all engines must print the same checksum (kimi and deepseek are KNOWN to differ on web-address keys: the article's finding)",
+   "timing": "internal: wrap.py prints internal_ns_per_op=<x> on stderr (the program times only the operation, 1,048,576 ops, setup excluded). Do not use external time: it includes building the 1M-key tree.",
+   "notes": "'rust-original' is the bbtree crate (pinned commit 6b74e04) behind the zip's messy-keys driver, NOT the article's bench/reference.rs (absent from the zip). Ports are single AI attempts; opus port uses mmap via FFI and its Rust twin uses unsafe/asm."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/benchmark-keys/string/delete",
+   "requires": [
+    "btree"
+   ],
+   "published": {
+    "unit": "ns/op, median of 7 rounds (5 for web-address keys)",
+    "rust": 749.9,
+    "astra": 361.2,
+    "opus": 452.1,
+    "neon": 1455.9,
+    "kimi": 793.5,
+    "deepseek": 745.7,
+    "m4(MiniMax)": 1239.6,
+    "go": 484.0,
+    "hardware": "cloud VM 4 cores 16 GB Ubuntu 24 (CPU not stated); Blood 0.0.19",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Every B-tree result, test by test')"
+   },
+   "commands": {
+    "rust-original-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-ref-tenant",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "rust-twin-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-astra",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "rust-twin-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-opus",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.19-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-astra",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.19-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-opus",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.19-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-neon",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.19-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-m4",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.19-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-kimi",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.19-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-deepseek",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.22-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-astra",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.22-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-opus",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.22-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-neon",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.22-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-m4",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.22-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-kimi",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.22-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-deepseek",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>",
+   "parity": "stdout from wrap.py = kind,mode,op,threads,n,ops,CHECKSUM,NA (language and ns/op removed); all engines must print the same checksum (kimi and deepseek are KNOWN to differ on web-address keys: the article's finding)",
+   "timing": "internal: wrap.py prints internal_ns_per_op=<x> on stderr (the program times only the operation, 1,048,576 ops, setup excluded). Do not use external time: it includes building the 1M-key tree.",
+   "notes": "'rust-original' is the bbtree crate (pinned commit 6b74e04) behind the zip's messy-keys driver, NOT the article's bench/reference.rs (absent from the zip). Ports are single AI attempts; opus port uses mmap via FFI and its Rust twin uses unsafe/asm."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/benchmark-keys/string/scan64",
+   "requires": [
+    "btree"
+   ],
+   "published": {
+    "unit": "ns/op, median of 7 rounds (5 for web-address keys)",
+    "rust": 1914.2,
+    "astra": 600.0,
+    "opus": 841.6,
+    "neon": 3783.9,
+    "kimi": 899.8,
+    "deepseek": 964.7,
+    "m4(MiniMax)": 1354.9,
+    "go": 1307.3,
+    "hardware": "cloud VM 4 cores 16 GB Ubuntu 24 (CPU not stated); Blood 0.0.19",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Every B-tree result, test by test')"
+   },
+   "commands": {
+    "rust-original-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-ref-tenant",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "rust-twin-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-astra",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "rust-twin-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-twin-opus",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.19-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-astra",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.19-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-opus",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.19-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-neon",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.19-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-m4",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.19-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-kimi",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.19-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-deepseek",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.22-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-astra",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.22-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-opus",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.22-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-neon",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.22-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-m4",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.22-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-kimi",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.22-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-deepseek",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>",
+   "parity": "stdout from wrap.py = kind,mode,op,threads,n,ops,CHECKSUM,NA (language and ns/op removed); all engines must print the same checksum (kimi and deepseek are KNOWN to differ on web-address keys: the article's finding)",
+   "timing": "internal: wrap.py prints internal_ns_per_op=<x> on stderr (the program times only the operation, 1,048,576 ops, setup excluded). Do not use external time: it includes building the 1M-key tree.",
+   "notes": "'rust-original' is the bbtree crate (pinned commit 6b74e04) behind the zip's messy-keys driver, NOT the article's bench/reference.rs (absent from the zip). Ports are single AI attempts; opus port uses mmap via FFI and its Rust twin uses unsafe/asm."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/web-address-keys/string/insert",
+   "requires": [
+    "btree",
+    "btree (BTREE_MESSY=1)"
+   ],
+   "published": {
+    "unit": "ns/op, median of 7 rounds (5 for web-address keys)",
+    "rust": 549.0,
+    "opus": 422.4,
+    "astra": 661.6,
+    "neon": 826.1,
+    "m4(MiniMax)": 1586.1,
+    "hardware": "cloud VM 4 cores 16 GB Ubuntu 24 (CPU not stated); Blood 0.0.19",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Every B-tree result, test by test')"
+   },
+   "commands": {
+    "rust-original-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-ref-url",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.19-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-astra-url",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.19-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-opus-url",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.19-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-neon-url",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.19-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-m4-url",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.19-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-kimi-url",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.19-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-deepseek-url",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.22-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-astra-url",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.22-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-opus-url",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.22-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-neon-url",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.22-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-m4-url",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.22-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-kimi-url",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ],
+    "blood-0.0.22-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-deepseek-url",
+     "-kind",
+     "string",
+     "-op",
+     "insert"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>",
+   "parity": "stdout from wrap.py = kind,mode,op,threads,n,ops,CHECKSUM,NA (language and ns/op removed); all engines must print the same checksum (kimi and deepseek are KNOWN to differ on web-address keys: the article's finding)",
+   "timing": "internal: wrap.py prints internal_ns_per_op=<x> on stderr (the program times only the operation, 1,048,576 ops, setup excluded). Do not use external time: it includes building the 1M-key tree.",
+   "notes": "'rust-original' is the bbtree crate (pinned commit 6b74e04) behind the zip's messy-keys driver, NOT the article's bench/reference.rs (absent from the zip). Ports are single AI attempts; opus port uses mmap via FFI and its Rust twin uses unsafe/asm."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/web-address-keys/string/hit",
+   "requires": [
+    "btree",
+    "btree (BTREE_MESSY=1)"
+   ],
+   "published": {
+    "unit": "ns/op, median of 7 rounds (5 for web-address keys)",
+    "rust": 704.8,
+    "opus": 363.7,
+    "astra": 683.2,
+    "neon": 1057.1,
+    "m4(MiniMax)": 1339.8,
+    "hardware": "cloud VM 4 cores 16 GB Ubuntu 24 (CPU not stated); Blood 0.0.19",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Every B-tree result, test by test')"
+   },
+   "commands": {
+    "rust-original-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-ref-url",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.19-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-astra-url",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.19-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-opus-url",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.19-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-neon-url",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.19-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-m4-url",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.19-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-kimi-url",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.19-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-deepseek-url",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.22-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-astra-url",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.22-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-opus-url",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.22-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-neon-url",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.22-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-m4-url",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.22-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-kimi-url",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ],
+    "blood-0.0.22-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-deepseek-url",
+     "-kind",
+     "string",
+     "-op",
+     "hit"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>",
+   "parity": "stdout from wrap.py = kind,mode,op,threads,n,ops,CHECKSUM,NA (language and ns/op removed); all engines must print the same checksum (kimi and deepseek are KNOWN to differ on web-address keys: the article's finding)",
+   "timing": "internal: wrap.py prints internal_ns_per_op=<x> on stderr (the program times only the operation, 1,048,576 ops, setup excluded). Do not use external time: it includes building the 1M-key tree.",
+   "notes": "'rust-original' is the bbtree crate (pinned commit 6b74e04) behind the zip's messy-keys driver, NOT the article's bench/reference.rs (absent from the zip). Ports are single AI attempts; opus port uses mmap via FFI and its Rust twin uses unsafe/asm."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/web-address-keys/string/miss",
+   "requires": [
+    "btree",
+    "btree (BTREE_MESSY=1)"
+   ],
+   "published": {
+    "unit": "ns/op, median of 7 rounds (5 for web-address keys)",
+    "rust": 339.3,
+    "opus": 182.5,
+    "astra": 371.1,
+    "neon": 702.9,
+    "m4(MiniMax)": 1135.5,
+    "hardware": "cloud VM 4 cores 16 GB Ubuntu 24 (CPU not stated); Blood 0.0.19",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Every B-tree result, test by test')"
+   },
+   "commands": {
+    "rust-original-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-ref-url",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.19-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-astra-url",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.19-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-opus-url",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.19-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-neon-url",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.19-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-m4-url",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.19-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-kimi-url",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.19-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-deepseek-url",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.22-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-astra-url",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.22-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-opus-url",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.22-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-neon-url",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.22-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-m4-url",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.22-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-kimi-url",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ],
+    "blood-0.0.22-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-deepseek-url",
+     "-kind",
+     "string",
+     "-op",
+     "miss"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>",
+   "parity": "stdout from wrap.py = kind,mode,op,threads,n,ops,CHECKSUM,NA (language and ns/op removed); all engines must print the same checksum (kimi and deepseek are KNOWN to differ on web-address keys: the article's finding)",
+   "timing": "internal: wrap.py prints internal_ns_per_op=<x> on stderr (the program times only the operation, 1,048,576 ops, setup excluded). Do not use external time: it includes building the 1M-key tree.",
+   "notes": "'rust-original' is the bbtree crate (pinned commit 6b74e04) behind the zip's messy-keys driver, NOT the article's bench/reference.rs (absent from the zip). Ports are single AI attempts; opus port uses mmap via FFI and its Rust twin uses unsafe/asm."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/web-address-keys/string/batch",
+   "requires": [
+    "btree",
+    "btree (BTREE_MESSY=1)"
+   ],
+   "published": {
+    "unit": "ns/op, median of 7 rounds (5 for web-address keys)",
+    "rust": 222.0,
+    "opus": 165.6,
+    "astra": 470.9,
+    "neon": 767.5,
+    "m4(MiniMax)": 1106.5,
+    "hardware": "cloud VM 4 cores 16 GB Ubuntu 24 (CPU not stated); Blood 0.0.19",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Every B-tree result, test by test')"
+   },
+   "commands": {
+    "rust-original-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-ref-url",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.19-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-astra-url",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.19-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-opus-url",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.19-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-neon-url",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.19-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-m4-url",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.19-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-kimi-url",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.19-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-deepseek-url",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.22-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-astra-url",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.22-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-opus-url",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.22-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-neon-url",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.22-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-m4-url",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.22-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-kimi-url",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ],
+    "blood-0.0.22-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-deepseek-url",
+     "-kind",
+     "string",
+     "-op",
+     "batch"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>",
+   "parity": "stdout from wrap.py = kind,mode,op,threads,n,ops,CHECKSUM,NA (language and ns/op removed); all engines must print the same checksum (kimi and deepseek are KNOWN to differ on web-address keys: the article's finding)",
+   "timing": "internal: wrap.py prints internal_ns_per_op=<x> on stderr (the program times only the operation, 1,048,576 ops, setup excluded). Do not use external time: it includes building the 1M-key tree.",
+   "notes": "'rust-original' is the bbtree crate (pinned commit 6b74e04) behind the zip's messy-keys driver, NOT the article's bench/reference.rs (absent from the zip). Ports are single AI attempts; opus port uses mmap via FFI and its Rust twin uses unsafe/asm."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/web-address-keys/string/delete",
+   "requires": [
+    "btree",
+    "btree (BTREE_MESSY=1)"
+   ],
+   "published": {
+    "unit": "ns/op, median of 7 rounds (5 for web-address keys)",
+    "rust": 783.7,
+    "opus": 430.2,
+    "astra": 657.5,
+    "neon": 1481.7,
+    "m4(MiniMax)": 1078.7,
+    "hardware": "cloud VM 4 cores 16 GB Ubuntu 24 (CPU not stated); Blood 0.0.19",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Every B-tree result, test by test')"
+   },
+   "commands": {
+    "rust-original-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-ref-url",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.19-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-astra-url",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.19-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-opus-url",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.19-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-neon-url",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.19-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-m4-url",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.19-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-kimi-url",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.19-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-deepseek-url",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.22-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-astra-url",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.22-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-opus-url",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.22-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-neon-url",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.22-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-m4-url",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.22-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-kimi-url",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ],
+    "blood-0.0.22-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-deepseek-url",
+     "-kind",
+     "string",
+     "-op",
+     "delete"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>",
+   "parity": "stdout from wrap.py = kind,mode,op,threads,n,ops,CHECKSUM,NA (language and ns/op removed); all engines must print the same checksum (kimi and deepseek are KNOWN to differ on web-address keys: the article's finding)",
+   "timing": "internal: wrap.py prints internal_ns_per_op=<x> on stderr (the program times only the operation, 1,048,576 ops, setup excluded). Do not use external time: it includes building the 1M-key tree.",
+   "notes": "'rust-original' is the bbtree crate (pinned commit 6b74e04) behind the zip's messy-keys driver, NOT the article's bench/reference.rs (absent from the zip). Ports are single AI attempts; opus port uses mmap via FFI and its Rust twin uses unsafe/asm."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/web-address-keys/string/scan64",
+   "requires": [
+    "btree",
+    "btree (BTREE_MESSY=1)"
+   ],
+   "published": {
+    "unit": "ns/op, median of 7 rounds (5 for web-address keys)",
+    "rust": 2261.8,
+    "opus": 1040.8,
+    "astra": 5902.1,
+    "neon": 4221.0,
+    "m4(MiniMax)": 1713.9,
+    "hardware": "cloud VM 4 cores 16 GB Ubuntu 24 (CPU not stated); Blood 0.0.19",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Every B-tree result, test by test')"
+   },
+   "commands": {
+    "rust-original-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/rust-ref-url",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.19-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-astra-url",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.19-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-opus-url",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.19-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-neon-url",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.19-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-m4-url",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.19-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-kimi-url",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.19-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.19-deepseek-url",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.22-astra": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-astra-url",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.22-opus": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-opus-url",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.22-neon": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-neon-url",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.22-m4": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-m4-url",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.22-kimi": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-kimi-url",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ],
+    "blood-0.0.22-deepseek": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "csv",
+     "@btree/bin/blood-0.0.22-deepseek-url",
+     "-kind",
+     "string",
+     "-op",
+     "scan64"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>",
+   "parity": "stdout from wrap.py = kind,mode,op,threads,n,ops,CHECKSUM,NA (language and ns/op removed); all engines must print the same checksum (kimi and deepseek are KNOWN to differ on web-address keys: the article's finding)",
+   "timing": "internal: wrap.py prints internal_ns_per_op=<x> on stderr (the program times only the operation, 1,048,576 ops, setup excluded). Do not use external time: it includes building the 1M-key tree.",
+   "notes": "'rust-original' is the bbtree crate (pinned commit 6b74e04) behind the zip's messy-keys driver, NOT the article's bench/reference.rs (absent from the zip). Ports are single AI attempts; opus port uses mmap via FFI and its Rust twin uses unsafe/asm."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/summary-headline",
+   "requires": [],
+   "commands": {},
+   "cwd": ".",
+   "published": {
+    "speed_vs_rust_original_numbers_text": {
+     "astra": [
+      1.98,
+      2.43
+     ],
+     "opus_5.6": [
+      1.06,
+      1.62
+     ],
+     "minimax_m4": [
+      0.55,
+      0.45
+     ],
+     "gemini_neon": [
+      0.46,
+      0.46
+     ],
+     "kimi_k3.1": [
+      0.41,
+      0.7
+     ],
+     "deepseek_v4.1": [
+      0.34,
+      1.09
+     ]
+    },
+    "same_design_rust_twin_speedup_over_original": {
+     "opus": {
+      "blood": 1.3,
+      "rust": 1.4
+     },
+     "astra": {
+      "blood": 2.2,
+      "rust": 2.7
+     }
+    },
+    "astra_blood_vs_twin": "Blood about 15% faster on numbers; Rust 1.8x faster on text",
+    "go_port_vs_original": "about 1.2x faster on average",
+    "web_address_average_vs_rust": {
+     "opus": 1.71,
+     "astra": 0.74,
+     "neon": 0.51,
+     "minimax": 0.47
+    }
+   },
+   "parity": "n/a",
+   "timing": "derive: geometric mean of rust_ns/engine_ns over the 6 ops per key kind, from the per-op workloads above",
+   "notes": "Aggregation method is not stated by the author; 'average speed' assumed geometric mean: not confirmed."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/one-line-edit-check/opus",
+   "requires": [
+    "btree"
+   ],
+   "published": {
+    "unit": "s, middle of seven edits",
+    "blood_s": 0.03,
+    "rust_twin_s": 0.15,
+    "rust_profile": "check; build = cargo --release fat LTO 1 CGU target-cpu=x86-64-v3 (twin's .cargo/config.toml)",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Build and check times'); edited file and edit not stated"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "python3",
+     "-I",
+     "@../tools/edit_cycle.py",
+     "--src",
+     "@btree/p-0.0.19-opus",
+     "--file",
+     "main.blood",
+     "--lang",
+     "blood",
+     "--reps",
+     "7",
+     "--",
+     "@../tools/with_blood.sh",
+     "0.0.19",
+     "blood",
+     "check"
+    ],
+    "blood-0.0.22": [
+     "python3",
+     "-I",
+     "@../tools/edit_cycle.py",
+     "--src",
+     "@btree/p-0.0.22-opus",
+     "--file",
+     "main.blood",
+     "--lang",
+     "blood",
+     "--reps",
+     "7",
+     "--",
+     "@../tools/with_blood.sh",
+     "0.0.22",
+     "blood",
+     "check"
+    ],
+    "cargo-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/edit_cycle.py",
+     "--src",
+     "@btree/zip/blood-benchmarks/rust-twins/opus",
+     "--file",
+     "src/main.rs",
+     "--lang",
+     "rust",
+     "--reps",
+     "7",
+     "--",
+     "@../tools/with_blood.sh",
+     "0.0.22",
+     "cargo",
+     "check"
+    ]
+   },
+   "cwd": ".",
+   "parity": "exit code 0 only",
+   "timing": "internal: stdout JSON median_s of 7 edits (the author used 'middle of seven edits' = median)",
+   "notes": "Not the author's edit. Cold first call untimed. Rust twin crate is cargo build in a copy under the zip folder."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/one-line-edit-build/opus",
+   "requires": [
+    "btree"
+   ],
+   "published": {
+    "unit": "s, middle of seven edits",
+    "blood_s": 2.01,
+    "rust_twin_s": 6.12,
+    "rust_profile": "check; build = cargo --release fat LTO 1 CGU target-cpu=x86-64-v3 (twin's .cargo/config.toml)",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Build and check times'); edited file and edit not stated"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "python3",
+     "-I",
+     "@../tools/edit_cycle.py",
+     "--src",
+     "@btree/p-0.0.19-opus",
+     "--file",
+     "main.blood",
+     "--lang",
+     "blood",
+     "--reps",
+     "7",
+     "--",
+     "@../tools/with_blood.sh",
+     "0.0.19",
+     "blood",
+     "build",
+     "--release",
+     "-o",
+     "zz.out"
+    ],
+    "blood-0.0.22": [
+     "python3",
+     "-I",
+     "@../tools/edit_cycle.py",
+     "--src",
+     "@btree/p-0.0.22-opus",
+     "--file",
+     "main.blood",
+     "--lang",
+     "blood",
+     "--reps",
+     "7",
+     "--",
+     "@../tools/with_blood.sh",
+     "0.0.22",
+     "blood",
+     "build",
+     "--release",
+     "-o",
+     "zz.out"
+    ],
+    "cargo-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/edit_cycle.py",
+     "--src",
+     "@btree/zip/blood-benchmarks/rust-twins/opus",
+     "--file",
+     "src/main.rs",
+     "--lang",
+     "rust",
+     "--reps",
+     "7",
+     "--",
+     "@../tools/with_blood.sh",
+     "0.0.22",
+     "cargo",
+     "build",
+     "--release"
+    ]
+   },
+   "cwd": ".",
+   "parity": "exit code 0 only",
+   "timing": "internal: stdout JSON median_s of 7 edits (the author used 'middle of seven edits' = median)",
+   "notes": "Not the author's edit. Cold first call untimed. Rust twin crate is cargo build in a copy under the zip folder."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/one-line-edit-check/astra",
+   "requires": [
+    "btree"
+   ],
+   "published": {
+    "unit": "s, middle of seven edits",
+    "blood_s": 0.03,
+    "rust_twin_s": 0.14,
+    "rust_profile": "check; build = cargo --release fat LTO 1 CGU target-cpu=x86-64-v3 (twin's .cargo/config.toml)",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Build and check times'); edited file and edit not stated"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "python3",
+     "-I",
+     "@../tools/edit_cycle.py",
+     "--src",
+     "@btree/p-0.0.19-astra",
+     "--file",
+     "main.blood",
+     "--lang",
+     "blood",
+     "--reps",
+     "7",
+     "--",
+     "@../tools/with_blood.sh",
+     "0.0.19",
+     "blood",
+     "check"
+    ],
+    "blood-0.0.22": [
+     "python3",
+     "-I",
+     "@../tools/edit_cycle.py",
+     "--src",
+     "@btree/p-0.0.22-astra",
+     "--file",
+     "main.blood",
+     "--lang",
+     "blood",
+     "--reps",
+     "7",
+     "--",
+     "@../tools/with_blood.sh",
+     "0.0.22",
+     "blood",
+     "check"
+    ],
+    "cargo-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/edit_cycle.py",
+     "--src",
+     "@btree/zip/blood-benchmarks/rust-twins/astra",
+     "--file",
+     "src/main.rs",
+     "--lang",
+     "rust",
+     "--reps",
+     "7",
+     "--",
+     "@../tools/with_blood.sh",
+     "0.0.22",
+     "cargo",
+     "check"
+    ]
+   },
+   "cwd": ".",
+   "parity": "exit code 0 only",
+   "timing": "internal: stdout JSON median_s of 7 edits (the author used 'middle of seven edits' = median)",
+   "notes": "Not the author's edit. Cold first call untimed. Rust twin crate is cargo build in a copy under the zip folder."
+  },
+  {
+   "item": "btree",
+   "workload": "btree/one-line-edit-build/astra",
+   "requires": [
+    "btree"
+   ],
+   "published": {
+    "unit": "s, middle of seven edits",
+    "blood_s": 2.41,
+    "rust_twin_s": 6.4,
+    "rust_profile": "check; build = cargo --release fat LTO 1 CGU target-cpu=x86-64-v3 (twin's .cargo/config.toml)",
+    "source": "https://news.sulat.com/2026/12/23/blood-compiler/ ('Build and check times'); edited file and edit not stated"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "python3",
+     "-I",
+     "@../tools/edit_cycle.py",
+     "--src",
+     "@btree/p-0.0.19-astra",
+     "--file",
+     "main.blood",
+     "--lang",
+     "blood",
+     "--reps",
+     "7",
+     "--",
+     "@../tools/with_blood.sh",
+     "0.0.19",
+     "blood",
+     "build",
+     "--release",
+     "-o",
+     "zz.out"
+    ],
+    "blood-0.0.22": [
+     "python3",
+     "-I",
+     "@../tools/edit_cycle.py",
+     "--src",
+     "@btree/p-0.0.22-astra",
+     "--file",
+     "main.blood",
+     "--lang",
+     "blood",
+     "--reps",
+     "7",
+     "--",
+     "@../tools/with_blood.sh",
+     "0.0.22",
+     "blood",
+     "build",
+     "--release",
+     "-o",
+     "zz.out"
+    ],
+    "cargo-1.100.1": [
+     "python3",
+     "-I",
+     "@../tools/edit_cycle.py",
+     "--src",
+     "@btree/zip/blood-benchmarks/rust-twins/astra",
+     "--file",
+     "src/main.rs",
+     "--lang",
+     "rust",
+     "--reps",
+     "7",
+     "--",
+     "@../tools/with_blood.sh",
+     "0.0.22",
+     "cargo",
+     "build",
+     "--release"
+    ]
+   },
+   "cwd": ".",
+   "parity": "exit code 0 only",
+   "timing": "internal: stdout JSON median_s of 7 edits (the author used 'middle of seven edits' = median)",
+   "notes": "Not the author's edit. Cold first call untimed. Rust twin crate is cargo build in a copy under the zip folder."
+  },
+  {
+   "item": "wasm",
+   "workload": "wasm/size six kernels (opt 3 vs opt z)",
+   "requires": [
+    "wasm",
+    "wasm-clang"
+   ],
+   "published": {
+    "unit": "bytes",
+    "default_speed_build": {
+     "blood_raw": 228558,
+     "rust_raw": 255238,
+     "blood_gzip": 70195,
+     "rust_gzip": 95585
+    },
+    "size_build_opt_z": {
+     "blood_raw": 154361,
+     "rust_raw": 200803,
+     "blood_gzip": 56040,
+     "rust_gzip": 74777
+    },
+    "size_build_plus_wasm_opt_Oz": {
+     "blood_raw": 140377,
+     "rust_raw": 175300,
+     "blood_gzip": 52093,
+     "rust_gzip": 71464,
+     "reproduced_here": "NO: Binaryen 132 not fetched"
+    },
+    "claim": "Blood 25% to 27% smaller after gzip; 1.36x headline",
+    "measured": "2026-12-22, Blood 0.0.18 (no tag exists; 0.0.19 is the nearest), Rust 1.100.1, Apple gzip 487.0.1 on macOS, clang-23",
+    "source": "https://github.com/anomalyco/blood/blob/main/bench/wasm/README.md#size"
+   },
+   "commands": {
+    "sizes": [
+     "python3",
+     "-I",
+     "@../tools/size_report.py",
+     "blood-0.0.19-speed=@wasm/out/blood-0.0.19-speed.wasm",
+     "blood-0.0.19-size=@wasm/out/blood-0.0.19-size.wasm",
+     "blood-0.0.22-speed=@wasm/out/blood-0.0.22-speed.wasm",
+     "blood-0.0.22-size=@wasm/out/blood-0.0.22-size.wasm",
+     "rust-speed=@wasm/out/rust-speed.wasm",
+     "rust-size=@wasm/out/rust-size.wasm"
+    ]
+   },
+   "cwd": ".",
+   "parity": "deterministic JSON of sizes: compare directly; rerun twice to confirm byte-identical builds",
+   "timing": "none (sizes)",
+   "notes": "Blood side compiled with clang 19.1.1 (not clang-23) so code size may differ. Rust 1.100.1 matches. Rust build uses repo Cargo.lock and the repo's .cargo/config.toml (+simd128). Sizes are of the exact files the sizes README measured only if the whole six-kernel module builds on 0.0.19/0.0.22: check setup BUILD_LOG."
+  },
+  {
+   "item": "wasm",
+   "workload": "wasm/speed duel (optional, needs node)",
+   "requires": [
+    "wasm",
+    "wasm-clang",
+    "node"
+   ],
+   "published": {
+    "claim": "none: README says 'Speed numbers are left out until they are measured again'"
+   },
+   "commands": {
+    "node-v8-0.0.22": [
+     "@tools/node-v26.14.0-linux-x64/bin/node",
+     "@wasm/blood-src-0.0.22/bench/wasm/run.mjs",
+     "--blood",
+     "@wasm/out/blood-0.0.22-speed.wasm",
+     "--rust",
+     "@wasm/out/rust-speed.wasm"
+    ]
+   },
+   "cwd": "wasm/blood-src-0.0.22/bench/wasm",
+   "parity": "run.mjs refuses to print unless all 11 gates pass (checksums, no imports, ABBA, liveness); exit code 0",
+   "timing": "internal: run.mjs writes out/wasm-duel-node-v8.json and its own ABBA timing; do not wrap",
+   "notes": "Run once, reading its JSON; no published number to compare. Bun (the author's other runtime) not available."
+  },
+  {
+   "item": "bloodlab",
+   "workload": "replay-verify 98 s game x1000",
+   "requires": [
+    "bloodlab"
+   ],
+   "published": {
+    "unit": "ms per replay, median of 7 rounds of 1,000 repeats, target x86-64-v3",
+    "blood_0.0.20_ms": 3.95,
+    "rust_overflow_checks_yes_ms": 3.98,
+    "rust_default_ms": 4.55,
+    "hardware": "not stated",
+    "source": "https://github.com/lucaswilliameufrasio/blood-lab README 'Medicoes' (Rust 1.100.1)"
+   },
+   "commands": {
+    "blood-0.0.19": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "simbench",
+     "@bloodlab/bin/simbench-0.0.19",
+     "@bloodlab/src/bench/partida.bin",
+     "2219885267",
+     "1000"
+    ],
+    "blood-0.0.21": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "simbench",
+     "@bloodlab/bin/simbench-0.0.21",
+     "@bloodlab/src/bench/partida.bin",
+     "2219885267",
+     "1000"
+    ],
+    "blood-0.0.22": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "simbench",
+     "@bloodlab/bin/simbench-0.0.22",
+     "@bloodlab/src/bench/partida.bin",
+     "2219885267",
+     "1000"
+    ],
+    "rust-1.100.1-default": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "simbench",
+     "@bloodlab/bin/simrs-default",
+     "@bloodlab/src/bench/partida.bin",
+     "2219885267",
+     "1000"
+    ],
+    "rust-1.100.1-overflow-checks": [
+     "python3",
+     "-I",
+     "@../tools/wrap.py",
+     "simbench",
+     "@bloodlab/bin/simrs-overflow",
+     "@bloodlab/src/bench/partida.bin",
+     "2219885267",
+     "1000"
+    ]
+   },
+   "cwd": ".",
+   "pin_hint": "taskset -c <one cpu>",
+   "parity": "stdout = 'sum=<N>' (score+ticks summed over 1000 replays): must match across engines",
+   "timing": "internal: wrap.py prints internal_ns= (the program's own mean per replay, resolution 1 microsecond so ~0.03% of 3.95 ms); external wall time of the 1000 repeats is also usable",
+   "notes": "The seed 2219885267 is the content of bench/partida.seed. Blood build flags not stated: --release assumed. Repo targets Blood 0.0.21 syntax; 0.0.19 may not compile it."
+  },
+  {
+   "item": "bloodlab",
+   "workload": "game wasm size",
+   "requires": [
+    "bloodlab",
+    "wasm-clang"
+   ],
+   "published": {
+    "unit": "bytes",
+    "blood_raw": "7.8 KB",
+    "blood_gzip": "3.4 KB",
+    "rust_std_raw": "21.9 KB",
+    "rust_std_gzip": "9.7 KB",
+    "source": "same README, 'WASM' table; Blood 0.0.20"
+   },
+   "commands": {
+    "sizes": [
+     "python3",
+     "-I",
+     "@../tools/size_report.py",
+     "blood-0.0.19=@bloodlab/bin/game-0.0.19.wasm",
+     "blood-0.0.21=@bloodlab/bin/game-0.0.21.wasm",
+     "blood-0.0.22=@bloodlab/bin/game-0.0.22.wasm",
+     "rust-std=@bloodlab/bin/simrs.wasm"
+    ]
+   },
+   "cwd": ".",
+   "parity": "deterministic JSON",
+   "timing": "none (sizes)",
+   "notes": "Rust file is the bench crate's cdylib (replay only), the author's 'Rust (com std)'; whether it is the same crate/flags is not confirmed."
+  },
+  {
+   "item": "receipts",
+   "workload": "incremental check 500 functions",
+   "requires": [
+    "receipts"
+   ],
+   "published": {
+    "unit": "s, median of 3",
+    "cold_full_check": 0.2338,
+    "warm_incremental_check": 0.056,
+    "speedup": 4.2,
+    "hardware": "macOS 26.6.2 arm64, Blood 0.0.20",
+    "source": "https://github.com/Folch/blood-receipts receipts/001-incremental-check-latency.md"
+   },
+   "commands": {
+    "blood-0.0.19-r3": [
+     "@../tools/receipts_run.sh",
+     "0.0.19",
+     "500",
+     "3"
+    ],
+    "blood-0.0.19-r11": [
+     "@../tools/receipts_run.sh",
+     "0.0.19",
+     "500",
+     "11"
+    ],
+    "blood-0.0.22-r3": [
+     "@../tools/receipts_run.sh",
+     "0.0.22",
+     "500",
+     "3"
+    ],
+    "blood-0.0.22-r11": [
+     "@../tools/receipts_run.sh",
+     "0.0.22",
+     "500",
+     "11"
+    ]
+   },
+   "cwd": ".",
+   "parity": "exit code 0 only (stdout is JSON of the timings)",
+   "timing": "internal: stdout JSON full_check_cold_s (median) and incremental_check_warm_s (median); r3 = the author's protocol, r11 = more repetitions",
+   "notes": "Fresh synthetic project per call (the author's script cannot be re-run on the same folder). The first incremental rep is near-cold by the author's own note."
+  },
+  {
+   "item": "receipts",
+   "workload": "incremental check 2000 functions",
+   "requires": [
+    "receipts"
+   ],
+   "published": {
+    "unit": "s, median of 3",
+    "cold_full_check": 0.2751,
+    "warm_incremental_check": 0.1112,
+    "speedup": 2.5,
+    "hardware": "macOS 26.6.2 arm64, Blood 0.0.20",
+    "source": "https://github.com/Folch/blood-receipts receipts/001-incremental-check-latency.md"
+   },
+   "commands": {
+    "blood-0.0.19-r3": [
+     "@../tools/receipts_run.sh",
+     "0.0.19",
+     "2000",
+     "3"
+    ],
+    "blood-0.0.19-r11": [
+     "@../tools/receipts_run.sh",
+     "0.0.19",
+     "2000",
+     "11"
+    ],
+    "blood-0.0.22-r3": [
+     "@../tools/receipts_run.sh",
+     "0.0.22",
+     "2000",
+     "3"
+    ],
+    "blood-0.0.22-r11": [
+     "@../tools/receipts_run.sh",
+     "0.0.22",
+     "2000",
+     "11"
+    ]
+   },
+   "cwd": ".",
+   "parity": "exit code 0 only (stdout is JSON of the timings)",
+   "timing": "internal: stdout JSON full_check_cold_s (median) and incremental_check_warm_s (median); r3 = the author's protocol, r11 = more repetitions",
+   "notes": "Fresh synthetic project per call (the author's script cannot be re-run on the same folder). The first incremental rep is near-cold by the author's own note."
+  }
+ ]
+}

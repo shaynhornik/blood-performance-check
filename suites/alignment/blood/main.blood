@@ -1,0 +1,74 @@
+/// What a float array's starting address costs a four-accumulator 8-lane FMA dot product.
+/// The same program as c/ and rust/ beside it (usage and output: see c/dotbench.c).
+/// Blood cannot print an address, so the harness reads where its blocks land from outside.
+namespace dotbench
+
+priv const COLS: u64 = 288
+
+@inline
+priv fn dot(a: [f32], b: [f32]) -> f32 requires a.len() == b.len() {
+    let n = a.len()
+    let s0 = std.simd.f32x8.splat(0.0)
+    let s1 = std.simd.f32x8.splat(0.0)
+    let s2 = std.simd.f32x8.splat(0.0)
+    let s3 = std.simd.f32x8.splat(0.0)
+    let i: u64 = 0
+    while i + 32 <= n {
+        s0 = std.simd.f32x8.fma(std.simd.f32x8.load_slice(a, i), std.simd.f32x8.load_slice(b, i), s0)
+        s1 = std.simd.f32x8.fma(std.simd.f32x8.load_slice(a, i + 8), std.simd.f32x8.load_slice(b, i + 8), s1)
+        s2 = std.simd.f32x8.fma(std.simd.f32x8.load_slice(a, i + 16), std.simd.f32x8.load_slice(b, i + 16), s2)
+        s3 = std.simd.f32x8.fma(std.simd.f32x8.load_slice(a, i + 24), std.simd.f32x8.load_slice(b, i + 24), s3)
+        i = i + 32
+    }
+    let v = std.simd.f32x8.to_array(std.simd.f32x8.add(std.simd.f32x8.add(s0, s1), std.simd.f32x8.add(s2, s3)))
+    ((v[0] + v[4]) + (v[2] + v[6])) + ((v[1] + v[5]) + (v[3] + v[7]))
+}
+
+@inline(never)
+priv fn pass(mut out: [f32], a: [f32], b: [f32], mv: bool) -> f32 {
+    if !mv { return dot(a, b) }
+    let cols = b.len()
+    let rows = a.len() / cols
+    for r in 0..rows { out[r] = dot(a[r * cols..(r + 1) * cols], b) }
+    out[rows - 1]
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
+    let args = std.os.args()
+    if args.len() < 5 {
+        std.sys.Stdio.write_out("usage: dotbench KERNEL FLOATS REPS ROUNDS SHIFT\n")?
+        return
+    }
+    let mv = args[0] == "mv"
+    let n: u64 = std.num.parse_u64(args[1]) ?? 0
+    let reps: u64 = std.num.parse_u64(args[2]) ?? 0
+    let rounds: u64 = std.num.parse_u64(args[3]) ?? 0
+    let shift: u64 = std.num.parse_u64(args[4]) ?? 0
+    let nb = if mv { COLS } else { n }
+    let out: Vec<f32> = [0.0f32 for _ in 0..n / COLS + 1024]
+    let a: Vec<f32> = [((i % 61).to_f32() - 30.0) / 64.0 for i in 0..n + 1040]
+    let b: Vec<f32> = [((i % 53).to_f32() - 26.0) / 64.0 for i in 0..nb + 1040]
+    let took: Vec<u64> = [0u64 for _ in 0..rounds * 256]
+    let acc: f32 = 0.0
+    for r in 0..rounds {
+        for c in 0..256u64 {
+            let k = (c * 97 + r * 31) % 256
+            let oa = k / 16
+            let ob = k % 16 + shift
+            acc = acc + pass(mut out, a[oa..oa + n], b[ob..ob + nb.black_box()], mv)
+            let t = std.perf.now_ns()
+            for _ in 0..reps {
+                let pa = oa.black_box()
+                let pb = ob.black_box()
+                acc = acc + pass(mut out, a[pa..pa + n], b[pb..pb + nb.black_box()], mv)
+            }
+            took[r * 256 + k] = std.perf.now_ns() - t
+        }
+    }
+    let text = "base ? ?\n"
+    for r in 0..rounds {
+        for k in 0..256u64 { text.push("$r ${k / 16} ${k % 16} ${took[r * 256 + k]}\n") }
+    }
+    text.push("sum ${std.f32.to_bits(acc)}\n")
+    std.sys.Stdio.write_out(text)?
+}

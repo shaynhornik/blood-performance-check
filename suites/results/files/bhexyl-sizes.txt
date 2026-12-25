@@ -1,0 +1,7 @@
+total 2420
+-rwxrwxr-x 1 user user 536672 Dec 24 22:55 bhexyl-fast-0.0.19
+-rwxrwxr-x 1 user user 563328 Dec 24 22:55 bhexyl-fast-0.0.22
+-rwxrwxr-x 1 user user 356656 Dec 24 22:55 bhexyl-z-0.0.19
+-rwxrwxr-x 1 user user 392896 Dec 24 22:55 bhexyl-z-0.0.22
+-rwxrwxr-x 1 user user 537176 Dec 24 22:55 hexyl-idiomatic
+-rwxrwxr-x 1 user user  76472 Dec 24 22:55 hexyl-nostd

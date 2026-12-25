@@ -1,0 +1,567 @@
+=== cli set-up 2026-12-25 01:29:18
+3638464 efa28f637357cd9af21f67e428d267ec9887e7a383d1a2cb0aba890c62db84fa bin/blood-0.0.22/bjq  bjq 0.1.2
+1379520 72716f8dd206ae4776374cfd142d16d56259f8ec3e0772a0d240add595402ba2 bin/blood-0.0.22/bsed  bsed 0.1.0
+968640 0413e07dad77b8da5e65e2e9d98d749ba1b150456c9397a703126c15e75f9d7d bin/blood-0.0.22/bsort  bsort 0.1.1
+969280 657a460a5823196a5e12853ba9877eb2892d8e847af153d2266b05467fa47e26 bin/blood-0.0.22/bwc  bwc 0.1.0
+7430696 b1fe8360681a197163ec049b556912dfa7d6a9413d89f0e658ef348dfe717736 bin/rival/jaq-3.2.0  jaq 3.2.0
+5257872 be2fbcdd985161603bfa268c7647eec670b9e94374f0e972da708d7de670a8fb bin/rival/rg-14.1.0  ripgrep 14.1.0
+31134872 dee936d0ffba70f3a52c28b32bcc4accf57b2ce6b37dc847ab15746f16aad2b1 bin/rival/rg-16.0.0  ripgrep 16.0.0
+3875624 79352678895e68f6c9fee11eb4853bb8fdf388ddebf393516a93fd5714252d37 bin/rival/rg-16.0.0-lto  ripgrep 16.0.0
+3899472 580318fa758fcebe6b2a019db18e0603c2b3e8d19ee6251425e6beae15964134 bin/rival/rg-16.0.0-lto-native  ripgrep 16.0.0
+5220648 a60f4ad2206cb0234c077d9789231fd8a0f9895ff2e2dbbb3d2c944dc14b2613 bin/rival/rg-16.0.0-musl  ripgrep 16.0.0 (rev 669cb4c755)
+2369712 95fccdaeb082f468621d766722e2c7179274c57ac08287b1b51a3c2104a26370 bin/rival/sd-1.0.0  sd 1.0.0
+--- system tools vs receipts
+grep: /bin/grep identical to the receipt's binary (grep (GNU grep) 3.11)
+sed: /bin/sed identical to the receipt's binary (/bin/sed (GNU sed) 4.9)
+sort: /bin/sort identical to the receipt's binary (sort (GNU coreutils) 9.4)
+diff: /bin/diff identical to the receipt's binary (diff (GNU diffutils) 3.10)
+mawk: /bin/mawk identical to the receipt's binary (mawk 1.3.4 20240123)
+gawk: /bin/gawk identical to the receipt's binary (GNU Awk 5.2.1, API 3.2, PMA Avon 8-g1, (GNU MPFR 4.2.1, GNU MP 6.3.0))
+jq: /bin/jq DIFFERS from the receipt's binary (jq-1.7) sha eee6f2ae7194cf9ea6d8fbfb7132a1556bb54ed19b21f89e2f1de8a2452eec85
+git: /bin/git DIFFERS from the receipt's binary (git version 2.43.0) sha 2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a
+wc: /bin/wc identical to the receipt's binary (wc (GNU coreutils) 9.4)
+du: /bin/du identical to the receipt's binary (du (GNU coreutils) 9.4)
+sha256sum: /bin/sha256sum identical to the receipt's binary (sha256sum (GNU coreutils) 9.4)
+--- compiler tree
+compiler tree: 2113 files, 79887877 bytes
+=== fair_image set-up
+48 bin/sizes.txt
+=== cli, threads allowed 2026-12-25 01:37:55 load average: 2.22, 2.81, 2.14
+
+cli | bgrep-supp/compiler_pub_fn_mt   load 2.03   outputs identical   published: Blood 13.508 ms, rival 14.455 ms, 1.07x
+  blood-0.0.19                           14.45 ms  CV 10.9%   1.70x (1.65-1.79) rg-14.1.0   1.83x (1.77-1.91) rg-16.0.0   1.77x (1.71-1.87) rg-16.0.0-lto   1.78x (1.74-1.88) rg-16.0.0-lto-native   1.78x (1.71-1.90) rg-16.0.0-musl   3.31x (3.23-3.54) rg-14.1.0-j1
+  blood-0.0.22                           14.44 ms  CV  8.4%   1.70x (1.63-1.74) rg-14.1.0   1.83x (1.75-1.87) rg-16.0.0   1.77x (1.70-1.81) rg-16.0.0-lto   1.78x (1.72-1.83) rg-16.0.0-lto-native   1.78x (1.71-1.84) rg-16.0.0-musl   3.31x (3.22-3.48) rg-14.1.0-j1
+  rg-14.1.0                              24.57 ms  CV  5.7%
+  rg-16.0.0                              26.41 ms  CV  5.4%
+  rg-16.0.0-lto                          25.56 ms  CV  4.2%
+  rg-16.0.0-lto-native                   25.73 ms  CV  9.2%
+  rg-16.0.0-musl                         25.66 ms  CV  5.1%
+  blood-0.0.22-j1                        30.26 ms  CV  8.2%   0.81x (0.79-0.83) rg-14.1.0   0.87x (0.84-0.90) rg-16.0.0   0.84x (0.82-0.87) rg-16.0.0-lto   0.85x (0.83-0.88) rg-16.0.0-lto-native   0.85x (0.82-0.88) rg-16.0.0-musl   1.58x (1.55-1.67) rg-14.1.0-j1
+  blood-0.0.19-j1                        29.50 ms  CV 11.5%   0.83x (0.81-0.88) rg-14.1.0   0.90x (0.86-0.95) rg-16.0.0   0.87x (0.83-0.92) rg-16.0.0-lto   0.87x (0.85-0.93) rg-16.0.0-lto-native   0.87x (0.83-0.93) rg-16.0.0-musl   1.62x (1.60-1.72) rg-14.1.0-j1
+  rg-14.1.0-j1                           47.78 ms  CV  7.3%
+
+cli | bgrep-supp/compiler_lineage_mt   load 2.43   outputs identical   published: Blood 11.375 ms, rival 12.619 ms, 1.109x
+  blood-0.0.19                           13.34 ms  CV 11.9%   0.78x (0.74-0.82) rg-14.1.0   0.78x (0.74-0.82) rg-16.0.0   0.78x (0.74-0.81) rg-16.0.0-lto   0.76x (0.72-0.79) rg-16.0.0-lto-native   0.84x (0.79-0.86) rg-16.0.0-musl   2.88x (2.78-2.95) rg-14.1.0-j1
+  blood-0.0.22                           13.40 ms  CV  8.1%   0.78x (0.73-0.81) rg-14.1.0   0.78x (0.74-0.81) rg-16.0.0   0.77x (0.74-0.80) rg-16.0.0-lto   0.75x (0.71-0.80) rg-16.0.0-lto-native   0.83x (0.78-0.86) rg-16.0.0-musl   2.87x (2.73-2.96) rg-14.1.0-j1
+  rg-14.1.0                              10.39 ms  CV  8.9%
+  rg-16.0.0                              10.40 ms  CV  8.2%
+  rg-16.0.0-lto                          10.36 ms  CV  7.5%
+  rg-16.0.0-lto-native                   10.07 ms  CV  6.7%
+  rg-16.0.0-musl                         11.17 ms  CV  5.4%
+  blood-0.0.22-j1                        28.56 ms  CV  6.7%   0.36x (0.35-0.38) rg-14.1.0   0.36x (0.35-0.38) rg-16.0.0   0.36x (0.35-0.38) rg-16.0.0-lto   0.35x (0.34-0.37) rg-16.0.0-lto-native   0.39x (0.37-0.40) rg-16.0.0-musl   1.35x (1.33-1.37) rg-14.1.0-j1
+  blood-0.0.19-j1                        28.22 ms  CV  6.9%   0.37x (0.36-0.39) rg-14.1.0   0.37x (0.36-0.39) rg-16.0.0   0.37x (0.36-0.39) rg-16.0.0-lto   0.36x (0.35-0.38) rg-16.0.0-lto-native   0.40x (0.38-0.41) rg-16.0.0-musl   1.36x (1.34-1.39) rg-14.1.0-j1
+  rg-14.1.0-j1                           38.46 ms  CV  4.9%
+
+cli | bgrep-supp/compiler_rare_mt   load 3.68   outputs identical   published: Blood 11.98 ms, rival 12.677 ms, 1.058x
+  blood-0.0.19                           11.62 ms  CV  9.1%   0.78x (0.74-0.82) rg-14.1.0   0.77x (0.74-0.81) rg-16.0.0   0.77x (0.75-0.81) rg-16.0.0-lto   0.76x (0.74-0.80) rg-16.0.0-lto-native   0.86x (0.83-0.89) rg-16.0.0-musl   2.76x (2.67-2.86) rg-14.1.0-j1
+  blood-0.0.22                           12.48 ms  CV  7.8%   0.72x (0.69-0.76) rg-14.1.0   0.72x (0.69-0.74) rg-16.0.0   0.72x (0.71-0.75) rg-16.0.0-lto   0.71x (0.70-0.74) rg-16.0.0-lto-native   0.80x (0.78-0.83) rg-16.0.0-musl   2.57x (2.50-2.66) rg-14.1.0-j1
+  rg-14.1.0                               9.01 ms  CV  8.4%
+  rg-16.0.0                               8.96 ms  CV  6.3%
+  rg-16.0.0-lto                           9.00 ms  CV  6.8%
+  rg-16.0.0-lto-native                    8.88 ms  CV  6.6%
+  rg-16.0.0-musl                          9.94 ms  CV  5.7%
+  blood-0.0.22-j1                        23.46 ms  CV 10.4%   0.38x (0.37-0.40) rg-14.1.0   0.38x (0.36-0.39) rg-16.0.0   0.38x (0.37-0.39) rg-16.0.0-lto   0.38x (0.37-0.38) rg-16.0.0-lto-native   0.42x (0.41-0.43) rg-16.0.0-musl   1.37x (1.33-1.39) rg-14.1.0-j1
+  blood-0.0.19-j1                        23.37 ms  CV  7.0%   0.39x (0.37-0.40) rg-14.1.0   0.38x (0.37-0.40) rg-16.0.0   0.39x (0.38-0.40) rg-16.0.0-lto   0.38x (0.37-0.39) rg-16.0.0-lto-native   0.43x (0.41-0.44) rg-16.0.0-musl   1.37x (1.34-1.41) rg-14.1.0-j1
+  rg-14.1.0-j1                           32.12 ms  CV  9.6%
+
+cli | bgrep-supp/corpus_tree_count_mt_nosort   load 4.21   outputs identical   published: Blood 14.119 ms, rival 21.048 ms, 1.491x
+  blood-0.0.19                           10.68 ms  CV  6.4%   1.51x (1.47-1.53) rg-14.1.0   1.47x (1.44-1.50) rg-16.0.0   1.45x (1.42-1.49) rg-16.0.0-lto   1.48x (1.44-1.51) rg-16.0.0-lto-native   1.59x (1.53-1.62) rg-16.0.0-musl   8.11x (7.82-8.20) rg-14.1.0-j1
+  blood-0.0.22                           10.93 ms  CV  8.1%   1.47x (1.44-1.50) rg-14.1.0   1.43x (1.41-1.47) rg-16.0.0   1.41x (1.39-1.45) rg-16.0.0-lto   1.45x (1.41-1.47) rg-16.0.0-lto-native   1.55x (1.50-1.58) rg-16.0.0-musl   7.93x (7.64-8.05) rg-14.1.0-j1
+  rg-14.1.0                              16.10 ms  CV  5.7%
+  rg-16.0.0                              15.67 ms  CV  6.8%
+  rg-16.0.0-lto                          15.46 ms  CV 16.8%
+  rg-16.0.0-lto-native                   15.86 ms  CV 11.0%
+  rg-16.0.0-musl                         16.97 ms  CV 16.1%
+  blood-0.0.22-j1                        52.67 ms  CV  6.1%   0.31x (0.30-0.31) rg-14.1.0   0.30x (0.29-0.30) rg-16.0.0   0.29x (0.29-0.30) rg-16.0.0-lto   0.30x (0.29-0.30) rg-16.0.0-lto-native   0.32x (0.31-0.33) rg-16.0.0-musl   1.64x (1.58-1.66) rg-14.1.0-j1
+  blood-0.0.19-j1                        52.36 ms  CV  4.8%   0.31x (0.30-0.31) rg-14.1.0   0.30x (0.29-0.31) rg-16.0.0   0.30x (0.29-0.30) rg-16.0.0-lto   0.30x (0.30-0.31) rg-16.0.0-lto-native   0.32x (0.31-0.33) rg-16.0.0-musl   1.65x (1.60-1.67) rg-14.1.0-j1
+  rg-14.1.0-j1                           86.62 ms  CV  4.7%
+
+cli | bgrep-supp/corpus_tree_count_sorted_mt   load 3.36   outputs identical   published: Blood 15.764 ms, rival 76.674 ms, 4.864x
+  blood-0.0.19                           10.05 ms  CV  4.7%   7.90x (7.76-8.03) rg-14.1.0   7.73x (7.61-7.85) rg-16.0.0   7.53x (7.41-7.69) rg-16.0.0-lto   7.67x (7.51-7.81) rg-16.0.0-lto-native   8.06x (7.94-8.21) rg-16.0.0-musl   7.98x (7.84-8.10) rg-14.1.0-j1   1.41x (1.38-1.43) rg-14.1.0-nosort
+  blood-0.0.22                           10.65 ms  CV  6.1%   7.46x (7.40-7.60) rg-14.1.0   7.30x (7.21-7.44) rg-16.0.0   7.11x (7.04-7.29) rg-16.0.0-lto   7.24x (7.13-7.38) rg-16.0.0-lto-native   7.61x (7.55-7.81) rg-16.0.0-musl   7.53x (7.43-7.70) rg-14.1.0-j1   1.33x (1.31-1.36) rg-14.1.0-nosort
+  rg-14.1.0                              79.46 ms  CV  7.3%
+  rg-16.0.0                              77.72 ms  CV  5.0%
+  rg-16.0.0-lto                          75.69 ms  CV  4.4%
+  rg-16.0.0-lto-native                   77.12 ms  CV  3.3%
+  rg-16.0.0-musl                         81.07 ms  CV  2.5%
+  blood-0.0.22-j1                        47.50 ms  CV  3.9%   1.67x (1.64-1.71) rg-14.1.0   1.64x (1.60-1.67) rg-16.0.0   1.59x (1.57-1.63) rg-16.0.0-lto   1.62x (1.59-1.66) rg-16.0.0-lto-native   1.71x (1.68-1.74) rg-16.0.0-musl   1.69x (1.66-1.71) rg-14.1.0-j1   0.30x (0.29-0.30) rg-14.1.0-nosort
+  blood-0.0.19-j1                        47.28 ms  CV  4.3%   1.68x (1.66-1.71) rg-14.1.0   1.64x (1.62-1.67) rg-16.0.0   1.60x (1.59-1.64) rg-16.0.0-lto   1.63x (1.60-1.66) rg-16.0.0-lto-native   1.71x (1.71-1.74) rg-16.0.0-musl   1.70x (1.68-1.72) rg-14.1.0-j1   0.30x (0.30-0.30) rg-14.1.0-nosort
+  rg-14.1.0-j1                           80.23 ms  CV  3.0%
+  rg-14.1.0-nosort                       14.14 ms  CV  4.8%
+
+cli | bgrep-supp/corpus_log_count_mt   load 3.36   outputs identical   published: Blood 7.008 ms, rival 14.463 ms, 2.064x
+  blood-0.0.19                            4.68 ms  CV  8.5%   1.15x (1.11-1.19) rg-14.1.0   1.12x (1.08-1.17) rg-16.0.0   1.09x (1.05-1.13) rg-16.0.0-lto   1.07x (1.03-1.09) rg-16.0.0-lto-native   1.02x (0.98-1.05) rg-16.0.0-musl   1.16x (1.13-1.19) rg-14.1.0-j1
+  blood-0.0.22                            4.43 ms  CV  7.8%   1.22x (1.19-1.25) rg-14.1.0   1.18x (1.16-1.22) rg-16.0.0   1.15x (1.12-1.18) rg-16.0.0-lto   1.13x (1.09-1.15) rg-16.0.0-lto-native   1.08x (1.05-1.11) rg-16.0.0-musl   1.23x (1.20-1.27) rg-14.1.0-j1
+  rg-14.1.0                               5.41 ms  CV  5.1%
+  rg-16.0.0                               5.24 ms  CV  7.9%
+  rg-16.0.0-lto                           5.09 ms  CV  7.9%
+  rg-16.0.0-lto-native                    5.00 ms  CV  8.0%
+  rg-16.0.0-musl                          4.77 ms  CV  6.2%
+  blood-0.0.22-j1                         4.22 ms  CV  8.2%   1.28x (1.24-1.31) rg-14.1.0   1.24x (1.21-1.28) rg-16.0.0   1.21x (1.17-1.24) rg-16.0.0-lto   1.18x (1.14-1.20) rg-16.0.0-lto-native   1.13x (1.10-1.16) rg-16.0.0-musl   1.29x (1.24-1.32) rg-14.1.0-j1
+  blood-0.0.19-j1                         4.13 ms  CV  7.4%   1.31x (1.27-1.34) rg-14.1.0   1.27x (1.24-1.31) rg-16.0.0   1.23x (1.20-1.27) rg-16.0.0-lto   1.21x (1.18-1.24) rg-16.0.0-lto-native   1.16x (1.14-1.18) rg-16.0.0-musl   1.32x (1.29-1.35) rg-14.1.0-j1
+  rg-14.1.0-j1                            5.45 ms  CV  7.1%
+ALL-DONE
+=== cli, one core 2026-12-25 01:38:53
+
+cli | bgrep/log_count   load 3.17   outputs identical, match the published hash   published: Blood 14.354 ms, rival 18.117 ms, 1.262x
+  blood-0.0.19                            4.83 ms  CV  7.0%   1.27x (1.23-1.30) rg-14.1.0   1.24x (1.20-1.27) rg-16.0.0   1.21x (1.18-1.23) rg-16.0.0-lto   1.17x (1.14-1.21) rg-16.0.0-lto-native   1.13x (1.10-1.18) rg-16.0.0-musl   1.65x (1.62-1.68) grep
+  blood-0.0.22                            4.95 ms  CV  6.1%   1.24x (1.18-1.27) rg-14.1.0   1.21x (1.16-1.25) rg-16.0.0   1.18x (1.13-1.21) rg-16.0.0-lto   1.14x (1.09-1.18) rg-16.0.0-lto-native   1.10x (1.06-1.14) rg-16.0.0-musl   1.61x (1.54-1.65) grep
+  rg-14.1.0                               6.12 ms  CV  4.5%
+  rg-16.0.0                               5.99 ms  CV  4.7%
+  rg-16.0.0-lto                           5.84 ms  CV  6.7%
+  rg-16.0.0-lto-native                    5.66 ms  CV  6.7%
+  rg-16.0.0-musl                          5.47 ms  CV  5.3%
+  blood-0.0.22-j1                         4.89 ms  CV 40.9%   1.25x (1.21-1.29) rg-14.1.0   1.22x (1.18-1.25) rg-16.0.0   1.19x (1.16-1.21) rg-16.0.0-lto   1.16x (1.12-1.18) rg-16.0.0-lto-native   1.12x (1.09-1.15) rg-16.0.0-musl   1.63x (1.58-1.66) grep
+  blood-0.0.19-j1                         4.94 ms  CV 22.4%   1.24x (1.21-1.29) rg-14.1.0   1.21x (1.18-1.24) rg-16.0.0   1.18x (1.15-1.21) rg-16.0.0-lto   1.14x (1.12-1.18) rg-16.0.0-lto-native   1.11x (1.09-1.15) rg-16.0.0-musl   1.61x (1.58-1.66) grep
+  grep                                    7.96 ms  CV  4.3%
+
+cli | bgrep/tree_count   load 2.77   outputs identical   published: Blood 83.75 ms, rival 138.976 ms, 1.659x
+  blood-0.0.19                           48.73 ms  CV  6.9%   1.70x (1.64-1.75) rg-14.1.0   1.63x (1.58-1.68) rg-16.0.0   1.59x (1.55-1.64) rg-16.0.0-lto   1.60x (1.55-1.66) rg-16.0.0-lto-native   1.69x (1.65-1.75) rg-16.0.0-musl   1.59x (1.55-1.64) rg-14.1.0-nosort
+  blood-0.0.22                           48.95 ms  CV  7.0%   1.69x (1.65-1.73) rg-14.1.0   1.62x (1.58-1.66) rg-16.0.0   1.58x (1.55-1.62) rg-16.0.0-lto   1.60x (1.56-1.64) rg-16.0.0-lto-native   1.68x (1.64-1.73) rg-16.0.0-musl   1.58x (1.54-1.63) rg-14.1.0-nosort
+  rg-14.1.0                              82.62 ms  CV  5.8%
+  rg-16.0.0                              79.32 ms  CV  5.6%
+  rg-16.0.0-lto                          77.59 ms  CV  6.0%
+  rg-16.0.0-lto-native                   78.14 ms  CV  5.9%
+  rg-16.0.0-musl                         82.47 ms  CV  5.9%
+  blood-0.0.22-j1                        48.15 ms  CV  5.8%   1.72x (1.65-1.76) rg-14.1.0   1.65x (1.59-1.68) rg-16.0.0   1.61x (1.55-1.65) rg-16.0.0-lto   1.62x (1.56-1.67) rg-16.0.0-lto-native   1.71x (1.67-1.75) rg-16.0.0-musl   1.61x (1.57-1.64) rg-14.1.0-nosort
+  blood-0.0.19-j1                        48.62 ms  CV  6.3%   1.70x (1.67-1.77) rg-14.1.0   1.63x (1.60-1.69) rg-16.0.0   1.60x (1.57-1.66) rg-16.0.0-lto   1.61x (1.57-1.69) rg-16.0.0-lto-native   1.70x (1.68-1.77) rg-16.0.0-musl   1.59x (1.58-1.64) rg-14.1.0-nosort
+  rg-14.1.0-nosort                       77.39 ms  CV  5.7%
+
+cli | bjq/json_array_select   load 2.51   outputs identical, match the published hash   published: Blood 26.758 ms, rival 440.073 ms, 16.446x
+  blood-0.0.19                           20.96 ms  CV  8.8%   14.26x (13.99-14.67) jq   17.24x (16.91-17.99) jaq-3.2.0
+  blood-0.0.22                           20.57 ms  CV 12.7%   14.53x (14.18-14.94) jq   17.57x (17.13-18.17) jaq-3.2.0
+  jq                                    298.91 ms  CV  4.7%
+  jaq-3.2.0                             361.44 ms  CV  4.9%
+
+cli | bjq/ndjson_levels   load 2.23   outputs identical, match the published hash   published: Blood 32.386 ms, rival 284.818 ms, 8.794x
+  blood-0.0.19                           21.79 ms  CV  6.2%   8.76x (8.60-8.92) jq   14.41x (14.13-15.12) jaq-3.2.0
+  blood-0.0.22                           21.57 ms  CV  8.3%   8.86x (8.62-9.02) jq   14.56x (14.13-15.30) jaq-3.2.0
+  jq                                    191.01 ms  CV  2.4%
+  jaq-3.2.0                             313.99 ms  CV  5.6%
+
+cli | bjq/ndjson_select   load 2.15   outputs identical, match the published hash   published: Blood 33.19 ms, rival 360.72 ms, 10.868x
+  blood-0.0.19                           24.92 ms  CV  7.0%   9.26x (9.09-9.38) jq   20.89x (20.50-21.23) jaq-3.2.0
+  blood-0.0.22                           25.12 ms  CV  6.7%   9.19x (9.03-9.50) jq   20.73x (20.39-21.41) jaq-3.2.0
+  jq                                    230.69 ms  CV  3.0%
+  jaq-3.2.0                             520.54 ms  CV  3.8%
+
+cli | bawk/csv_errors   load 1.97   outputs identical, match the published hash   published: Blood 45.616 ms, rival 92.583 ms, 2.03x
+  blood-0.0.19                           30.32 ms  CV  2.9%   2.31x (2.27-2.34) mawk   4.14x (4.09-4.20) gawk
+  blood-0.0.22                           32.97 ms  CV  3.8%   2.13x (2.09-2.16) mawk   3.81x (3.76-3.87) gawk
+  mawk                                   70.17 ms  CV  1.8%
+  gawk                                  125.54 ms  CV  2.3%
+
+cli | bawk/tsv_sum   load 1.89   outputs identical, match the published hash   published: Blood 27.648 ms, rival 82.298 ms, 2.977x
+  blood-0.0.19                           18.39 ms  CV  4.1%   3.30x (3.18-3.43) mawk   5.72x (5.64-6.03) gawk
+  blood-0.0.22                           21.00 ms  CV  5.3%   2.89x (2.77-2.98) mawk   5.01x (4.92-5.29) gawk
+  mawk                                   60.73 ms  CV  5.0%
+  gawk                                  105.25 ms  CV  4.4%
+
+cli | bdiff/unified50k   load 1.89   outputs identical, match the published hash   published: Blood 3.95 ms, rival 12.055 ms, 3.052x
+  blood-0.0.19                            4.42 ms  CV 14.8%   2.47x (2.30-2.71) diff
+  blood-0.0.22                            4.15 ms  CV 15.2%   2.63x (2.43-2.77) diff
+  diff                                   10.92 ms  CV 11.5%
+
+cli | bwc/log_chars   load 1.89   outputs identical   published: Blood 0.516 ms, rival 0.424 ms, 0.822x
+  blood-0.0.19                            1.33 ms  CV  3.4%   0.93x (0.91-0.96) wc
+  blood-0.0.22                            1.35 ms  CV  9.7%   0.92x (0.88-0.95) wc
+  wc                                      1.24 ms  CV  8.2%
+
+cli | bwc/log_lines   load 1.89   outputs identical   published: Blood 14.376 ms, rival 15.938 ms, 1.109x
+  blood-0.0.19                            5.17 ms  CV  5.9%   1.28x (1.23-1.32) wc
+  blood-0.0.22                            5.11 ms  CV  5.8%   1.29x (1.26-1.34) wc
+  wc                                      6.62 ms  CV  4.6%
+
+cli | bwc/tsv_words   load 1.82   outputs identical   published: Blood 4.355 ms, rival 208.829 ms, 47.952x
+  blood-0.0.19                            3.25 ms  CV  8.3%   50.04x (48.63-52.12) wc
+  blood-0.0.22                            3.11 ms  CV  8.8%   52.36x (50.14-55.46) wc
+  wc                                    162.83 ms  CV  1.5%
+
+cli | bsed/log_delete   load 1.77   outputs identical, match the published hash   published: Blood 17.966 ms, rival 110.136 ms, 6.13x
+  blood-0.0.19                           84.91 ms  CV 11.6%   1.30x (1.23-1.48) sed
+  blood-0.0.22                           84.84 ms  CV  9.4%   1.30x (1.25-1.47) sed
+  sed                                   110.12 ms  CV  5.6%
+
+cli | bsed/log_ere_multi   load 1.72   outputs identical, match the published hash   published: Blood 100.878 ms, rival 496.116 ms, 4.918x
+  blood-0.0.19                          117.84 ms  CV  6.9%   4.60x (4.55-4.63) sed
+  blood-0.0.22                          120.76 ms  CV  4.8%   4.49x (4.41-4.55) sed
+  sed                                   542.01 ms  CV  4.2%
+
+cli | bsed/log_filter   load 1.74   outputs identical, match the published hash   published: Blood 16.09 ms, rival 63.579 ms, 3.951x
+  blood-0.0.19                           10.08 ms  CV  7.7%   5.24x (5.15-5.45) sed
+  blood-0.0.22                            9.99 ms  CV  7.8%   5.29x (5.02-5.39) sed
+  sed                                    52.79 ms  CV  2.0%
+
+cli | bsed/log_sub   load 1.78   outputs identical, match the published hash   published: Blood 16.062 ms, rival 110.463 ms, 6.877x
+  blood-0.0.19                           78.83 ms  CV  3.8%   1.65x (1.61-1.69) sed
+  blood-0.0.22                           78.40 ms  CV  4.7%   1.66x (1.63-1.70) sed
+  sed                                   130.05 ms  CV  6.2%
+
+cli | bsort/lex_1t   load 1.71   outputs identical, match the published hash   published: Blood 86.695 ms, rival 209.678 ms, 2.419x
+  blood-0.0.19                          119.85 ms  CV  3.8%   1.43x (1.41-1.47) sort   1.45x (1.44-1.50) sort-S50
+  blood-0.0.22                          118.94 ms  CV  4.0%   1.44x (1.41-1.48) sort   1.46x (1.43-1.52) sort-S50
+  sort                                  171.84 ms  CV  4.2%
+  sort-S50                              174.17 ms  CV  4.6%
+
+cli | bsort/numeric_1t   load 1.63   outputs identical, match the published hash   published: Blood 30.303 ms, rival 334.699 ms, 11.045x
+  blood-0.0.19                           22.05 ms  CV 14.5%   8.52x (8.14-9.02) sort   8.58x (8.41-9.24) sort-S50
+  blood-0.0.22                           21.18 ms  CV  9.7%   8.87x (8.38-9.24) sort   8.93x (8.53-9.60) sort-S50
+  sort                                  187.94 ms  CV  6.4%
+  sort-S50                              189.14 ms  CV  7.2%
+
+cli | bsort/reverse_1t   load 1.61   outputs identical, match the published hash   published: Blood 22.174 ms, rival 170.933 ms, 7.709x
+  blood-0.0.19                           21.93 ms  CV  5.2%   5.74x (5.64-5.84) sort   5.74x (5.65-5.83) sort-S50
+  blood-0.0.22                           21.87 ms  CV  4.4%   5.76x (5.64-5.90) sort   5.76x (5.65-5.92) sort-S50
+  sort                                  125.96 ms  CV  2.0%
+  sort-S50                              125.95 ms  CV  2.4%
+
+cli | bsort/unique_1t   load 1.52   outputs identical, match the published hash   published: Blood 21.472 ms, rival 141.434 ms, 6.587x
+  blood-0.0.19                           19.87 ms  CV  5.0%   5.84x (5.76-5.90) sort   5.85x (5.79-5.91) sort-S50
+  blood-0.0.22                           19.94 ms  CV  4.3%   5.82x (5.74-5.92) sort   5.83x (5.76-5.92) sort-S50
+  sort                                  116.05 ms  CV  2.2%
+  sort-S50                              116.34 ms  CV  1.3%
+
+cli | bdu/tree_b_1t   load 1.52   outputs identical   published: Blood 19.302 ms, rival 19.634 ms, 1.017x
+  blood-0.0.19                           18.36 ms  CV  6.7%   1.14x (1.12-1.17) du
+  blood-0.0.22                           18.32 ms  CV  7.0%   1.15x (1.12-1.17) du
+  du                                     21.01 ms  CV  5.7%
+
+cli | bdu/tree_sb_1t   load 1.55   outputs identical   published: Blood 20.387 ms, rival 19.403 ms, 0.952x
+  blood-0.0.19                           17.50 ms  CV  3.6%   1.04x (1.02-1.05) du
+  blood-0.0.22                           17.50 ms  CV  3.0%   1.04x (1.02-1.06) du
+  du                                     18.13 ms  CV  2.9%
+
+cli | bdu/tree_sk_1t   load 1.55   outputs identical   published: Blood 22.264 ms, rival 25.178 ms, 1.131x
+  blood-0.0.19                           18.49 ms  CV  3.6%   1.02x (1.01-1.03) du
+  blood-0.0.22                           18.35 ms  CV  3.9%   1.03x (1.02-1.05) du
+  du                                     18.91 ms  CV  3.8%
+
+cli | bhash/sha256_batch   load 1.51   outputs identical   published: Blood 82.66 ms, rival 90.424 ms, 1.094x
+  blood-0.0.19                           54.66 ms  CV  1.6%   1.12x (1.11-1.12) sha256sum
+  blood-0.0.22                           54.86 ms  CV  1.7%   1.11x (1.11-1.12) sha256sum
+  sha256sum                              61.00 ms  CV  1.7%
+
+cli | bhash/sha256_log50m   load 1.47   outputs identical   published: Blood 37.999 ms, rival 41.563 ms, 1.094x
+  blood-0.0.19                           24.50 ms  CV  1.4%   1.13x (1.12-1.14) sha256sum
+  blood-0.0.22                           24.44 ms  CV  1.6%   1.13x (1.12-1.14) sha256sum
+  sha256sum                              27.69 ms  CV  1.6%
+
+cli | bgrep-supp/compiler_pub_fn_1t_pipe   load 1.47   outputs identical   published: Blood 34.756 ms, rival 72.735 ms, 2.093x
+  blood-0.0.19                           28.84 ms  CV  5.2%   1.71x (1.68-1.74) rg-14.1.0   2.91x (2.85-2.95) grep   1.42x (1.38-1.44) rg-16.0.0   1.38x (1.35-1.41) rg-16.0.0-lto   1.37x (1.34-1.40) rg-16.0.0-lto-native   1.46x (1.43-1.47) rg-16.0.0-musl
+  blood-0.0.22                           29.34 ms  CV  6.0%   1.68x (1.65-1.71) rg-14.1.0   2.86x (2.78-2.91) grep   1.39x (1.35-1.42) rg-16.0.0   1.36x (1.32-1.40) rg-16.0.0-lto   1.35x (1.31-1.38) rg-16.0.0-lto-native   1.43x (1.38-1.45) rg-16.0.0-musl
+  rg-14.1.0                              49.43 ms  CV  4.2%
+  grep                                   84.01 ms  CV  3.6%
+  rg-16.0.0                              40.90 ms  CV  4.6%
+  rg-16.0.0-lto                          39.87 ms  CV  4.3%
+  rg-16.0.0-lto-native                   39.65 ms  CV  4.1%
+  rg-16.0.0-musl                         41.98 ms  CV  5.0%
+
+cli | bgrep-supp/compiler_lineage_1t_pipe   load 1.40   outputs identical   published: Blood 30.845 ms, rival 46.836 ms, 1.518x
+  blood-0.0.19                           23.26 ms  CV  5.6%   1.43x (1.41-1.46) rg-14.1.0   2.99x (2.95-3.06) grep   1.32x (1.30-1.36) rg-16.0.0   1.29x (1.28-1.33) rg-16.0.0-lto   1.28x (1.26-1.31) rg-16.0.0-lto-native   1.34x (1.32-1.37) rg-16.0.0-musl
+  blood-0.0.22                           23.91 ms  CV  4.1%   1.39x (1.37-1.41) rg-14.1.0   2.91x (2.86-2.94) grep   1.28x (1.26-1.31) rg-16.0.0   1.26x (1.24-1.28) rg-16.0.0-lto   1.24x (1.22-1.26) rg-16.0.0-lto-native   1.30x (1.28-1.32) rg-16.0.0-musl
+  rg-14.1.0                              33.17 ms  CV  3.4%
+  grep                                   69.50 ms  CV  1.2%
+  rg-16.0.0                              30.68 ms  CV  3.1%
+  rg-16.0.0-lto                          30.03 ms  CV  2.3%
+  rg-16.0.0-lto-native                   29.70 ms  CV  2.8%
+  rg-16.0.0-musl                         31.16 ms  CV  3.4%
+
+cli | bgrep-supp/compiler_rare_1t_pipe   load 1.34   outputs identical   published: Blood 30.138 ms, rival 43.434 ms, 1.441x
+  blood-0.0.19                           22.34 ms  CV  2.8%   1.38x (1.36-1.41) rg-14.1.0   1.91x (1.89-1.95) grep   1.35x (1.33-1.39) rg-16.0.0   1.33x (1.31-1.36) rg-16.0.0-lto   1.29x (1.27-1.34) rg-16.0.0-lto-native   1.37x (1.35-1.39) rg-16.0.0-musl
+  blood-0.0.22                           22.65 ms  CV  3.2%   1.36x (1.34-1.38) rg-14.1.0   1.88x (1.85-1.90) grep   1.33x (1.30-1.36) rg-16.0.0   1.31x (1.29-1.33) rg-16.0.0-lto   1.27x (1.25-1.31) rg-16.0.0-lto-native   1.35x (1.33-1.36) rg-16.0.0-musl
+  rg-14.1.0                              30.87 ms  CV  9.2%
+  grep                                   42.66 ms  CV  1.5%
+  rg-16.0.0                              30.11 ms  CV  3.2%
+  rg-16.0.0-lto                          29.77 ms  CV  3.4%
+  rg-16.0.0-lto-native                   28.82 ms  CV  3.2%
+  rg-16.0.0-musl                         30.49 ms  CV  2.8%
+
+cli | bgrep-supp/corpus_tree_count_1t   load 1.34   outputs identical   published: Blood 54.698 ms, rival 82.691 ms, 1.512x
+  blood-0.0.19                           54.37 ms  CV  7.5%   1.64x (1.62-1.68) rg-14.1.0   1.58x (1.55-1.60) rg-16.0.0   1.54x (1.52-1.57) rg-16.0.0-lto   1.54x (1.52-1.56) rg-16.0.0-lto-native   1.63x (1.62-1.66) rg-16.0.0-musl
+  blood-0.0.22                           54.35 ms  CV  6.8%   1.64x (1.62-1.67) rg-14.1.0   1.58x (1.55-1.60) rg-16.0.0   1.54x (1.51-1.57) rg-16.0.0-lto   1.54x (1.51-1.56) rg-16.0.0-lto-native   1.63x (1.60-1.66) rg-16.0.0-musl
+  rg-14.1.0                              89.30 ms  CV  7.2%
+  rg-16.0.0                              85.86 ms  CV  7.6%
+  rg-16.0.0-lto                          83.74 ms  CV  7.8%
+  rg-16.0.0-lto-native                   83.61 ms  CV  7.8%
+  rg-16.0.0-musl                         88.72 ms  CV  7.4%
+
+cli | bgrep-supp/corpus_log_count_1t_pipe   load 1.31   outputs identical   published: Blood 12.521 ms, rival 15.107 ms, 1.207x
+  blood-0.0.19                            6.26 ms  CV  2.7%   1.23x (1.21-1.24) rg-14.1.0   1.46x (1.45-1.48) grep   1.22x (1.20-1.24) rg-16.0.0   1.17x (1.16-1.19) rg-16.0.0-lto   1.16x (1.14-1.17) rg-16.0.0-lto-native   1.13x (1.12-1.15) rg-16.0.0-musl
+  blood-0.0.22                            6.26 ms  CV  2.7%   1.23x (1.22-1.24) rg-14.1.0   1.47x (1.45-1.48) grep   1.22x (1.20-1.23) rg-16.0.0   1.17x (1.16-1.18) rg-16.0.0-lto   1.16x (1.14-1.17) rg-16.0.0-lto-native   1.13x (1.12-1.15) rg-16.0.0-musl
+  rg-14.1.0                               7.68 ms  CV  2.8%
+  grep                                    9.17 ms  CV  1.3%
+  rg-16.0.0                               7.62 ms  CV  2.5%
+  rg-16.0.0-lto                           7.36 ms  CV  2.0%
+  rg-16.0.0-lto-native                    7.26 ms  CV  3.1%
+  rg-16.0.0-musl                          7.07 ms  CV  3.1%
+
+cli | bgrep-supp/compiler_pub_fn_1t   load 1.26   outputs identical   published: Blood 32.276 ms, rival 55.336 ms, 1.714x
+  blood-0.0.19                           32.18 ms  CV  5.2%   1.69x (1.65-1.71) rg-14.1.0   2.83x (2.77-2.88) grep   1.38x (1.36-1.41) rg-16.0.0   1.37x (1.34-1.39) rg-16.0.0-lto   1.35x (1.33-1.38) rg-16.0.0-lto-native   1.41x (1.38-1.44) rg-16.0.0-musl
+  blood-0.0.22                           32.70 ms  CV  4.8%   1.66x (1.63-1.69) rg-14.1.0   2.79x (2.73-2.85) grep   1.36x (1.33-1.40) rg-16.0.0   1.35x (1.32-1.38) rg-16.0.0-lto   1.33x (1.30-1.36) rg-16.0.0-lto-native   1.38x (1.36-1.42) rg-16.0.0-musl
+  rg-14.1.0                              54.26 ms  CV  3.8%
+  grep                                   91.07 ms  CV  3.5%
+  rg-16.0.0                              44.53 ms  CV  5.0%
+  rg-16.0.0-lto                          43.99 ms  CV  3.4%
+  rg-16.0.0-lto-native                   43.53 ms  CV  4.0%
+  rg-16.0.0-musl                         45.28 ms  CV  4.0%
+
+cli | bgrep-supp/compiler_lineage_1t   load 1.29   outputs identical   published: Blood 32.14 ms, rival 43.974 ms, 1.368x
+  blood-0.0.19                           25.02 ms  CV  4.1%   1.43x (1.40-1.45) rg-14.1.0   3.04x (2.98-3.07) grep   1.34x (1.32-1.38) rg-16.0.0   1.32x (1.30-1.36) rg-16.0.0-lto   1.30x (1.28-1.31) rg-16.0.0-lto-native   1.38x (1.36-1.39) rg-16.0.0-musl
+  blood-0.0.22                           25.88 ms  CV  3.7%   1.38x (1.36-1.40) rg-14.1.0   2.94x (2.90-2.97) grep   1.30x (1.29-1.33) rg-16.0.0   1.28x (1.26-1.32) rg-16.0.0-lto   1.26x (1.24-1.27) rg-16.0.0-lto-native   1.34x (1.31-1.35) rg-16.0.0-musl
+  rg-14.1.0                              35.78 ms  CV  3.4%
+  grep                                   75.97 ms  CV  1.9%
+  rg-16.0.0                              33.61 ms  CV  4.5%
+  rg-16.0.0-lto                          33.03 ms  CV  3.9%
+  rg-16.0.0-lto-native                   32.49 ms  CV  4.1%
+  rg-16.0.0-musl                         34.55 ms  CV  3.3%
+
+cli | bgrep-supp/compiler_rare_1t   load 1.32   outputs identical   published: Blood 33.819 ms, rival 43.855 ms, 1.297x
+  blood-0.0.19                           22.98 ms  CV  7.0%   1.35x (1.31-1.39) rg-14.1.0   1.87x (1.82-1.92) grep   1.32x (1.28-1.35) rg-16.0.0   1.29x (1.25-1.32) rg-16.0.0-lto   1.28x (1.24-1.32) rg-16.0.0-lto-native   1.34x (1.32-1.40) rg-16.0.0-musl
+  blood-0.0.22                           22.83 ms  CV  6.2%   1.36x (1.31-1.38) rg-14.1.0   1.88x (1.82-1.90) grep   1.33x (1.27-1.35) rg-16.0.0   1.30x (1.25-1.32) rg-16.0.0-lto   1.29x (1.24-1.32) rg-16.0.0-lto-native   1.35x (1.30-1.42) rg-16.0.0-musl
+  rg-14.1.0                              30.99 ms  CV  9.1%
+  grep                                   42.91 ms  CV  5.3%
+  rg-16.0.0                              30.34 ms  CV  7.0%
+  rg-16.0.0-lto                          29.59 ms  CV 11.1%
+  rg-16.0.0-lto-native                   29.42 ms  CV  7.8%
+  rg-16.0.0-musl                         30.90 ms  CV  6.9%
+
+cli | bgrep-supp/corpus_log_count_1t   load 1.38   outputs identical   published: Blood 11.774 ms, rival 13.581 ms, 1.153x
+  blood-0.0.19                            5.28 ms  CV  2.0%   1.22x (1.21-1.23) rg-14.1.0   1.47x (1.45-1.48) grep   1.23x (1.22-1.25) rg-16.0.0   1.17x (1.16-1.19) rg-16.0.0-lto   1.17x (1.15-1.18) rg-16.0.0-lto-native   1.13x (1.11-1.14) rg-16.0.0-musl
+  blood-0.0.22                            5.28 ms  CV  3.8%   1.22x (1.19-1.24) rg-14.1.0   1.47x (1.44-1.48) grep   1.23x (1.20-1.25) rg-16.0.0   1.17x (1.14-1.19) rg-16.0.0-lto   1.17x (1.14-1.18) rg-16.0.0-lto-native   1.13x (1.10-1.14) rg-16.0.0-musl
+  rg-14.1.0                               6.45 ms  CV  2.8%
+  grep                                    7.74 ms  CV  1.7%
+  rg-16.0.0                               6.50 ms  CV  2.1%
+  rg-16.0.0-lto                           6.15 ms  CV  2.3%
+  rg-16.0.0-lto-native                    6.15 ms  CV  2.3%
+  rg-16.0.0-musl                          5.95 ms  CV  2.7%
+
+cli | bgrep-supp/corpus_log_regex_1t_count   load 1.35   outputs identical   published: Blood 19.08 ms, rival 52.138 ms, 2.733x
+  blood-0.0.19                           11.17 ms  CV  2.1%   3.07x (3.06-3.10) rg-14.1.0   5.70x (5.68-5.75) grep   3.08x (3.06-3.11) rg-16.0.0   2.99x (2.98-3.02) rg-16.0.0-lto   3.04x (3.00-3.05) rg-16.0.0-lto-native   3.02x (3.00-3.04) rg-16.0.0-musl
+  blood-0.0.22                           10.83 ms  CV  2.5%   3.17x (3.15-3.19) rg-14.1.0   5.88x (5.84-5.92) grep   3.18x (3.16-3.20) rg-16.0.0   3.09x (3.07-3.11) rg-16.0.0-lto   3.13x (3.10-3.15) rg-16.0.0-lto-native   3.11x (3.09-3.14) rg-16.0.0-musl
+  rg-14.1.0                              34.33 ms  CV  0.9%
+  grep                                   63.69 ms  CV  1.0%
+  rg-16.0.0                              34.45 ms  CV  1.2%
+  rg-16.0.0-lto                          33.44 ms  CV  0.9%
+  rg-16.0.0-lto-native                   33.91 ms  CV  1.2%
+  rg-16.0.0-musl                         33.71 ms  CV  1.3%
+
+cli | bgrep-supp/corpus_log_regex_1t_pipe   load 1.45   outputs identical   published: Blood 36.347 ms, rival 86.211 ms, 2.372x
+  blood-0.0.19                           17.68 ms  CV  5.2%   2.32x (2.26-2.41) rg-14.1.0   4.29x (4.18-4.50) grep   2.34x (2.27-2.45) rg-16.0.0   2.30x (2.25-2.37) rg-16.0.0-lto   2.35x (2.29-2.41) rg-16.0.0-lto-native   2.37x (2.31-2.43) rg-16.0.0-musl
+  blood-0.0.22                           17.58 ms  CV  4.1%   2.33x (2.28-2.41) rg-14.1.0   4.31x (4.25-4.50) grep   2.35x (2.31-2.48) rg-16.0.0   2.31x (2.27-2.38) rg-16.0.0-lto   2.37x (2.31-2.43) rg-16.0.0-lto-native   2.38x (2.33-2.46) rg-16.0.0-musl
+  rg-14.1.0                              40.97 ms  CV  4.2%
+  grep                                   75.80 ms  CV  4.5%
+  rg-16.0.0                              41.36 ms  CV  5.1%
+  rg-16.0.0-lto                          40.64 ms  CV 10.4%
+  rg-16.0.0-lto-native                   41.61 ms  CV  4.4%
+  rg-16.0.0-musl                         41.84 ms  CV  4.0%
+
+cli | bgrep-supp/corpus_log_regex_error_ms_1t   load 1.41   outputs identical   published: Blood 13.87 ms, rival 15.842 ms, 1.142x
+  blood-0.0.19                            8.48 ms  CV  1.6%   1.11x (1.09-1.13) rg-14.1.0   1.49x (1.47-1.50) grep   1.11x (1.10-1.13) rg-16.0.0   1.07x (1.07-1.09) rg-16.0.0-lto   1.06x (1.05-1.08) rg-16.0.0-lto-native   1.06x (1.05-1.07) rg-16.0.0-musl
+  blood-0.0.22                            8.48 ms  CV  2.0%   1.11x (1.09-1.12) rg-14.1.0   1.48x (1.47-1.50) grep   1.11x (1.10-1.12) rg-16.0.0   1.07x (1.06-1.09) rg-16.0.0-lto   1.06x (1.05-1.08) rg-16.0.0-lto-native   1.05x (1.04-1.07) rg-16.0.0-musl
+  rg-14.1.0                               9.41 ms  CV  2.2%
+  grep                                   12.59 ms  CV  1.2%
+  rg-16.0.0                               9.44 ms  CV  1.9%
+  rg-16.0.0-lto                           9.11 ms  CV  1.5%
+  rg-16.0.0-lto-native                    9.02 ms  CV  1.4%
+  rg-16.0.0-musl                          8.95 ms  CV  1.9%
+
+cli6 | bgrep_log_count   load 1.41   outputs identical, match the published hash   published: Blood 13.139 ms, rival 15.268 ms, 1.162x
+  blood-0.0.19                            5.76 ms  CV  4.5%   1.22x (1.21-1.24) rg-16.0.0   1.24x (1.22-1.25) rg-14.1.0   1.46x (1.44-1.48) grep   1.46x (1.45-1.49) grep-F   1.18x (1.17-1.20) rg-16.0.0-lto   1.16x (1.15-1.18) rg-16.0.0-lto-native   1.13x (1.12-1.15) rg-16.0.0-musl
+  blood-0.0.22                            5.77 ms  CV  4.8%   1.22x (1.20-1.24) rg-16.0.0   1.23x (1.22-1.26) rg-14.1.0   1.45x (1.44-1.48) grep   1.46x (1.44-1.49) grep-F   1.18x (1.16-1.21) rg-16.0.0-lto   1.16x (1.15-1.18) rg-16.0.0-lto-native   1.13x (1.12-1.15) rg-16.0.0-musl
+  rg-16.0.0                               7.04 ms  CV  3.6%
+  rg-14.1.0                               7.11 ms  CV  4.2%
+  grep                                    8.39 ms  CV  4.7%
+  grep-F                                  8.42 ms  CV  3.8%
+  rg-16.0.0-lto                           6.81 ms  CV  3.2%
+  rg-16.0.0-lto-native                    6.68 ms  CV  3.4%
+  rg-16.0.0-musl                          6.53 ms  CV  3.4%
+
+cli6 | bjq_array_select   load 1.48   outputs identical, match the published hash   published: Blood 27.037 ms, rival 415.247 ms, 15.358x
+  blood-0.0.19                           19.84 ms  CV  4.5%   18.38x (17.95-18.97) jaq-3.2.0   14.50x (14.19-14.80) jq
+  blood-0.0.22                           20.14 ms  CV 14.2%   18.11x (17.61-18.81) jaq-3.2.0   14.28x (13.93-14.76) jq
+  jaq-3.2.0                             364.64 ms  CV  7.1%
+  jq                                    287.56 ms  CV  3.6%
+
+cli6 | bsort_numeric   load 1.48   outputs identical, match the published hash   published: Blood 31.864 ms, rival 317.65 ms, 9.969x
+  blood-0.0.19                           19.70 ms  CV  4.9%   9.17x (9.08-9.31) sort-S50
+  blood-0.0.22                           19.18 ms  CV  3.8%   9.42x (9.16-9.57) sort-S50
+  sort-S50                              180.67 ms  CV  1.3%
+
+cli6 | bawk_tsv_sum   load 1.44   outputs identical, match the published hash   published: Blood 30.402 ms, rival 93.728 ms, 3.083x
+  blood-0.0.19                           17.58 ms  CV  3.7%   3.24x (3.22-3.26) mawk   5.82x (5.79-5.83) gawk
+  blood-0.0.22                           19.80 ms  CV  1.6%   2.88x (2.86-2.90) mawk   5.16x (5.13-5.20) gawk
+  mawk                                   56.95 ms  CV  1.1%
+  gawk                                  102.28 ms  CV  0.9%
+
+cli6 | bsed_log_sub_error   load 1.34   outputs identical, match the published hash   published: Blood 83.154 ms, rival 137.17 ms, 1.65x
+  blood-0.0.19                           76.73 ms  CV  3.6%   1.67x (1.63-1.71) sed   1.23x (1.20-1.27) mawk
+  blood-0.0.22                           76.46 ms  CV  3.9%   1.68x (1.62-1.71) sed   1.24x (1.18-1.26) mawk
+  sed                                   128.23 ms  CV  5.9%
+  mawk                                   94.45 ms  CV  5.3%
+
+cli6 | bsed_log_sub_error_stdin   load 1.31   outputs identical, match the published hash   published: Blood 86.329 ms, rival 129.847 ms, 1.504x
+  blood-0.0.19                           74.91 ms  CV  2.8%   1.72x (1.69-1.73) sed   1.22x (1.18-1.26) mawk   1.81x (1.80-1.83) sd-1.0.0
+  blood-0.0.22                           74.86 ms  CV  3.1%   1.72x (1.69-1.73) sed   1.22x (1.17-1.26) mawk   1.82x (1.79-1.83) sd-1.0.0
+  sed                                   129.00 ms  CV  3.5%
+  mawk                                   91.66 ms  CV  5.5%
+  sd-1.0.0                              135.92 ms  CV  2.6%
+
+cli6 | bsed_log_sub_info   load 1.37   outputs identical, match the published hash   published: Blood 98.735 ms, rival 198.747 ms, 2.013x
+  blood-0.0.19                           79.79 ms  CV  2.5%   2.95x (2.93-2.98) sed   1.36x (1.34-1.39) mawk
+  blood-0.0.22                           79.34 ms  CV  4.7%   2.96x (2.94-2.98) sed   1.36x (1.35-1.39) mawk
+  sed                                   235.01 ms  CV  1.5%
+  mawk                                  108.28 ms  CV  5.0%
+
+cli6 | bsed_log_sub_info_stdin   load 1.38   outputs identical, match the published hash   published: Blood 127.053 ms, rival 356.312 ms, 2.804x
+  blood-0.0.19                           80.38 ms  CV  4.9%   2.92x (2.89-2.98) sed   1.42x (1.38-1.46) mawk   1.82x (1.80-1.85) sd-1.0.0
+  blood-0.0.22                           80.90 ms  CV  4.6%   2.90x (2.87-2.95) sed   1.41x (1.37-1.46) mawk   1.81x (1.79-1.84) sd-1.0.0
+  sed                                   234.88 ms  CV  3.9%
+  mawk                                  114.43 ms  CV  5.4%
+  sd-1.0.0                              146.51 ms  CV  4.5%
+
+cli6 | bdiff_unified50k   load 1.38   outputs identical, match the published hash   published: Blood 10.211 ms, rival 21.821 ms, 2.137x
+  blood-0.0.19                            3.51 ms  CV  4.5%   2.71x (2.68-2.79) diff
+  blood-0.0.22                            3.54 ms  CV  3.7%   2.68x (2.65-2.76) diff
+  diff                                    9.50 ms  CV  2.0%
+
+cli6 | bdiff_unified50k_git   load 1.38   outputs identical   published: Blood 9.718 ms, rival 43.803 ms, 4.507x
+  blood-0.0.19                            3.62 ms  CV  4.3%   4.91x (4.82-5.03) git-diff-myers
+  blood-0.0.22                            3.65 ms  CV  3.9%   4.87x (4.80-5.00) git-diff-myers
+  git-diff-myers                         17.78 ms  CV  1.8%
+
+cli6 | bdiff_unified250k   load 1.35   outputs identical, match the published hash   published: Blood 36.92 ms, rival 201.568 ms, 5.46x
+  blood-0.0.19                            7.52 ms  CV 11.8%   6.14x (6.02-6.51) diff
+  blood-0.0.22                            7.42 ms  CV  7.6%   6.22x (6.11-6.69) diff
+  diff                                   46.15 ms  CV 10.1%
+
+cli6 | bdiff_unified250k_git   load 1.35   outputs identical   published: Blood 24.895 ms, rival 265.037 ms, 10.646x
+  blood-0.0.19                            7.46 ms  CV  7.1%   12.61x (12.38-12.84) git-diff-myers
+  blood-0.0.22                            7.16 ms  CV  5.8%   13.13x (12.65-13.75) git-diff-myers
+  git-diff-myers                         94.03 ms  CV  1.5%
+ALL-DONE
+=== fair image 2026-12-25 01:47:12
+
+fairimage | png window   load 1.55   outputs identical
+  blood-0.0.19                          367.04 ms  CV  5.6%   1.40x (1.34-1.45) libpng-png1   2.02x (1.92-2.14) libpng-png3   5.45x (5.27-5.67) libpng-png6   0.96x (0.95-0.98) libpng-pngsub1
+  blood-0.0.22                          370.34 ms  CV  6.5%   1.39x (1.33-1.43) libpng-png1   2.00x (1.92-2.11) libpng-png3   5.40x (5.25-5.60) libpng-png6   0.96x (0.92-0.98) libpng-pngsub1
+  libpng-png1                           514.01 ms  CV  6.5%
+  libpng-png3                           741.56 ms  CV  5.5%
+  libpng-png6                          1999.17 ms  CV  5.9%
+  libpng-pngsub1                        353.95 ms  CV  5.9%
+
+fairimage | webp-lossless window   load 13.96   outputs identical
+  blood-0.0.19                          201.95 ms  CV 13.7%   3.07x (2.90-3.30) libwebp-level0   10.46x (9.83-11.28) libwebp-level1   14.08x (13.33-15.41) libwebp-level3   26.96x (24.29-31.47) libwebp-default
+  blood-0.0.22                          199.35 ms  CV 10.6%   3.11x (2.96-3.27) libwebp-level0   10.60x (9.94-11.15) libwebp-level1   14.26x (13.75-15.06) libwebp-level3   27.31x (24.91-31.89) libwebp-default
+  libwebp-level0                        620.26 ms  CV 11.9%
+  libwebp-level1                       2112.50 ms  CV  9.2%
+  libwebp-level3                       2843.12 ms  CV  9.4%
+  libwebp-default                      5444.45 ms  CV 16.4%
+
+fairimage | png horizon   load 2.94   outputs identical
+  blood-0.0.19                          362.58 ms  CV  4.3%   1.31x (1.31-1.34) libpng-png1   1.91x (1.88-1.93) libpng-png3   5.48x (5.40-5.56) libpng-png6   0.87x (0.85-0.88) libpng-pngsub1
+  blood-0.0.22                          363.66 ms  CV  4.4%   1.31x (1.29-1.33) libpng-png1   1.90x (1.86-1.93) libpng-png3   5.46x (5.35-5.55) libpng-png6   0.87x (0.85-0.88) libpng-pngsub1
+  libpng-png1                           476.70 ms  CV  4.4%
+  libpng-png3                           691.95 ms  CV  3.6%
+  libpng-png6                          1986.56 ms  CV  3.6%
+  libpng-pngsub1                        316.51 ms  CV  3.8%
+
+fairimage | webp-lossless horizon   load 1.05   outputs identical
+  blood-0.0.19                          179.92 ms  CV  3.0%   3.05x (3.03-3.08) libwebp-level0   9.81x (9.75-9.90) libwebp-level1   14.32x (14.23-14.39) libwebp-level3   24.68x (24.50-24.91) libwebp-default
+  blood-0.0.22                          177.76 ms  CV  2.8%   3.08x (3.06-3.11) libwebp-level0   9.92x (9.87-10.00) libwebp-level1   14.49x (14.40-14.55) libwebp-level3   24.98x (24.79-25.17) libwebp-default
+  libwebp-level0                        548.31 ms  CV  3.8%
+  libwebp-level1                       1764.09 ms  CV  3.2%
+  libwebp-level3                       2576.16 ms  CV  2.7%
+  libwebp-default                      4439.71 ms  CV  2.6%
+
+fairimage | png cupola   load 1.02   outputs identical
+  blood-0.0.19                           96.15 ms  CV  4.3%   1.61x (1.58-1.62) libpng-png1   2.32x (2.29-2.34) libpng-png3   6.54x (6.44-6.59) libpng-png6   1.12x (1.09-1.12) libpng-pngsub1
+  blood-0.0.22                           95.27 ms  CV  6.5%   1.63x (1.59-1.64) libpng-png1   2.35x (2.29-2.36) libpng-png3   6.60x (6.47-6.65) libpng-png6   1.13x (1.09-1.14) libpng-pngsub1
+  libpng-png1                           154.95 ms  CV  4.5%
+  libpng-png3                           223.48 ms  CV  4.4%
+  libpng-png6                           628.79 ms  CV  4.4%
+  libpng-pngsub1                        107.55 ms  CV  4.2%
+
+fairimage | webp-lossless cupola   load 1.31   outputs identical
+  blood-0.0.19                           42.59 ms  CV  3.6%   3.33x (3.28-3.35) libwebp-level0   12.41x (12.19-12.59) libwebp-level1   16.32x (16.05-16.45) libwebp-level3   29.98x (29.45-30.26) libwebp-default
+  blood-0.0.22                           42.19 ms  CV  4.3%   3.36x (3.30-3.40) libwebp-level0   12.52x (12.35-12.68) libwebp-level1   16.48x (16.18-16.65) libwebp-level3   30.26x (29.73-30.60) libwebp-default
+  libwebp-level0                        141.85 ms  CV  4.7%
+  libwebp-level1                        528.39 ms  CV  4.2%
+  libwebp-level3                        695.21 ms  CV  4.5%
+  libwebp-default                      1276.75 ms  CV  3.9%
+
+fairimage | png editor   load 1.66   outputs identical
+  blood-0.0.19                          139.72 ms  CV  1.4%   1.16x (1.16-1.17) libpng-png1   1.18x (1.18-1.19) libpng-png3   1.69x (1.68-1.70) libpng-png6   0.58x (0.57-0.58) libpng-pngsub1
+  blood-0.0.22                          135.52 ms  CV  1.1%   1.20x (1.19-1.21) libpng-png1   1.22x (1.21-1.22) libpng-png3   1.74x (1.73-1.75) libpng-png6   0.59x (0.59-0.60) libpng-pngsub1
+  libpng-png1                           162.73 ms  CV  0.6%
+  libpng-png3                           165.11 ms  CV  3.2%
+  libpng-png6                           235.92 ms  CV  0.7%
+  libpng-pngsub1                         80.63 ms  CV  1.3%
+
+fairimage | webp-lossless editor   load 1.34   outputs identical
+  blood-0.0.19                           68.27 ms  CV  3.8%   2.90x (2.86-2.92) libwebp-level0   4.09x (4.04-4.10) libwebp-level1   5.22x (5.16-5.26) libwebp-level3   5.40x (5.35-5.44) libwebp-default
+  blood-0.0.22                           69.01 ms  CV  4.7%   2.86x (2.84-2.89) libwebp-level0   4.04x (4.00-4.08) libwebp-level1   5.17x (5.12-5.23) libwebp-level3   5.34x (5.29-5.40) libwebp-default
+  libwebp-level0                        197.71 ms  CV  4.1%
+  libwebp-level1                        279.02 ms  CV  2.6%
+  libwebp-level3                        356.60 ms  CV  3.1%
+  libwebp-default                       368.64 ms  CV  3.2%
+ALL-DONE
+=== pixels, second look 2026-12-25 02:07:51
+load 6.35
+                               count  pass 1  pass 2   total   total against rust with the same placement
+blood-0.0.19 malloc            0.669   2.451   2.514   5.631   +7.0% (-17.1 to +16.5)
+blood-0.0.19-wrap malloc       0.714   1.951   2.533   5.261   -0.0% (-17.2 to +9.1)
+blood-0.0.22 malloc            0.699   2.452   2.512   5.779   +9.8% (-3.6 to +18.9)
+blood-0.0.22-wrap malloc       0.708   1.909   2.459   5.097   -3.2% (-18.1 to -2.3)
+rust malloc                    0.728   2.088   2.496   5.263   +0.0% (+0.0 to +0.0)
+rust-overflow malloc           0.731   2.456   2.605   5.802   +10.2% (-5.1 to +22.2)
+rust-v3 malloc                 0.750   2.609   2.523   5.889   +11.9% (-0.6 to +28.1)
+blood-0.0.19 page+0            0.723   2.573   2.509   5.929   +3.5% (-18.5 to +12.3)
+blood-0.0.19-wrap page+0       0.694   1.800   2.460   5.004   -12.7% (-19.4 to -3.1)
+blood-0.0.22 page+0            0.734   2.387   2.558   5.479   -4.4% (-14.8 to +6.0)
+blood-0.0.22-wrap page+0       0.718   1.786   2.515   5.105   -10.9% (-20.4 to -4.0)
+rust page+0                    0.742   2.303   2.594   5.730   +0.0% (+0.0 to +0.0)
+rust-overflow page+0           0.735   2.389   2.589   5.742   +0.2% (-11.6 to +9.2)
+rust-v3 page+0                 0.702   2.405   2.526   5.761   +0.5% (-13.9 to +9.3)
+blood-0.0.22 page+16           0.666   2.367   2.462   5.448   -6.1% (-16.7 to +6.8)
+rust page+16                   0.747   2.462   2.520   5.803   +0.0% (+0.0 to +0.0)
+blood-0.0.22 spread            0.693   2.150   2.472   5.554   -0.2% (-19.4 to +8.5)
+rust spread                    0.739   2.272   2.580   5.568   +0.0% (+0.0 to +0.0)
+=== bhexyl, memory kept 2026-12-25 02:08:50
+
+keepmem | hexyl ascii64 --color=never   load 9.23   outputs identical
+  blood-0.0.19                           52.08 ms  CV  5.6%   0.95x (0.90-1.02) rust-idiomatic   1.07x (0.98-1.13) rust-idiomatic-keepmem   0.41x (0.38-0.43) rust-nostd
+  blood-0.0.19-keepmem                   55.09 ms  CV  4.0%   0.90x (0.86-0.96) rust-idiomatic   1.01x (0.93-1.07) rust-idiomatic-keepmem   0.38x (0.36-0.41) rust-nostd
+  blood-0.0.22                           52.47 ms  CV  6.5%   0.94x (0.87-1.01) rust-idiomatic   1.06x (0.97-1.12) rust-idiomatic-keepmem   0.40x (0.37-0.43) rust-nostd
+  blood-0.0.22-keepmem                   54.97 ms  CV  5.5%   0.90x (0.84-0.96) rust-idiomatic   1.02x (0.93-1.07) rust-idiomatic-keepmem   0.38x (0.36-0.41) rust-nostd
+  rust-idiomatic                         49.43 ms  CV 13.2%
+  rust-idiomatic-keepmem                 55.81 ms  CV 13.6%
+  rust-nostd                             21.14 ms  CV 26.0%
+
+keepmem | hexyl bin64 --color=never   load 12.14   outputs identical
+  blood-0.0.19                           64.35 ms  CV  4.4%   0.77x (0.74-0.81) rust-idiomatic   0.85x (0.81-0.88) rust-idiomatic-keepmem   0.36x (0.34-0.37) rust-nostd
+  blood-0.0.19-keepmem                   68.19 ms  CV  4.3%   0.72x (0.70-0.77) rust-idiomatic   0.80x (0.76-0.83) rust-idiomatic-keepmem   0.34x (0.32-0.35) rust-nostd
+  blood-0.0.22                           65.90 ms  CV  4.2%   0.75x (0.72-0.79) rust-idiomatic   0.83x (0.79-0.86) rust-idiomatic-keepmem   0.35x (0.33-0.36) rust-nostd
+  blood-0.0.22-keepmem                   68.60 ms  CV  4.8%   0.72x (0.69-0.76) rust-idiomatic   0.80x (0.76-0.82) rust-idiomatic-keepmem   0.34x (0.32-0.35) rust-nostd
+  rust-idiomatic                         49.28 ms  CV  9.3%
+  rust-idiomatic-keepmem                 54.69 ms  CV 11.2%
+  rust-nostd                             23.18 ms  CV 18.9%
+
+keepmem | hexyl bin64 --color=always   load 14.95   outputs identical
+  blood-0.0.19                          159.42 ms  CV  3.9%   0.55x (0.53-0.58) rust-idiomatic   0.61x (0.60-0.63) rust-idiomatic-keepmem   0.33x (0.31-0.34) rust-nostd
+  blood-0.0.19-keepmem                  158.91 ms  CV  3.5%   0.56x (0.53-0.58) rust-idiomatic   0.62x (0.60-0.63) rust-idiomatic-keepmem   0.33x (0.31-0.34) rust-nostd
+  blood-0.0.22                          156.45 ms  CV  3.6%   0.56x (0.54-0.59) rust-idiomatic   0.63x (0.61-0.64) rust-idiomatic-keepmem   0.33x (0.31-0.34) rust-nostd
+  blood-0.0.22-keepmem                  157.99 ms  CV  3.4%   0.56x (0.53-0.58) rust-idiomatic   0.62x (0.61-0.63) rust-idiomatic-keepmem   0.33x (0.31-0.34) rust-nostd
+  rust-idiomatic                         88.29 ms  CV  8.4%
+  rust-idiomatic-keepmem                 98.04 ms  CV  7.8%
+  rust-nostd                             51.83 ms  CV 11.7%
+
+keepmem | hexyl zeros256 (squeeze, flags not stated)   load 15.35   outputs identical
+  blood-0.0.19                          192.76 ms  CV  6.0%   0.29x (0.27-0.32) rust-idiomatic   0.37x (0.34-0.39) rust-idiomatic-keepmem   0.13x (0.12-0.13) rust-nostd
+  blood-0.0.19-keepmem                  195.82 ms  CV  5.6%   0.29x (0.26-0.31) rust-idiomatic   0.36x (0.33-0.38) rust-idiomatic-keepmem   0.12x (0.11-0.13) rust-nostd
+  blood-0.0.22                          186.88 ms  CV  7.5%   0.30x (0.27-0.33) rust-idiomatic   0.38x (0.35-0.40) rust-idiomatic-keepmem   0.13x (0.12-0.13) rust-nostd
+  blood-0.0.22-keepmem                  185.82 ms  CV  6.0%   0.30x (0.28-0.33) rust-idiomatic   0.38x (0.36-0.40) rust-idiomatic-keepmem   0.13x (0.12-0.13) rust-nostd
+  rust-idiomatic                         56.38 ms  CV 18.1%
+  rust-idiomatic-keepmem                 71.36 ms  CV 17.9%
+  rust-nostd                             24.17 ms  CV  9.2%
+ALL-DONE
+NIGHT3-DONE 2026-12-25 02:11:34

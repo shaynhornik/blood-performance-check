@@ -1,0 +1,11 @@
+WebAssembly module sizes, 24 December 2026. "gzip" is `gzip -9 -n`. The start of each file's SHA-256 is given; the modules
+themselves are not in the release. The Blood modules were built on the small server from the v0.0.19 and v0.0.22 source tags with
+clang 19.1.1; the Rust ones on the desktop with rustc 1.100.1. We compared sizes only and did not run the vendor's output test on them.
+
+file                      bytes    gzip   sha256
+blood-0.0.19-speed.wasm   234913   73192  8f731f8c4f695c74
+blood-0.0.22-speed.wasm   229922   73800  62c6891112a81b06
+rust-speed.wasm           255174   95420  ab5d2335d4c8ffbf
+blood-0.0.19-size.wasm    155417   56964  927168aac8818869
+blood-0.0.22-size.wasm    191336   64493  ed9e8b72ab530d31
+rust-size.wasm            200779   74659  3a8f6f4119d904c9

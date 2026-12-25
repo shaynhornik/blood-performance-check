@@ -1,0 +1,7 @@
+/// What a float array's starting address costs a dot product: the same program as c/ and rust/.
+Package {
+    name: "dotbench"
+    src: "."
+    entry: "dotbench.main"
+    caps: [.Env, .Stdio]
+}

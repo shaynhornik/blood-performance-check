@@ -1,0 +1,12 @@
+/// Times exp over the range the model uses: 50 million calls.
+namespace micro
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let start = std.perf.now_ns()
+    let acc: f32 = 0.0
+    for _ in 0..50000u64 {
+        for i in 0..1000u64 { acc = acc + std.f32.exp(-12.0 + 0.016 * i.to_f32()) }
+    }
+    let ns = (std.perf.now_ns() - start).to_f64()
+    std.sys.Stdio.write_out("exp ns/call ${std.text.fmt_f64_fixed(ns / 50000000.0, 2)} sum ${acc.to_f64()}\n")?
+}

@@ -1,0 +1,287 @@
+=== 8-bit kernels, placement, memory  2026-12-25 02:16:53  load average: 9.07, 8.76, 5.96
+THREADS-DONE 2026-12-25 02:29:33
+=== btree with the Rust original  2026-12-25 02:29:33  load average: 4.20, 3.10, 3.99
+
+btree | btree/benchmark-keys/uint64/insert   load 2.20   outputs identical
+  rust-original-1.100.1                 164.20 ns/op  CV  4.2%
+  rust-twin-astra                        95.17 ns/op  CV  5.0%
+  rust-twin-opus                         97.50 ns/op  CV  2.4%
+  blood-0.0.19-astra                    104.62 ns/op  CV  3.6%   1.57x (1.53-1.60) rust-original-1.100.1   0.91x (0.89-0.94) rust-twin-astra   0.93x (0.91-0.95) rust-twin-opus
+  blood-0.0.19-opus                      98.56 ns/op  CV  3.6%   1.67x (1.66-1.69) rust-original-1.100.1   0.97x (0.95-1.00) rust-twin-astra   0.99x (0.98-1.00) rust-twin-opus
+  blood-0.0.19-neon                     156.38 ns/op  CV  2.5%   1.05x (1.04-1.07) rust-original-1.100.1   0.61x (0.60-0.63) rust-twin-astra   0.62x (0.62-0.63) rust-twin-opus
+  blood-0.0.19-m4                       183.86 ns/op  CV  3.0%   0.89x (0.88-0.90) rust-original-1.100.1   0.52x (0.51-0.53) rust-twin-astra   0.53x (0.52-0.54) rust-twin-opus
+  blood-0.0.19-kimi                     363.00 ns/op  CV  2.6%   0.45x (0.45-0.46) rust-original-1.100.1   0.26x (0.26-0.27) rust-twin-astra   0.27x (0.26-0.27) rust-twin-opus
+  blood-0.0.19-deepseek                 317.69 ns/op  CV  2.5%   0.52x (0.51-0.52) rust-original-1.100.1   0.30x (0.29-0.31) rust-twin-astra   0.31x (0.30-0.31) rust-twin-opus
+
+btree | btree/benchmark-keys/uint64/hit   load 1.28   outputs DIFFER
+  rust-original-1.100.1                 122.28 ns/op  CV 11.1%
+  rust-twin-astra                        32.64 ns/op  CV 16.4%
+  rust-twin-opus                         51.39 ns/op  CV 22.9%
+  blood-0.0.19-astra                     33.28 ns/op  CV 14.9%   3.67x (3.43-3.83) rust-original-1.100.1   0.98x (0.93-1.02) rust-twin-astra   1.54x (1.48-1.58) rust-twin-opus
+  blood-0.0.19-opus                      52.72 ns/op  CV 12.8%   2.32x (2.24-2.47) rust-original-1.100.1   0.62x (0.60-0.67) rust-twin-astra   0.97x (0.93-1.03) rust-twin-opus
+  blood-0.0.19-neon                     108.59 ns/op  CV 21.5%   1.13x (1.01-1.22) rust-original-1.100.1   0.30x (0.27-0.32) rust-twin-astra   0.47x (0.42-0.50) rust-twin-opus
+  blood-0.0.19-m4                       138.37 ns/op  CV  7.0%   0.88x (0.83-0.92) rust-original-1.100.1   0.24x (0.22-0.25) rust-twin-astra   0.37x (0.35-0.39) rust-twin-opus
+  blood-0.0.19-kimi                     186.79 ns/op  CV 12.0%   0.65x (0.63-0.68) rust-original-1.100.1   0.17x (0.17-0.19) rust-twin-astra   0.28x (0.27-0.29) rust-twin-opus
+  blood-0.0.19-deepseek                 170.93 ns/op  CV 11.7%   0.72x (0.69-0.74) rust-original-1.100.1   0.19x (0.19-0.20) rust-twin-astra   0.30x (0.29-0.31) rust-twin-opus
+
+btree | btree/benchmark-keys/uint64/miss   load 1.23   outputs identical
+  rust-original-1.100.1                 110.74 ns/op  CV  4.9%
+  rust-twin-astra                        18.21 ns/op  CV  6.3%
+  rust-twin-opus                         42.91 ns/op  CV  6.7%
+  blood-0.0.19-astra                     19.01 ns/op  CV  6.7%   5.83x (5.61-6.01) rust-original-1.100.1   0.96x (0.93-0.99) rust-twin-astra   2.26x (2.18-2.33) rust-twin-opus
+  blood-0.0.19-opus                      43.70 ns/op  CV  6.7%   2.53x (2.49-2.63) rust-original-1.100.1   0.42x (0.41-0.43) rust-twin-astra   0.98x (0.96-1.02) rust-twin-opus
+  blood-0.0.19-neon                      64.46 ns/op  CV 12.7%   1.72x (1.64-1.79) rust-original-1.100.1   0.28x (0.27-0.29) rust-twin-astra   0.67x (0.64-0.69) rust-twin-opus
+  blood-0.0.19-m4                       137.11 ns/op  CV  6.1%   0.81x (0.78-0.83) rust-original-1.100.1   0.13x (0.13-0.14) rust-twin-astra   0.31x (0.30-0.32) rust-twin-opus
+  blood-0.0.19-kimi                     173.16 ns/op  CV  5.6%   0.64x (0.60-0.66) rust-original-1.100.1   0.11x (0.10-0.11) rust-twin-astra   0.25x (0.23-0.25) rust-twin-opus
+  blood-0.0.19-deepseek                 157.24 ns/op  CV  5.3%   0.70x (0.67-0.73) rust-original-1.100.1   0.12x (0.11-0.12) rust-twin-astra   0.27x (0.26-0.28) rust-twin-opus
+
+btree | btree/benchmark-keys/uint64/batch   load 1.50   outputs DIFFER
+  1 rounds done again because something else used the machine
+  rust-original-1.100.1                  68.84 ns/op  CV  5.3%
+  rust-twin-astra                        30.42 ns/op  CV  6.6%
+  rust-twin-opus                         33.83 ns/op  CV  5.4%
+  blood-0.0.19-astra                     31.59 ns/op  CV  9.0%   2.18x (2.09-2.23) rust-original-1.100.1   0.96x (0.93-1.00) rust-twin-astra   1.07x (1.05-1.10) rust-twin-opus
+  blood-0.0.19-opus                      38.61 ns/op  CV  8.3%   1.78x (1.70-1.81) rust-original-1.100.1   0.79x (0.76-0.81) rust-twin-astra   0.88x (0.85-0.89) rust-twin-opus
+  blood-0.0.19-neon                      75.88 ns/op  CV  4.8%   0.91x (0.88-0.92) rust-original-1.100.1   0.40x (0.39-0.41) rust-twin-astra   0.45x (0.44-0.46) rust-twin-opus
+  blood-0.0.19-m4                       148.93 ns/op  CV  4.7%   0.46x (0.44-0.47) rust-original-1.100.1   0.20x (0.20-0.21) rust-twin-astra   0.23x (0.22-0.23) rust-twin-opus
+  blood-0.0.19-kimi                     193.45 ns/op  CV  5.4%   0.36x (0.34-0.36) rust-original-1.100.1   0.16x (0.15-0.16) rust-twin-astra   0.17x (0.17-0.18) rust-twin-opus
+  blood-0.0.19-deepseek                 180.55 ns/op  CV  3.7%   0.38x (0.36-0.39) rust-original-1.100.1   0.17x (0.16-0.17) rust-twin-astra   0.19x (0.18-0.19) rust-twin-opus
+
+btree | btree/benchmark-keys/uint64/delete   load 1.17   outputs DIFFER
+  rust-original-1.100.1                 176.94 ns/op  CV  6.4%
+  rust-twin-astra                       110.33 ns/op  CV  7.2%
+  rust-twin-opus                        105.22 ns/op  CV  4.5%
+  blood-0.0.19-astra                    103.41 ns/op  CV  6.7%   1.71x (1.65-1.78) rust-original-1.100.1   1.07x (1.03-1.11) rust-twin-astra   1.02x (0.99-1.05) rust-twin-opus
+  blood-0.0.19-opus                     112.59 ns/op  CV  5.1%   1.57x (1.53-1.61) rust-original-1.100.1   0.98x (0.95-1.01) rust-twin-astra   0.93x (0.92-0.95) rust-twin-opus
+  blood-0.0.19-neon                     206.11 ns/op  CV  4.7%   0.86x (0.83-0.87) rust-original-1.100.1   0.54x (0.52-0.55) rust-twin-astra   0.51x (0.50-0.52) rust-twin-opus
+  blood-0.0.19-m4                       162.31 ns/op  CV  5.1%   1.09x (1.07-1.11) rust-original-1.100.1   0.68x (0.66-0.69) rust-twin-astra   0.65x (0.63-0.66) rust-twin-opus
+  blood-0.0.19-kimi                     224.25 ns/op  CV  5.2%   0.79x (0.76-0.80) rust-original-1.100.1   0.49x (0.48-0.50) rust-twin-astra   0.47x (0.45-0.48) rust-twin-opus
+  blood-0.0.19-deepseek                 391.89 ns/op  CV  4.0%   0.45x (0.44-0.46) rust-original-1.100.1   0.28x (0.27-0.29) rust-twin-astra   0.27x (0.26-0.27) rust-twin-opus
+
+btree | btree/benchmark-keys/uint64/scan64   load 1.22   outputs DIFFER
+  rust-original-1.100.1                 558.25 ns/op  CV  6.4%
+  rust-twin-astra                       232.93 ns/op  CV  5.9%
+  rust-twin-opus                        235.09 ns/op  CV  6.4%
+  blood-0.0.19-astra                    232.53 ns/op  CV 10.8%   2.40x (2.34-2.50) rust-original-1.100.1   1.00x (0.98-1.03) rust-twin-astra   1.01x (0.99-1.04) rust-twin-opus
+  blood-0.0.19-opus                     241.87 ns/op  CV  6.6%   2.31x (2.24-2.38) rust-original-1.100.1   0.96x (0.94-0.98) rust-twin-astra   0.97x (0.96-1.00) rust-twin-opus
+  blood-0.0.19-neon                     393.35 ns/op  CV  5.7%   1.42x (1.38-1.46) rust-original-1.100.1   0.59x (0.58-0.61) rust-twin-astra   0.60x (0.59-0.61) rust-twin-opus
+  blood-0.0.19-m4                       276.34 ns/op  CV  5.3%   2.02x (1.95-2.07) rust-original-1.100.1   0.84x (0.81-0.86) rust-twin-astra   0.85x (0.83-0.87) rust-twin-opus
+  blood-0.0.19-kimi                     278.19 ns/op  CV  6.3%   2.01x (1.95-2.06) rust-original-1.100.1   0.84x (0.82-0.85) rust-twin-astra   0.85x (0.83-0.87) rust-twin-opus
+  blood-0.0.19-deepseek                 546.45 ns/op  CV  6.9%   1.02x (1.00-1.04) rust-original-1.100.1   0.43x (0.41-0.44) rust-twin-astra   0.43x (0.42-0.45) rust-twin-opus
+
+btree | btree/benchmark-keys/string/insert   load 1.06   outputs identical
+  rust-original-1.100.1                 321.57 ns/op  CV  4.7%
+  rust-twin-astra                       108.31 ns/op  CV  5.8%
+  rust-twin-opus                        185.24 ns/op  CV  4.7%
+  blood-0.0.19-astra                    152.55 ns/op  CV  5.5%   2.11x (2.04-2.17) rust-original-1.100.1   0.71x (0.69-0.73) rust-twin-astra   1.21x (1.18-1.24) rust-twin-opus
+  blood-0.0.19-opus                     191.58 ns/op  CV  7.3%   1.68x (1.64-1.73) rust-original-1.100.1   0.57x (0.55-0.58) rust-twin-astra   0.97x (0.95-0.99) rust-twin-opus
+  blood-0.0.19-neon                     495.90 ns/op  CV  3.7%   0.65x (0.64-0.66) rust-original-1.100.1   0.22x (0.21-0.22) rust-twin-astra   0.37x (0.37-0.38) rust-twin-opus
+  blood-0.0.19-m4                       765.76 ns/op  CV  3.3%   0.42x (0.41-0.43) rust-original-1.100.1   0.14x (0.14-0.14) rust-twin-astra   0.24x (0.24-0.25) rust-twin-opus
+  blood-0.0.19-kimi                     603.99 ns/op  CV  3.7%   0.53x (0.52-0.55) rust-original-1.100.1   0.18x (0.18-0.18) rust-twin-astra   0.31x (0.30-0.31) rust-twin-opus
+  blood-0.0.19-deepseek                 314.81 ns/op  CV  5.1%   1.02x (1.00-1.05) rust-original-1.100.1   0.34x (0.34-0.35) rust-twin-astra   0.59x (0.58-0.60) rust-twin-opus
+
+btree | btree/benchmark-keys/string/hit   load 1.04   outputs identical
+  rust-original-1.100.1                 428.32 ns/op  CV  6.1%
+  rust-twin-astra                        61.59 ns/op  CV  6.8%
+  rust-twin-opus                        154.94 ns/op  CV  5.5%
+  blood-0.0.19-astra                    116.65 ns/op  CV  5.7%   3.67x (3.48-3.80) rust-original-1.100.1   0.53x (0.50-0.56) rust-twin-astra   1.33x (1.29-1.40) rust-twin-opus
+  blood-0.0.19-opus                     168.17 ns/op  CV  6.1%   2.55x (2.37-2.62) rust-original-1.100.1   0.37x (0.34-0.38) rust-twin-astra   0.92x (0.88-0.97) rust-twin-opus
+  blood-0.0.19-neon                     669.43 ns/op  CV  4.7%   0.64x (0.61-0.66) rust-original-1.100.1   0.09x (0.09-0.10) rust-twin-astra   0.23x (0.23-0.24) rust-twin-opus
+  blood-0.0.19-m4                       639.67 ns/op  CV  4.8%   0.67x (0.63-0.69) rust-original-1.100.1   0.10x (0.09-0.10) rust-twin-astra   0.24x (0.23-0.25) rust-twin-opus
+  blood-0.0.19-kimi                     424.41 ns/op  CV  5.9%   1.01x (0.96-1.03) rust-original-1.100.1   0.15x (0.14-0.15) rust-twin-astra   0.37x (0.36-0.38) rust-twin-opus
+  blood-0.0.19-deepseek                 185.40 ns/op  CV  6.9%   2.31x (2.22-2.43) rust-original-1.100.1   0.33x (0.32-0.35) rust-twin-astra   0.84x (0.82-0.88) rust-twin-opus
+
+btree | btree/benchmark-keys/string/miss   load 1.19   outputs identical
+  rust-original-1.100.1                 198.12 ns/op  CV  7.4%
+  rust-twin-astra                        35.38 ns/op  CV  6.5%
+  rust-twin-opus                         77.88 ns/op  CV  9.4%
+  blood-0.0.19-astra                     85.52 ns/op  CV  5.6%   2.32x (2.21-2.40) rust-original-1.100.1   0.41x (0.39-0.43) rust-twin-astra   0.91x (0.86-0.94) rust-twin-opus
+  blood-0.0.19-opus                      81.63 ns/op  CV 10.1%   2.43x (2.31-2.51) rust-original-1.100.1   0.43x (0.41-0.45) rust-twin-astra   0.95x (0.90-0.98) rust-twin-opus
+  blood-0.0.19-neon                     351.59 ns/op  CV  5.5%   0.56x (0.54-0.59) rust-original-1.100.1   0.10x (0.10-0.10) rust-twin-astra   0.22x (0.21-0.23) rust-twin-opus
+  blood-0.0.19-m4                       580.00 ns/op  CV  7.8%   0.34x (0.33-0.36) rust-original-1.100.1   0.06x (0.06-0.06) rust-twin-astra   0.13x (0.13-0.14) rust-twin-opus
+  blood-0.0.19-kimi                     410.78 ns/op  CV  6.7%   0.48x (0.46-0.52) rust-original-1.100.1   0.09x (0.08-0.09) rust-twin-astra   0.19x (0.18-0.20) rust-twin-opus
+  blood-0.0.19-deepseek                 171.08 ns/op  CV  6.2%   1.16x (1.11-1.21) rust-original-1.100.1   0.21x (0.20-0.21) rust-twin-astra   0.46x (0.43-0.48) rust-twin-opus
+
+btree | btree/benchmark-keys/string/batch   load 1.34   outputs identical
+  rust-original-1.100.1                 134.29 ns/op  CV  3.3%
+  rust-twin-astra                        38.41 ns/op  CV  8.6%
+  rust-twin-opus                         81.87 ns/op  CV  4.0%
+  blood-0.0.19-astra                     87.31 ns/op  CV  4.6%   1.54x (1.51-1.57) rust-original-1.100.1   0.44x (0.43-0.46) rust-twin-astra   0.94x (0.93-0.96) rust-twin-opus
+  blood-0.0.19-opus                      90.66 ns/op  CV  4.6%   1.48x (1.43-1.52) rust-original-1.100.1   0.42x (0.41-0.44) rust-twin-astra   0.90x (0.87-0.93) rust-twin-opus
+  blood-0.0.19-neon                     600.16 ns/op  CV  4.0%   0.22x (0.22-0.23) rust-original-1.100.1   0.06x (0.06-0.07) rust-twin-astra   0.14x (0.13-0.14) rust-twin-opus
+  blood-0.0.19-m4                       631.93 ns/op  CV  4.5%   0.21x (0.21-0.22) rust-original-1.100.1   0.06x (0.06-0.06) rust-twin-astra   0.13x (0.13-0.13) rust-twin-opus
+  blood-0.0.19-kimi                     430.72 ns/op  CV  4.5%   0.31x (0.30-0.32) rust-original-1.100.1   0.09x (0.09-0.09) rust-twin-astra   0.19x (0.19-0.19) rust-twin-opus
+  blood-0.0.19-deepseek                 181.48 ns/op  CV  4.5%   0.74x (0.72-0.76) rust-original-1.100.1   0.21x (0.21-0.22) rust-twin-astra   0.45x (0.44-0.46) rust-twin-opus
+
+btree | btree/benchmark-keys/string/delete   load 1.27   outputs identical
+  rust-original-1.100.1                 398.32 ns/op  CV  4.8%
+  rust-twin-astra                       128.39 ns/op  CV  9.0%
+  rust-twin-opus                        202.86 ns/op  CV  7.9%
+  blood-0.0.19-astra                    184.86 ns/op  CV  6.4%   2.15x (2.12-2.23) rust-original-1.100.1   0.69x (0.67-0.72) rust-twin-astra   1.10x (1.07-1.15) rust-twin-opus
+  blood-0.0.19-opus                     224.31 ns/op  CV  6.3%   1.78x (1.74-1.85) rust-original-1.100.1   0.57x (0.55-0.59) rust-twin-astra   0.90x (0.87-0.95) rust-twin-opus
+  blood-0.0.19-neon                     787.03 ns/op  CV  6.3%   0.51x (0.49-0.52) rust-original-1.100.1   0.16x (0.16-0.17) rust-twin-astra   0.26x (0.25-0.27) rust-twin-opus
+  blood-0.0.19-m4                       643.37 ns/op  CV  6.6%   0.62x (0.61-0.65) rust-original-1.100.1   0.20x (0.19-0.21) rust-twin-astra   0.32x (0.30-0.33) rust-twin-opus
+  blood-0.0.19-kimi                     456.61 ns/op  CV  5.0%   0.87x (0.85-0.89) rust-original-1.100.1   0.28x (0.27-0.29) rust-twin-astra   0.44x (0.43-0.46) rust-twin-opus
+  blood-0.0.19-deepseek                 378.19 ns/op  CV  4.3%   1.05x (1.02-1.08) rust-original-1.100.1   0.34x (0.32-0.35) rust-twin-astra   0.54x (0.51-0.56) rust-twin-opus
+
+btree | btree/benchmark-keys/string/scan64   load 1.19   outputs identical
+  rust-original-1.100.1                1135.05 ns/op  CV  4.1%
+  rust-twin-astra                       255.01 ns/op  CV  5.9%
+  rust-twin-opus                        462.14 ns/op  CV  4.9%
+  blood-0.0.19-astra                    346.50 ns/op  CV  5.9%   3.28x (3.15-3.36) rust-original-1.100.1   0.74x (0.71-0.75) rust-twin-astra   1.33x (1.29-1.38) rust-twin-opus
+  blood-0.0.19-opus                     541.47 ns/op  CV  5.1%   2.10x (2.07-2.16) rust-original-1.100.1   0.47x (0.46-0.48) rust-twin-astra   0.85x (0.84-0.89) rust-twin-opus
+  blood-0.0.19-neon                    2687.24 ns/op  CV  4.8%   0.42x (0.41-0.43) rust-original-1.100.1   0.09x (0.09-0.10) rust-twin-astra   0.17x (0.17-0.18) rust-twin-opus
+  blood-0.0.19-m4                       876.14 ns/op  CV  6.3%   1.30x (1.25-1.33) rust-original-1.100.1   0.29x (0.28-0.30) rust-twin-astra   0.53x (0.51-0.55) rust-twin-opus
+  blood-0.0.19-kimi                     549.42 ns/op  CV  4.8%   2.07x (1.99-2.12) rust-original-1.100.1   0.46x (0.44-0.47) rust-twin-astra   0.84x (0.81-0.88) rust-twin-opus
+  blood-0.0.19-deepseek                 513.77 ns/op  CV  6.2%   2.21x (2.11-2.26) rust-original-1.100.1   0.50x (0.47-0.51) rust-twin-astra   0.90x (0.85-0.93) rust-twin-opus
+ALL-DONE
+=== edit and rebuild, live code  2026-12-25 03:10:45  load average: 1.19, 1.18, 1.37
+bhexyl, output-size formula, check: blood-0.0.19 28 ms (26-84)  blood-0.0.22 30 ms (29-92)  cargo 118 ms (116-121)
+bhexyl, output-size formula, build --release: blood-0.0.19 1267 ms (1244-1480)  blood-0.0.22 1328 ms (1297-1741)  cargo 3493 ms (3462-3840)
+bhexyl, output-size formula, build --dev: blood-0.0.19 926 ms (863-1001)  blood-0.0.22 1174 ms (1128-1266)  cargo 259 ms (252-283)
+btree opus, printed label, check: blood-0.0.19 51 ms (49-110)  blood-0.0.22 55 ms (53-118)  cargo 56 ms (55-59)
+btree opus, printed label, build --release: blood-0.0.19 1174 ms (1078-1211)  blood-0.0.22 1185 ms (1074-1227)  cargo 2632 ms (2421-2686)
+btree astra, tree code, check: blood-0.0.19 31 ms (30-97)  blood-0.0.22 34 ms (33-103)  cargo 63 ms (61-65)
+btree astra, tree code, build --release: blood-0.0.19 1327 ms (1301-1422)  blood-0.0.22 1299 ms (1262-1428)  cargo 2580 ms (2510-2775)
+LIVE-EDIT-DONE
+NIGHT4-DONE 2026-12-25 03:22:07
+=== pixels, second look  2026-12-25 03:22:07  load average: 1.20, 1.26, 1.36
+load 1.37, 0 rounds done again because something else used the machine
+                               count  pass 1  pass 2   total   total against rust with the same placement
+blood-0.0.19 malloc            0.489   1.227   1.995   3.728   -7.0% (-9.9 to -2.2)
+blood-0.0.19-wrap malloc       0.498   1.243   1.927   3.656   -8.8% (-11.2 to -2.1)
+blood-0.0.22 malloc            0.522   1.255   1.995   3.920   -2.2% (-9.0 to +4.5)
+blood-0.0.22-wrap malloc       0.508   1.246   1.940   3.667   -8.5% (-10.5 to -5.0)
+rust malloc                    0.590   1.338   2.020   4.010   +0.0% (+0.0 to +0.0)
+rust-overflow malloc           0.697   1.415   2.027   4.167   +3.9% (-0.7 to +13.6)
+rust-v3 malloc                 0.604   1.361   1.947   3.935   -1.9% (-4.1 to +6.6)
+blood-0.0.19 page+0            0.527   1.228   1.970   3.705   -6.1% (-10.4 to +0.5)
+blood-0.0.19-wrap page+0       0.544   1.222   1.912   3.713   -5.9% (-11.1 to -3.3)
+blood-0.0.22 page+0            0.509   1.231   1.966   3.707   -6.1% (-10.1 to -1.7)
+blood-0.0.22-wrap page+0       0.530   1.245   1.907   3.671   -6.9% (-11.1 to -4.1)
+rust page+0                    0.605   1.364   1.980   3.946   +0.0% (+0.0 to +0.0)
+rust-overflow page+0           0.683   1.356   2.012   4.143   +5.0% (-0.3 to +8.9)
+rust-v3 page+0                 0.598   1.438   1.965   4.158   +5.4% (-2.4 to +11.2)
+blood-0.0.22 page+16           0.508   1.234   1.976   3.759   -5.1% (-8.0 to -0.2)
+rust page+16                   0.598   1.345   1.962   3.960   +0.0% (+0.0 to +0.0)
+blood-0.0.22 spread            0.549   1.305   2.008   3.976   -1.6% (-11.6 to +4.8)
+rust spread                    0.614   1.375   1.999   4.039   +0.0% (+0.0 to +0.0)
+=== fair image, the disturbed rows  2026-12-25 03:23:04  load average: 1.37, 1.30, 1.37
+Traceback (most recent call last):
+  File "/home/user/research/blood-performance/experiments/timecases.py", line 19, in <module>
+    cases, work, out, rounds, cpu = json.load(open(a[0])), os.path.abspath(a[1]), os.path.abspath(a[2]), int(a[3]), a[4]
+                                              ~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'fair_image/cases.json'
+=== bhexyl: memory kept, then the same on one core and on four  2026-12-25 03:23:04  load average: 1.37, 1.30, 1.37
+
+keepmem | hexyl ascii64 --color=never   load 1.91   outputs identical
+  blood-0.0.19                           38.58 ms  CV  2.4%   1.80x (1.78-1.84) rust-idiomatic   1.98x (1.95-2.01) rust-idiomatic-keepmem   0.35x (0.34-0.35) rust-nostd
+  blood-0.0.19-keepmem                   41.68 ms  CV  3.4%   1.67x (1.65-1.72) rust-idiomatic   1.83x (1.80-1.88) rust-idiomatic-keepmem   0.32x (0.31-0.33) rust-nostd
+  blood-0.0.22                           37.85 ms  CV  3.4%   1.84x (1.81-1.89) rust-idiomatic   2.02x (1.98-2.05) rust-idiomatic-keepmem   0.36x (0.35-0.36) rust-nostd
+  blood-0.0.22-keepmem                   40.47 ms  CV  2.0%   1.72x (1.70-1.76) rust-idiomatic   1.89x (1.86-1.91) rust-idiomatic-keepmem   0.33x (0.32-0.34) rust-nostd
+  rust-idiomatic                         69.61 ms  CV  3.1%
+  rust-idiomatic-keepmem                 76.42 ms  CV  3.2%
+  rust-nostd                             13.45 ms  CV  6.3%
+
+keepmem | hexyl bin64 --color=never   load 2.74   outputs identical
+  blood-0.0.19                           47.20 ms  CV  2.1%   1.53x (1.50-1.55) rust-idiomatic   1.66x (1.64-1.69) rust-idiomatic-keepmem   0.31x (0.30-0.32) rust-nostd
+  blood-0.0.19-keepmem                   50.00 ms  CV  2.6%   1.44x (1.42-1.47) rust-idiomatic   1.57x (1.55-1.60) rust-idiomatic-keepmem   0.29x (0.28-0.30) rust-nostd
+  blood-0.0.22                           45.59 ms  CV  1.5%   1.58x (1.56-1.61) rust-idiomatic   1.72x (1.70-1.75) rust-idiomatic-keepmem   0.32x (0.31-0.33) rust-nostd
+  blood-0.0.22-keepmem                   48.33 ms  CV  2.0%   1.49x (1.47-1.52) rust-idiomatic   1.62x (1.60-1.65) rust-idiomatic-keepmem   0.30x (0.29-0.31) rust-nostd
+  rust-idiomatic                         72.02 ms  CV  2.8%
+  rust-idiomatic-keepmem                 78.46 ms  CV  2.5%
+  rust-nostd                             14.53 ms  CV  9.1%
+
+keepmem | hexyl bin64 --color=always   load 4.72   outputs identical
+  blood-0.0.19                          113.91 ms  CV  1.8%   0.91x (0.90-0.92) rust-idiomatic   1.00x (0.99-1.01) rust-idiomatic-keepmem   0.26x (0.25-0.27) rust-nostd
+  blood-0.0.19-keepmem                  112.96 ms  CV  1.4%   0.92x (0.91-0.92) rust-idiomatic   1.01x (1.00-1.02) rust-idiomatic-keepmem   0.26x (0.26-0.27) rust-nostd
+  blood-0.0.22                          108.34 ms  CV  2.1%   0.95x (0.94-0.96) rust-idiomatic   1.05x (1.04-1.06) rust-idiomatic-keepmem   0.27x (0.27-0.28) rust-nostd
+  blood-0.0.22-keepmem                  109.56 ms  CV  2.3%   0.94x (0.93-0.95) rust-idiomatic   1.04x (1.03-1.05) rust-idiomatic-keepmem   0.27x (0.26-0.28) rust-nostd
+  rust-idiomatic                        103.45 ms  CV  1.8%
+  rust-idiomatic-keepmem                114.22 ms  CV  1.6%
+  rust-nostd                             29.77 ms  CV  4.8%
+
+keepmem | hexyl zeros256 (squeeze, flags not stated)   load 4.94   outputs identical
+  blood-0.0.19                          182.60 ms  CV  5.8%   1.19x (1.11-1.27) rust-idiomatic   1.53x (1.43-1.64) rust-idiomatic-keepmem   0.09x (0.09-0.10) rust-nostd
+  blood-0.0.19-keepmem                  183.71 ms  CV  6.4%   1.18x (1.10-1.27) rust-idiomatic   1.52x (1.42-1.62) rust-idiomatic-keepmem   0.09x (0.09-0.10) rust-nostd
+  blood-0.0.22                          176.89 ms  CV  5.2%   1.23x (1.14-1.32) rust-idiomatic   1.58x (1.48-1.68) rust-idiomatic-keepmem   0.10x (0.10-0.10) rust-nostd
+  blood-0.0.22-keepmem                  177.96 ms  CV  5.1%   1.22x (1.13-1.32) rust-idiomatic   1.57x (1.45-1.67) rust-idiomatic-keepmem   0.10x (0.09-0.10) rust-nostd
+  rust-idiomatic                        217.18 ms  CV 18.3%
+  rust-idiomatic-keepmem                279.25 ms  CV 18.1%
+  rust-nostd                             17.09 ms  CV  4.7%
+ALL-DONE
+
+keepmem | hexyl ascii64 --color=never   load 4.26   outputs identical
+  blood-0.0.19                          104.61 ms  CV  3.3%   0.57x (0.56-0.58) rust-idiomatic   0.59x (0.58-0.59) rust-idiomatic-keepmem   0.39x (0.39-0.40) rust-nostd
+  blood-0.0.19-keepmem                  105.10 ms  CV  3.0%   0.57x (0.56-0.57) rust-idiomatic   0.58x (0.58-0.59) rust-idiomatic-keepmem   0.39x (0.39-0.40) rust-nostd
+  blood-0.0.22                          104.55 ms  CV  3.0%   0.57x (0.56-0.58) rust-idiomatic   0.59x (0.58-0.59) rust-idiomatic-keepmem   0.39x (0.39-0.40) rust-nostd
+  blood-0.0.22-keepmem                  105.01 ms  CV  2.8%   0.57x (0.56-0.57) rust-idiomatic   0.58x (0.58-0.59) rust-idiomatic-keepmem   0.39x (0.39-0.40) rust-nostd
+  rust-idiomatic                         59.41 ms  CV  3.4%
+  rust-idiomatic-keepmem                 61.41 ms  CV  2.7%
+  rust-nostd                             41.26 ms  CV  2.9%
+
+keepmem | hexyl bin64 --color=never   load 2.98   outputs identical
+  blood-0.0.19                          169.64 ms  CV  4.6%   0.45x (0.45-0.46) rust-idiomatic   0.47x (0.46-0.47) rust-idiomatic-keepmem   0.36x (0.36-0.37) rust-nostd
+  blood-0.0.19-keepmem                  171.04 ms  CV  4.3%   0.45x (0.43-0.45) rust-idiomatic   0.46x (0.45-0.47) rust-idiomatic-keepmem   0.36x (0.35-0.36) rust-nostd
+  blood-0.0.22                          168.63 ms  CV  4.4%   0.45x (0.44-0.46) rust-idiomatic   0.47x (0.46-0.47) rust-idiomatic-keepmem   0.36x (0.35-0.37) rust-nostd
+  blood-0.0.22-keepmem                  169.15 ms  CV  4.6%   0.45x (0.43-0.46) rust-idiomatic   0.47x (0.45-0.47) rust-idiomatic-keepmem   0.36x (0.35-0.37) rust-nostd
+  rust-idiomatic                         76.54 ms  CV  4.4%
+  rust-idiomatic-keepmem                 78.91 ms  CV  4.3%
+  rust-nostd                             61.41 ms  CV  4.9%
+
+keepmem | hexyl bin64 --color=always   load 2.62   outputs identical
+  blood-0.0.19                          480.34 ms  CV  3.9%   0.35x (0.35-0.35) rust-idiomatic   0.36x (0.35-0.36) rust-idiomatic-keepmem   0.39x (0.39-0.39) rust-nostd
+  blood-0.0.19-keepmem                  480.45 ms  CV  3.8%   0.35x (0.35-0.35) rust-idiomatic   0.35x (0.35-0.36) rust-idiomatic-keepmem   0.39x (0.39-0.39) rust-nostd
+  blood-0.0.22                          471.29 ms  CV  4.2%   0.36x (0.35-0.36) rust-idiomatic   0.36x (0.36-0.36) rust-idiomatic-keepmem   0.40x (0.40-0.40) rust-nostd
+  blood-0.0.22-keepmem                  471.97 ms  CV  3.6%   0.35x (0.35-0.36) rust-idiomatic   0.36x (0.36-0.36) rust-idiomatic-keepmem   0.40x (0.40-0.40) rust-nostd
+  rust-idiomatic                        167.48 ms  CV  3.8%
+  rust-idiomatic-keepmem                170.54 ms  CV  4.1%
+  rust-nostd                            187.53 ms  CV  3.8%
+
+keepmem | hexyl zeros256 (squeeze, flags not stated)   load 3.18   outputs identical
+  blood-0.0.19                           37.76 ms  CV  5.4%   1.21x (1.18-1.24) rust-idiomatic   1.44x (1.42-1.47) rust-idiomatic-keepmem   1.05x (1.03-1.08) rust-nostd
+  blood-0.0.19-keepmem                   36.42 ms  CV  5.0%   1.25x (1.20-1.29) rust-idiomatic   1.49x (1.45-1.54) rust-idiomatic-keepmem   1.09x (1.06-1.13) rust-nostd
+  blood-0.0.22                           34.64 ms  CV  5.3%   1.32x (1.28-1.35) rust-idiomatic   1.57x (1.54-1.60) rust-idiomatic-keepmem   1.14x (1.12-1.18) rust-nostd
+  blood-0.0.22-keepmem                   35.56 ms  CV  5.2%   1.28x (1.25-1.30) rust-idiomatic   1.53x (1.49-1.56) rust-idiomatic-keepmem   1.11x (1.07-1.15) rust-nostd
+  rust-idiomatic                         45.58 ms  CV  4.4%
+  rust-idiomatic-keepmem                 54.38 ms  CV  3.2%
+  rust-nostd                             39.61 ms  CV  4.7%
+ALL-DONE
+
+keepmem | hexyl ascii64 --color=never   load 2.85   outputs identical
+  blood-0.0.19                           41.42 ms  CV  1.7%   0.51x (0.50-0.51) rust-idiomatic   0.60x (0.59-0.61) rust-idiomatic-keepmem   0.47x (0.47-0.48) rust-nostd
+  blood-0.0.19-keepmem                   42.98 ms  CV  1.8%   0.49x (0.48-0.49) rust-idiomatic   0.58x (0.57-0.59) rust-idiomatic-keepmem   0.45x (0.45-0.46) rust-nostd
+  blood-0.0.22                           41.01 ms  CV  3.5%   0.51x (0.50-0.52) rust-idiomatic   0.61x (0.59-0.62) rust-idiomatic-keepmem   0.48x (0.47-0.48) rust-nostd
+  blood-0.0.22-keepmem                   42.94 ms  CV  2.7%   0.49x (0.48-0.49) rust-idiomatic   0.58x (0.57-0.59) rust-idiomatic-keepmem   0.46x (0.45-0.46) rust-nostd
+  rust-idiomatic                         21.00 ms  CV  2.7%
+  rust-idiomatic-keepmem                 24.96 ms  CV  3.2%
+  rust-nostd                             19.55 ms  CV  6.1%
+
+keepmem | hexyl bin64 --color=never   load 3.18   outputs identical
+  blood-0.0.19                           59.57 ms  CV  4.7%   0.47x (0.46-0.48) rust-idiomatic   0.53x (0.52-0.54) rust-idiomatic-keepmem   0.49x (0.48-0.50) rust-nostd
+  blood-0.0.19-keepmem                   61.00 ms  CV  4.0%   0.46x (0.45-0.47) rust-idiomatic   0.52x (0.51-0.52) rust-idiomatic-keepmem   0.47x (0.47-0.48) rust-nostd
+  blood-0.0.22                           60.08 ms  CV  5.9%   0.46x (0.45-0.47) rust-idiomatic   0.53x (0.51-0.53) rust-idiomatic-keepmem   0.48x (0.47-0.49) rust-nostd
+  blood-0.0.22-keepmem                   61.89 ms  CV  5.3%   0.45x (0.45-0.46) rust-idiomatic   0.51x (0.50-0.52) rust-idiomatic-keepmem   0.47x (0.46-0.48) rust-nostd
+  rust-idiomatic                         27.86 ms  CV  5.5%
+  rust-idiomatic-keepmem                 31.57 ms  CV  5.1%
+  rust-nostd                             28.94 ms  CV  9.2%
+
+keepmem | hexyl bin64 --color=always   load 3.84   outputs identical
+  blood-0.0.19                          154.44 ms  CV  2.8%   0.35x (0.35-0.35) rust-idiomatic   0.39x (0.39-0.40) rust-idiomatic-keepmem   0.40x (0.39-0.41) rust-nostd
+  blood-0.0.19-keepmem                  155.17 ms  CV  2.5%   0.35x (0.35-0.35) rust-idiomatic   0.39x (0.39-0.40) rust-idiomatic-keepmem   0.40x (0.39-0.41) rust-nostd
+  blood-0.0.22                          157.15 ms  CV  2.5%   0.34x (0.34-0.35) rust-idiomatic   0.39x (0.38-0.39) rust-idiomatic-keepmem   0.40x (0.39-0.41) rust-nostd
+  blood-0.0.22-keepmem                  158.03 ms  CV  2.7%   0.34x (0.34-0.35) rust-idiomatic   0.38x (0.38-0.39) rust-idiomatic-keepmem   0.39x (0.38-0.40) rust-nostd
+  rust-idiomatic                         54.04 ms  CV  3.5%
+  rust-idiomatic-keepmem                 60.72 ms  CV  3.7%
+  rust-nostd                             62.37 ms  CV  7.3%
+
+keepmem | hexyl zeros256 (squeeze, flags not stated)   load 3.63   outputs identical
+  blood-0.0.19                           74.82 ms  CV  2.7%   0.28x (0.28-0.29) rust-idiomatic   0.41x (0.40-0.41) rust-idiomatic-keepmem   0.30x (0.29-0.30) rust-nostd
+  blood-0.0.19-keepmem                   75.62 ms  CV  3.7%   0.28x (0.27-0.29) rust-idiomatic   0.40x (0.39-0.41) rust-idiomatic-keepmem   0.29x (0.28-0.30) rust-nostd
+  blood-0.0.22                           69.81 ms  CV  3.1%   0.30x (0.30-0.31) rust-idiomatic   0.43x (0.43-0.44) rust-idiomatic-keepmem   0.32x (0.31-0.32) rust-nostd
+  blood-0.0.22-keepmem                   70.30 ms  CV  2.2%   0.30x (0.29-0.31) rust-idiomatic   0.43x (0.42-0.44) rust-idiomatic-keepmem   0.31x (0.31-0.32) rust-nostd
+  rust-idiomatic                         21.13 ms  CV 13.4%
+  rust-idiomatic-keepmem                 30.36 ms  CV  3.0%
+  rust-nostd                             22.12 ms  CV  6.5%
+ALL-DONE
+NIGHT5-DONE 2026-12-25 03:28:00
