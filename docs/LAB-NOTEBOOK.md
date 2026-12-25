@@ -364,7 +364,7 @@ thread count, Blood version or Rust build a number belongs to. All eight were ch
 - Gemma: "publish after the must-fix items". Two of them. (1) Table 4 against the text on Astra's B-tree: false alarm, two different Rust programs, wording made clearer.
   (2) the headline 1.5% was not in Table 2: right, column added for OpenMP C (it also shows -2.9% on the cache-sized model). Also taken: "can matter more", WSL2 noise in the limits.
   Not taken: presenting the verdict rule as set before the runs. It was not, and the paper says so.
-- Grok (Shayn said "Go"; his normal Windows Chrome, private chat, Expert mode; his clipboard was put back and the window closed). Answer: `reviews-ai/grok-expert.md`.
+- Grok (grok.com, private chat, Expert mode). Answer: `reviews-ai/grok-expert.md`.
   No must-fix items, six smaller ones, all worth a sentence: interval in the abstract, the reason for the 3% limit (the same Rust and C engines gave 0.98 in 12 rounds and
   1.01 in 60), a word on the geometric mean, the 32-byte control, "with our engines", and what a 5% limit would do to the labels (5 of 15 single-number "Confirmed" rows move).
 - Neither model saw the data. Each ran once. The PDF is now 16 pages, with better page breaks.
